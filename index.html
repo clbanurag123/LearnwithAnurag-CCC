@@ -55,7 +55,7 @@
 
   <!-- Floating Side Bar: WhatsApp, Instagram, Helpline -->
   <div class="fixed right-2.5 sm:right-4 bottom-20 sm:top-1/2 sm:-translate-y-1/2 sm:bottom-auto z-40 flex flex-col gap-2.5">
-    <a href="https://wa.me/?text=Hello%20LearnWithAnurag%20Team%2C%20I%20need%20help%20regarding%20a%20mock%20test." target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="Open WhatsApp" class="w-11 h-11 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg flex items-center justify-center transition-transform hover:scale-110">
+    <a href="https://wa.me/919258413360?text=Hello%20LearnWithAnurag%20Team%2C%20I%20need%20help%20regarding%20a%20mock%20test." target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="Open WhatsApp" class="w-11 h-11 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg flex items-center justify-center transition-transform hover:scale-110">
       <i data-lucide="message-circle" class="w-5 h-5"></i>
     </a>
     <a href="https://www.instagram.com/_ind.anurag?avpt=MXg4Z3B2dzNzOHFiMQ==" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Open Instagram" class="w-11 h-11 rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-violet-600 hover:opacity-90 text-white shadow-lg flex items-center justify-center transition-transform hover:scale-110">
@@ -174,10 +174,9 @@
               <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Leaderboard</h2>
               <p class="text-xs text-slate-500 dark:text-slate-400">Earn +1 point for every correct answer</p>
             </div>
-            <div class="inline-flex p-1 rounded-full bg-slate-100 dark:bg-slate-800 self-start sm:self-auto">
-              <button data-lb="daily" type="button" class="lb-tab px-4 py-1.5 rounded-full text-xs font-bold bg-indigo-600 text-white transition-colors">Daily</button>
-              <button data-lb="monthly" type="button" class="lb-tab px-4 py-1.5 rounded-full text-xs font-bold text-slate-600 dark:text-slate-300 transition-colors">Monthly</button>
-              <button data-lb="alltime" type="button" class="lb-tab px-4 py-1.5 rounded-full text-xs font-bold text-slate-600 dark:text-slate-300 transition-colors">All time</button>
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 text-xs font-bold self-start sm:self-auto">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>All-Time Live Ranking</span>
             </div>
           </div>
 
@@ -488,8 +487,8 @@
       </form>
 
       <div class="pt-2 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-2">
-        <a href="https://wa.me/?text=Hello%20LearnWithAnurag%20Helpline" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold flex items-center justify-center gap-1.5">
-          <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+        <a href="https://wa.me/919258413360?text=Hello%20LearnWithAnurag%20Helpline" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold flex items-center justify-center gap-1.5">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp Support
         </a>
         <a href="https://www.instagram.com/_ind.anurag?avpt=MXg4Z3B2dzNzOHFiMQ==" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-gradient-to-r from-rose-500 to-violet-600 hover:opacity-90 text-white text-xs font-bold flex items-center justify-center gap-1.5">
           <i data-lucide="instagram" class="w-4 h-4"></i> Instagram
@@ -726,7 +725,7 @@
       currentView: 'home',
       homeTab: 'full',       // 'full' | 'chapter'
       testMode: 'exam',      // 'exam' | 'practice'
-      lbTab: 'daily',        // 'daily' | 'monthly' | 'alltime'
+      lbTab: 'alltime',      // Live All-Time Ranking
       activeTest: null,
       currentIndex: 0,
       answers: {},
@@ -886,6 +885,7 @@
       document.getElementById('modalTitle').textContent = title;
       document.getElementById('modalMessage').textContent = message;
       modalCallback = onConfirm;
+      pushModalHistory();
       document.getElementById('confirmModal').classList.remove('hidden');
     }
 
@@ -896,6 +896,7 @@
 
     function openHelplineModal(prefillText = '') {
       document.getElementById('helpMsg').value = prefillText;
+      pushModalHistory();
       document.getElementById('helplineModal').classList.remove('hidden');
       if (window.lucide) lucide.createIcons();
     }
@@ -918,10 +919,33 @@
         .replace(/"/g, '&quot;');
     }
 
-    function switchView(viewName) {
+    function pushModalHistory() {
+      try {
+        if (!history.state || !history.state.modal) {
+          history.pushState({ view: state.currentView, modal: true }, '');
+        }
+      } catch (e) {}
+    }
+
+    function closeAllModals() {
+      ['studentRegModal', 'helplineModal', 'confirmModal', 'devPinModal', 'devPanelModal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      state.pendingTestFactory = null;
+      modalCallback = null;
+    }
+
+    function switchView(viewName, historyMode = 'push') {
+      const prevView = state.currentView;
       if (state.currentView === 'exam' && viewName !== 'exam' && state.timerId) {
         clearInterval(state.timerId);
         state.timerId = null;
+      }
+      if (historyMode === 'push' && viewName !== prevView) {
+        try { history.pushState({ view: viewName }, ''); } catch (e) {}
+      } else if (historyMode === 'replace') {
+        try { history.replaceState({ view: viewName }, ''); } catch (e) {}
       }
       state.currentView = viewName;
       ['home', 'exam', 'result', 'history', 'about'].forEach(v => {
@@ -1154,6 +1178,7 @@
         returningNote.classList.add('hidden');
       }
 
+      pushModalHistory();
       document.getElementById('studentRegModal').classList.remove('hidden');
       document.getElementById('regName').focus();
       if (window.lucide) lucide.createIcons();
@@ -1506,7 +1531,7 @@
       saveJSON('lwa_mock_history', state.history);
 
       renderResult(resultObj);
-      switchView('result');
+      switchView('result', 'replace');
 
       if (accuracy >= 60 && window.confetti) {
         try { confetti({ particleCount: 70, spread: 60, origin: { y: 0.65 } }); } catch (e) {}
@@ -1730,7 +1755,25 @@
         state.homeTab = 'full';
         tabFullBtn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition-colors';
         tabChapterBtn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 transition-colors';
-        renderHome();
+        try { history.replaceState({ view: 'home' }, ''); } catch (e) {}
+      window.addEventListener('popstate', (e) => {
+        const anyModalOpen = ['studentRegModal', 'helplineModal', 'confirmModal', 'devPinModal', 'devPanelModal']
+          .some(id => {
+            const el = document.getElementById(id);
+            return el && !el.classList.contains('hidden');
+          });
+        if (anyModalOpen) {
+          closeAllModals();
+          return;
+        }
+        const target = (e.state && e.state.view) ? e.state.view : 'home';
+        if (target === 'exam' && !state.activeTest) {
+          switchView('home', 'pop');
+          return;
+        }
+        switchView(target, 'pop');
+      });
+      renderHome();
       });
       tabChapterBtn.addEventListener('click', () => {
         state.homeTab = 'chapter';
@@ -1877,7 +1920,8 @@
       function triggerHiddenDevLogin() {
         document.getElementById('devPinError').classList.add('hidden');
         document.getElementById('devPinInput').value = '';
-        document.getElementById('devPinModal').classList.remove('hidden');
+        pushModalHistory();
+      document.getElementById('devPinModal').classList.remove('hidden');
         document.getElementById('devPinInput').focus();
       }
       if (new URLSearchParams(window.location.search).get('dev') === 'anurag') {

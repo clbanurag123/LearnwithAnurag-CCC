@@ -52,9 +52,13 @@
       --neu-primary-shadow: 5px 5px 12px #12161f, -4px -4px 10px #2a3242;
       --neu-primary-shadow-active: inset 3px 3px 7px #1e1b4b, inset -2px -2px 6px rgba(129, 140, 248, 0.25);
     }
+    .hidden {
+      display: none;
+    }
     body {
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
       background-color: var(--neu-bg);
+      margin: 0;
     }
     .neu-bar {
       background: var(--neu-bg-bar);
@@ -159,6 +163,61 @@
     .emoji-entry {
       animation: emojiPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+    @keyframes blinkCaret {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .tw-caret {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.05em;
+      background: #4f46e5;
+      margin-left: 3px;
+      vertical-align: -0.15em;
+      animation: blinkCaret 0.75s infinite;
+    }
+    html.dark .tw-caret {
+      background: #818cf8;
+    }
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .splash-float {
+      animation: floatLogo 2.2s ease-in-out infinite;
+    }
+    .curtain-panel {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(0, 0, 0, 0.24) 26px,
+          rgba(255, 255, 255, 0.04) 52px
+        ),
+        linear-gradient(160deg, #0f172a 0%, #1e1b4b 45%, #312e81 100%);
+      transition: transform 1.15s cubic-bezier(0.77, 0, 0.175, 1);
+      will-change: transform;
+    }
+    .curtain-open .curtain-left {
+      transform: translateX(-102%);
+    }
+    .curtain-open .curtain-right {
+      transform: translateX(102%);
+    }
+    .curtain-open .curtain-content {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    .curtain-content {
+      transition: opacity 0.38s ease, transform 0.38s ease;
+    }
+    @keyframes slideInNotif {
+      0% { opacity: 0; transform: translateY(-16px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .notif-pop-in {
+      animation: slideInNotif 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
   </style>
 </head>
 <body class="text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
@@ -198,6 +257,13 @@
         </button>
         <button data-nav="about" type="button" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition-colors hidden sm:inline-flex">
           About
+        </button>
+        <button id="shareWebsiteBtn" type="button" aria-label="Share Website" title="Share Website" class="p-2.5 rounded-xl neu-btn text-indigo-600 dark:text-indigo-400">
+          <i data-lucide="share-2" class="w-4 h-4"></i>
+        </button>
+        <button id="notifBellBtn" type="button" aria-label="Notifications" title="Live Notifications" class="relative p-2.5 rounded-xl neu-btn text-slate-700 dark:text-slate-200">
+          <i data-lucide="bell" class="w-4 h-4"></i>
+          <span id="notifBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center shadow">0</span>
         </button>
         <button id="themeToggle" type="button" aria-label="Toggle dark mode" class="p-2.5 rounded-xl neu-btn text-slate-700 dark:text-slate-200">
           <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
@@ -585,6 +651,50 @@
     </div>
   </footer>
 
+  <!-- Welcome Split Curtain ("Parda") Intro (5-6s Typewriter + Curtain Open) -->
+  <div id="welcomeEntryModal" class="hidden fixed inset-0 z-50 overflow-hidden select-none">
+    <!-- Left & Right Velvet Curtain Panels -->
+    <div class="curtain-panel curtain-left absolute top-0 left-0 w-1/2 h-full border-r border-amber-300/20 shadow-2xl"></div>
+    <div class="curtain-panel curtain-right absolute top-0 right-0 w-1/2 h-full border-l border-amber-300/20 shadow-2xl"></div>
+
+    <!-- Center Stage Content on Curtain -->
+    <div class="curtain-content relative z-10 w-full h-full flex flex-col items-center justify-center px-5 sm:px-8 text-center">
+      <button id="closeWelcomeBtn" type="button" aria-label="Skip intro" class="absolute top-5 right-5 px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold backdrop-blur-sm transition-colors">
+        Skip &rarr;
+      </button>
+
+      <div class="max-w-2xl w-full space-y-6">
+        <div class="flex flex-col items-center gap-4">
+          <div class="splash-float p-2 rounded-2xl bg-white shadow-2xl ring-4 ring-amber-300/40">
+            <img src="data:image/png;base64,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" alt="Learn with Anurag" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-contain" />
+          </div>
+          <span class="px-4 py-1 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-200 text-xs sm:text-sm font-bold tracking-wide uppercase">
+            Learn with Anurag &bull; CCC Online Mock Tests
+          </span>
+        </div>
+
+        <h2 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-tight min-h-[2.75rem] sm:min-h-[3.75rem] drop-shadow-lg">
+          <span id="twTitle">Welcome on Website!</span><span class="tw-caret" style="background:#fbbf24;"></span>
+        </h2>
+
+        <div class="mx-auto max-w-xl rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-5 sm:p-6 space-y-3 shadow-2xl min-h-[7.5rem] flex flex-col justify-center">
+          <p id="twDescEn" class="text-sm sm:text-lg font-semibold text-indigo-100 leading-relaxed"></p>
+          <p id="twDescHi" class="text-base sm:text-xl font-extrabold text-amber-300 leading-relaxed"></p>
+        </div>
+
+        <div class="mx-auto max-w-md space-y-2 pt-1">
+          <div class="h-1.5 w-full rounded-full bg-white/15 overflow-hidden">
+            <div id="welcomeProgressBar" class="h-full rounded-full bg-gradient-to-r from-amber-300 via-amber-400 to-indigo-400" style="width: 100%; transition: width 5s linear;"></div>
+          </div>
+          <div class="flex items-center justify-between text-xs font-semibold text-indigo-200/80">
+            <span>Opening portal...</span>
+            <span id="welcomeCountdown">5s</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Helpline & Mistake Report Modal -->
   <div id="helplineModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="neu-card rounded-3xl max-w-md w-full p-6 space-y-4">
@@ -752,6 +862,9 @@
           <button id="devTabReports" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
             Reports (<span id="devReportsCount">0</span>)
           </button>
+          <button id="devTabNotifs" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 inline-flex items-center gap-1">
+            <i data-lucide="megaphone" class="w-3.5 h-3.5"></i> Broadcast (<span id="devNotifsCount">0</span>)
+          </button>
         </div>
         <div class="flex items-center gap-2 pb-3">
           <button id="devExportCsvBtn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1">
@@ -762,6 +875,91 @@
 
       <div id="devPanelBody" class="p-5 overflow-y-auto flex-1 space-y-3">
         <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Floating Notification Popup Banner -->
+  <div id="liveNotifBanner" class="hidden fixed top-20 right-3 sm:right-5 left-3 sm:left-auto sm:w-[380px] z-50 neu-card rounded-2xl p-4 border-l-4 border-indigo-600 cursor-pointer notif-pop-in">
+    <div class="flex items-start gap-3">
+      <div id="liveNotifIconWrap" class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0 text-lg">
+        🔔
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center justify-between gap-2">
+          <span id="liveNotifSender" class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Learn with Anurag • Live</span>
+          <button id="closeLiveNotifBtn" type="button" aria-label="Close notification" class="p-1 rounded-lg hover:bg-slate-200/70 dark:hover:bg-slate-700/70 text-slate-500">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div id="liveNotifTitle" class="font-extrabold text-sm text-slate-900 dark:text-white leading-snug mt-0.5"></div>
+        <p id="liveNotifMsg" class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Center Modal -->
+  <div id="notifModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="neu-card rounded-3xl max-w-lg w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="p-5 border-b border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div>
+          <h3 class="font-extrabold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+            <i data-lucide="bell-ring" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+            Live Notifications
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">LIVE</span>
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Rank updates &amp; official messages from Learn with Anurag</p>
+        </div>
+        <button id="closeNotifModalBtn" type="button" class="p-2 rounded-xl neu-btn text-slate-500 dark:text-slate-300">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="px-5 py-3 border-b border-slate-200/60 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <button id="enableBrowserNotifBtn" type="button" class="px-3 py-1.5 rounded-xl neu-btn text-xs font-bold text-indigo-600 dark:text-indigo-400 inline-flex items-center gap-1.5">
+          <i data-lucide="bell-plus" class="w-3.5 h-3.5"></i> <span id="browserNotifLabel">Enable Device Alerts</span>
+        </button>
+        <button id="markAllReadBtn" type="button" class="px-3 py-1.5 rounded-xl neu-btn text-xs font-semibold text-slate-600 dark:text-slate-300 inline-flex items-center gap-1">
+          <i data-lucide="check-check" class="w-3.5 h-3.5"></i> Mark all read
+        </button>
+      </div>
+
+      <div id="notifListContainer" class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-3">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Website Modal -->
+  <div id="shareModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="neu-card rounded-3xl max-w-md w-full p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="font-extrabold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+            <i data-lucide="share-2" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+            Share Learn with Anurag
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Apne doston ke saath CCC Live Mock Test portal share karein</p>
+        </div>
+        <button id="closeShareModalBtn" type="button" class="p-2 rounded-xl neu-btn text-slate-500 dark:text-slate-300">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="neu-inset rounded-2xl p-3 flex items-center gap-2">
+        <input id="shareUrlInput" type="text" readonly value="https://alvianrao123.github.io/learn-with-rao-ccc/" class="w-full bg-transparent text-xs font-mono text-slate-700 dark:text-slate-200 focus:outline-none truncate" />
+        <button id="copyShareUrlBtn" type="button" class="px-3 py-1.5 rounded-xl neu-btn-primary text-xs font-bold shrink-0 inline-flex items-center gap-1">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <a id="shareWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition-transform hover:-translate-y-0.5">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+        </a>
+        <a id="shareTelegramLink" href="#" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition-transform hover:-translate-y-0.5">
+          <i data-lucide="send" class="w-4 h-4"></i> Telegram
+        </a>
       </div>
     </div>
   </div>
@@ -866,6 +1064,47 @@
       } catch (e) {}
     }
 
+    function publishNotificationToCloud(notif) {
+      if (!notif || !notif.id) return;
+      // Local update immediately
+      const idx = state.notifications.findIndex(n => n.id === notif.id);
+      if (idx !== -1) state.notifications[idx] = notif;
+      else state.notifications.unshift(notif);
+      state.notifications.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      if (state.notifications.length > 35) state.notifications = state.notifications.slice(0, 35);
+      saveJSON('lwa_notifications', state.notifications);
+      updateNotifBadge();
+      renderNotifCenter();
+
+      if (cloudDb) {
+        try {
+          cloudDb.ref('public_notifications/' + notif.id).set(notif);
+          // Trim older notifications in cloud if > 40
+          cloudDb.ref('public_notifications').once('value').then(snap => {
+            const val = snap.val();
+            if (!val) return;
+            const list = Object.values(val).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+            if (list.length > 40) {
+              list.slice(40).forEach(oldItem => {
+                if (oldItem && oldItem.id) cloudDb.ref('public_notifications/' + oldItem.id).remove().catch(() => {});
+              });
+            }
+          }).catch(() => {});
+        } catch (e) {}
+      }
+    }
+
+    function deleteNotificationFromCloud(notifId) {
+      if (!notifId) return;
+      state.notifications = state.notifications.filter(n => n.id !== notifId);
+      saveJSON('lwa_notifications', state.notifications);
+      if (cloudDb) {
+        try { cloudDb.ref('public_notifications/' + notifId).remove().catch(() => {}); } catch (e) {}
+      }
+      updateNotifBadge();
+      renderNotifCenter();
+    }
+
     // --- 10 CHAPTERS FROM UPLOADED CCC SYLLABUS ---
     const CHAPTERS = [
       { id: 1, title: 'Introduction To Computer', short: 'Ch 1: Computer Intro', desc: 'Hardware, CPU, Input/Output, Memory, Software & IT Gadgets.', durationMin: 10 },
@@ -917,7 +1156,9 @@
       currentStudentMobile: null,
       sessionStudentReady: false,
       pendingTestFactory: null,
-      devTab: 'students'
+      devTab: 'students',
+      notifications: [],
+      editingNotifId: null
     };
 
     let chartInstance = null;
@@ -1113,7 +1354,7 @@
     }
 
     function closeAllModals() {
-      ['studentRegModal', 'helplineModal', 'confirmModal', 'devPinModal', 'devPanelModal'].forEach(id => {
+      ['welcomeEntryModal', 'studentRegModal', 'helplineModal', 'confirmModal', 'devPinModal', 'devPanelModal', 'notifModal', 'shareModal'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
       });
@@ -1425,7 +1666,8 @@
 
     // --- STUDENT REGISTRATION & DEVELOPER PANEL ---
     function requestStartTest(testFactory) {
-      if (state.sessionStudentReady && getCurrentStudent()) {
+      if (getCurrentStudent()) {
+        state.sessionStudentReady = true;
         startTestObj(testFactory());
       } else {
         openStudentRegModal(testFactory);
@@ -1509,6 +1751,207 @@
       return /^[6-9]\d{9}$/.test(digits) ? digits : null;
     }
 
+    // --- LIVE NOTIFICATION & BROADCAST SYSTEM ---
+    let liveNotifTimer = null;
+    let notifInitialSynced = false;
+    const seenNotifVersions = new Map();
+
+    function getNotifLastReadTs() {
+      try { return Number(localStorage.getItem('lwa_notif_last_read') || 0); } catch (e) { return 0; }
+    }
+
+    function setNotifLastReadTs(ts) {
+      try { localStorage.setItem('lwa_notif_last_read', String(ts)); } catch (e) {}
+    }
+
+    function getNotifMeta(category, type) {
+      if (type === 'rank') {
+        return { icon: '🏆', label: 'Live Rank Update', border: 'border-amber-500', badge: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300', iconBg: 'bg-amber-100 dark:bg-amber-950 text-amber-600' };
+      }
+      if (category === 'exam') {
+        return { icon: '📝', label: 'Exam Update', border: 'border-sky-500', badge: 'bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300', iconBg: 'bg-sky-100 dark:bg-sky-950 text-sky-600' };
+      }
+      if (category === 'congrats') {
+        return { icon: '🎉', label: 'Congratulations', border: 'border-emerald-500', badge: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300', iconBg: 'bg-emerald-100 dark:bg-emerald-950 text-emerald-600' };
+      }
+      if (category === 'urgent') {
+        return { icon: '🚨', label: 'Important Alert', border: 'border-rose-500', badge: 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300', iconBg: 'bg-rose-100 dark:bg-rose-950 text-rose-600' };
+      }
+      return { icon: '📢', label: 'Official Notice', border: 'border-indigo-600', badge: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300', iconBg: 'bg-indigo-100 dark:bg-indigo-950 text-indigo-600' };
+    }
+
+    function updateNotifBadge() {
+      const badge = document.getElementById('notifBadge');
+      if (!badge) return;
+      const lastRead = getNotifLastReadTs();
+      const unread = state.notifications.filter(n => (n.updatedAt || n.ts || 0) > lastRead).length;
+      if (unread > 0) {
+        badge.textContent = unread > 9 ? '9+' : String(unread);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function updateBrowserNotifBtn() {
+      const labelEl = document.getElementById('browserNotifLabel');
+      if (!labelEl) return;
+      if (!('Notification' in window)) {
+        labelEl.textContent = 'In-App Alerts Active';
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        labelEl.textContent = 'Device Alerts ON ✓';
+      } else if (Notification.permission === 'denied') {
+        labelEl.textContent = 'Blocked in Browser';
+      } else {
+        labelEl.textContent = 'Enable Device Alerts';
+      }
+    }
+
+    function showLiveNotifPopup(notif) {
+      if (!notif) return;
+      const banner = document.getElementById('liveNotifBanner');
+      if (!banner) return;
+      const meta = getNotifMeta(notif.category, notif.type);
+      banner.className = `fixed top-20 right-3 sm:right-5 left-3 sm:left-auto sm:w-[380px] z-50 neu-card rounded-2xl p-4 border-l-4 ${meta.border} cursor-pointer notif-pop-in`;
+      const iconWrap = document.getElementById('liveNotifIconWrap');
+      iconWrap.className = `w-10 h-10 rounded-xl ${meta.iconBg} flex items-center justify-center shrink-0 text-lg`;
+      iconWrap.textContent = meta.icon;
+      document.getElementById('liveNotifSender').textContent = `${notif.sender || 'Learn with Anurag'} • ${meta.label}`;
+      document.getElementById('liveNotifTitle').textContent = notif.title || 'New Notification';
+      document.getElementById('liveNotifMsg').textContent = notif.message || '';
+      if (window.lucide) lucide.createIcons();
+
+      if (liveNotifTimer) clearTimeout(liveNotifTimer);
+      liveNotifTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 8000);
+
+      // Optional native browser/device notification if user allowed it
+      try {
+        if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification(notif.title || 'Learn with Anurag', {
+            body: notif.message || '',
+            tag: notif.id
+          });
+        }
+      } catch (e) {}
+    }
+
+    function renderNotifCenter() {
+      const container = document.getElementById('notifListContainer');
+      if (!container) return;
+      updateBrowserNotifBtn();
+      const lastRead = getNotifLastReadTs();
+
+      if (state.notifications.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 px-4 rounded-2xl neu-inset">
+            <div class="text-3xl mb-2">🔔</div>
+            <p class="text-sm font-bold text-slate-700 dark:text-slate-200">Abhi koi notification nahi hai</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Live rank updates aur Learn with Anurag ke messages yahan dikhenge.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.notifications.map(n => {
+        const meta = getNotifMeta(n.category, n.type);
+        const isUnread = (n.updatedAt || n.ts || 0) > lastRead;
+        const editedBadge = n.edited ? '<span class="text-[10px] font-semibold text-slate-400 italic">(Edited)</span>' : '';
+        return `
+          <div class="neu-card-sm rounded-2xl p-4 border-l-4 ${meta.border} ${isUnread ? 'ring-1 ring-indigo-400/60' : ''}">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl ${meta.iconBg} flex items-center justify-center shrink-0 text-base">
+                ${meta.icon}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${meta.badge}">${meta.label}</span>
+                    ${isUnread ? '<span class="w-2 h-2 rounded-full bg-rose-500 inline-block"></span>' : ''}
+                    ${editedBadge}
+                  </div>
+                  <span class="text-[10px] text-slate-400 font-medium">${escapeHtml(n.createdAt || '')}</span>
+                </div>
+                <div class="font-extrabold text-sm text-slate-900 dark:text-white mt-1.5 leading-snug">${escapeHtml(n.title || '')}</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed whitespace-pre-line">${escapeHtml(n.message || '')}</p>
+                <div class="text-[10px] font-semibold text-indigo-600 dark:text-indigo-400 mt-2">— ${escapeHtml(n.sender || 'Learn with Anurag')}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openNotifModal() {
+      pushModalHistory();
+      renderNotifCenter();
+      document.getElementById('notifModal').classList.remove('hidden');
+      const latestTs = state.notifications.reduce((mx, n) => Math.max(mx, n.updatedAt || n.ts || 0), Date.now());
+      setNotifLastReadTs(latestTs);
+      updateNotifBadge();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function getStudentAllTimeRank(stu, extraUpdatedStu = null) {
+      if (!stu || !stu.mobile) return null;
+      const myKey = getPublicRankKey(stu.mobile);
+      const baseList = (cloudDb && state.publicRanks.length > 0) ? [...state.publicRanks] : [...state.students];
+      const map = new Map();
+      baseList.forEach(item => {
+        const k = item.rankKey || (item.mobile ? getPublicRankKey(item.mobile) : null);
+        if (k) map.set(k, { rankKey: k, pts: Number(item.alltimePts || 0) });
+      });
+      if (extraUpdatedStu && extraUpdatedStu.mobile) {
+        const ek = getPublicRankKey(extraUpdatedStu.mobile);
+        map.set(ek, { rankKey: ek, pts: Number(extraUpdatedStu.alltimePts || 0) });
+      }
+      if (!map.has(myKey)) return null;
+      const sorted = Array.from(map.values()).sort((a, b) => b.pts - a.pts);
+      const idx = sorted.findIndex(item => item.rankKey === myKey);
+      return idx !== -1 ? idx + 1 : null;
+    }
+
+    function broadcastRankChangeNotification(curStudent, prevRank, newRank, pointsEarned) {
+      if (!curStudent || pointsEarned <= 0 || !newRank) return;
+      let title = '';
+      let message = '';
+      if (newRank === 1 && prevRank !== 1) {
+        title = '🏆 New #1 Topper on Learn with Anurag!';
+        message = `🎉 Badhai ho! ${curStudent.name} ne live test me ${pointsEarned} pts score karke Rank #1 (Total: ${curStudent.alltimePts} pts) hasil kar li hai! Kya aap inhe beat kar sakte hain?`;
+      } else if (prevRank !== null && newRank < prevRank) {
+        title = `🚀 Live Rank Up! (#${prevRank} → #${newRank})`;
+        message = `🔥 Shandar! ${curStudent.name} ne live mock test dekar apni rank #${prevRank} se #${newRank} par upgrade kar li hai (Total: ${curStudent.alltimePts} pts). Aap bhi test dekar apni rank badhayein!`;
+      } else if (prevRank === null && newRank <= 3) {
+        title = `🌟 New Top ${newRank} Challenger!`;
+        message = `👏 ${curStudent.name} ne live test me ${pointsEarned} pts ke saath seedha Rank #${newRank} par entry maar li hai!`;
+      } else if (prevRank === null) {
+        title = `🎯 New Live Score Update! (Rank #${newRank})`;
+        message = `✨ ${curStudent.name} ne live test complete karke ${pointsEarned} pts ke saath Leaderboard par Rank #${newRank} hasil ki hai!`;
+      } else {
+        return; // Rank did not improve
+      }
+
+      const now = Date.now();
+      const notifObj = {
+        id: 'rank_' + now + '_' + Math.random().toString(36).slice(2, 6),
+        type: 'rank',
+        category: 'rank',
+        title,
+        message,
+        sender: 'Learn with Anurag • Live Ranking',
+        createdAt: new Date(now).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }),
+        ts: now,
+        updatedAt: now,
+        edited: false
+      };
+      seenNotifVersions.set(notifObj.id, notifObj.updatedAt);
+      publishNotificationToCloud(notifObj);
+      showLiveNotifPopup(notifObj);
+    }
+
     function renderDevPanel() {
       const badge = document.getElementById('devCloudBadge');
       if (badge) {
@@ -1522,16 +1965,17 @@
       }
       document.getElementById('devStudentsCount').textContent = state.students.length;
       document.getElementById('devReportsCount').textContent = state.reports.length;
+      const devNotifsCountEl = document.getElementById('devNotifsCount');
+      if (devNotifsCountEl) devNotifsCountEl.textContent = state.notifications.length;
 
       const sBtn = document.getElementById('devTabStudents');
       const rBtn = document.getElementById('devTabReports');
-      if (state.devTab === 'students') {
-        sBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white';
-        rBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
-      } else {
-        rBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white';
-        sBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
-      }
+      const nBtn = document.getElementById('devTabNotifs');
+      const activeCls = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white inline-flex items-center gap-1';
+      const inactiveCls = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 inline-flex items-center gap-1';
+      sBtn.className = state.devTab === 'students' ? activeCls : inactiveCls;
+      rBtn.className = state.devTab === 'reports' ? activeCls : inactiveCls;
+      if (nBtn) nBtn.className = state.devTab === 'notifs' ? activeCls : inactiveCls;
 
       const body = document.getElementById('devPanelBody');
       if (state.devTab === 'students') {
@@ -1550,6 +1994,7 @@
                     <th class="px-3 py-2.5">All-Time Pts</th>
                     <th class="px-3 py-2.5">Tests</th>
                     <th class="px-3 py-2.5">Last Active</th>
+                    <th class="px-3 py-2.5 text-right">Action</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
@@ -1561,13 +2006,194 @@
                       <td class="px-3 py-2.5 font-bold">${s.alltimePts || 0}</td>
                       <td class="px-3 py-2.5">${s.testsTaken || 0}</td>
                       <td class="px-3 py-2.5 text-xs text-slate-500">${escapeHtml(s.lastActive || '-')}</td>
+                      <td class="px-3 py-2.5 text-right">
+                        <button type="button" data-del-student="${escapeHtml(s.mobile)}" class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-xs font-bold transition-colors">
+                          Delete
+                        </button>
+                      </td>
                     </tr>
                   `).join('')}
                 </tbody>
               </table>
             </div>
           `;
+          body.querySelectorAll('[data-del-student]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const mob = btn.dataset.delStudent;
+              const target = state.students.find(st => st.mobile === mob);
+              const label = target ? `${target.name} (+91 ${mob})` : `+91 ${mob}`;
+              openConfirm(
+                'Delete Candidate Data',
+                `Are you sure you want to permanently delete ${label} from the Developer Directory and Live Leaderboard?`,
+                () => {
+                  state.students = state.students.filter(st => st.mobile !== mob);
+                  saveJSON('lwa_students', state.students);
+                  const rKey = getPublicRankKey(mob);
+                  state.publicRanks = state.publicRanks.filter(pr => pr.rankKey !== rKey);
+                  if (state.currentStudentMobile === mob) {
+                    state.currentStudentMobile = null;
+                    state.sessionStudentReady = false;
+                    localStorage.removeItem('lwa_current_mobile');
+                  }
+                  if (cloudDb) {
+                    cloudDb.ref('dev_students/' + mob).remove().catch(() => {});
+                    cloudDb.ref('public_ranks/' + rKey).remove().catch(() => {});
+                  }
+                  renderDevPanel();
+                  renderLeaderboard();
+                  showToast('Candidate data deleted.');
+                }
+              );
+            });
+          });
         }
+      } else if (state.devTab === 'notifs') {
+        const editingItem = state.editingNotifId ? state.notifications.find(n => n.id === state.editingNotifId) : null;
+        body.innerHTML = `
+          <div class="border border-indigo-200 dark:border-indigo-900 rounded-2xl p-4 bg-indigo-50/50 dark:bg-indigo-950/30 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-extrabold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
+                <i data-lucide="${editingItem ? 'pencil' : 'megaphone'}" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+                ${editingItem ? 'Edit Sent Notification (Live Update)' : 'Send Website Broadcast Message'}
+              </h4>
+              ${editingItem ? '<button id="devNotifCancelEditBtn" type="button" class="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline">Cancel Edit</button>' : ''}
+            </div>
+            <form id="devNotifForm" class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Category</label>
+                  <select id="devNotifCategory" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="announcement" ${(!editingItem || editingItem.category === 'announcement') ? 'selected' : ''}>📢 Official Notice</option>
+                    <option value="exam" ${(editingItem && editingItem.category === 'exam') ? 'selected' : ''}>📝 Exam Update</option>
+                    <option value="congrats" ${(editingItem && editingItem.category === 'congrats') ? 'selected' : ''}>🎉 Congratulations</option>
+                    <option value="urgent" ${(editingItem && editingItem.category === 'urgent') ? 'selected' : ''}>🚨 Important Alert</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Notification Title *</label>
+                  <input id="devNotifTitle" type="text" required maxlength="100" value="${editingItem ? escapeHtml(editingItem.title) : ''}" placeholder="e.g. 📢 New CCC Live Test Ready!" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Message (Hindi / English) *</label>
+                <textarea id="devNotifMessage" rows="3" required maxlength="500" placeholder="Sabhi students ko yahan se live message bhejein..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">${editingItem ? escapeHtml(editingItem.message) : ''}</textarea>
+              </div>
+              <div class="flex items-center justify-end gap-2">
+                <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm">
+                  <i data-lucide="send" class="w-3.5 h-3.5"></i> ${editingItem ? 'Update Live Message' : 'Send to All Users'}
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="space-y-2.5 pt-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              All Live Notifications (${state.notifications.length})
+            </div>
+            ${state.notifications.length === 0 ? '<div class="text-center py-6 text-xs text-slate-500">No notifications sent yet.</div>' : state.notifications.map(n => {
+              const meta = getNotifMeta(n.category, n.type);
+              return `
+                <div class="border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${meta.badge}">${meta.icon} ${meta.label}</span>
+                      ${n.edited ? '<span class="text-[10px] text-slate-400 italic">(Edited)</span>' : ''}
+                      <span class="text-[11px] text-slate-500">${escapeHtml(n.createdAt || '')}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" data-edit-notif="${escapeHtml(n.id)}" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 text-xs font-bold">
+                        Edit
+                      </button>
+                      <button type="button" data-del-notif="${escapeHtml(n.id)}" class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 hover:bg-rose-100 text-xs font-bold">
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                  <div class="font-bold text-sm text-slate-900 dark:text-white">${escapeHtml(n.title || '')}</div>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 whitespace-pre-line">${escapeHtml(n.message || '')}</p>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        const cancelEditBtn = document.getElementById('devNotifCancelEditBtn');
+        if (cancelEditBtn) {
+          cancelEditBtn.addEventListener('click', () => {
+            state.editingNotifId = null;
+            renderDevPanel();
+          });
+        }
+
+        const notifForm = document.getElementById('devNotifForm');
+        if (notifForm) {
+          notifForm.addEventListener('submit', (ev) => {
+            ev.preventDefault();
+            const category = document.getElementById('devNotifCategory').value;
+            const title = document.getElementById('devNotifTitle').value.trim();
+            const message = document.getElementById('devNotifMessage').value.trim();
+            if (!title || !message) return;
+            const now = Date.now();
+            if (editingItem) {
+              const updated = {
+                ...editingItem,
+                type: editingItem.type === 'rank' ? 'rank' : 'broadcast',
+                category,
+                title,
+                message,
+                updatedAt: now,
+                edited: true
+              };
+              state.editingNotifId = null;
+              seenNotifVersions.set(updated.id, updated.updatedAt);
+              publishNotificationToCloud(updated);
+              showLiveNotifPopup(updated);
+              renderDevPanel();
+              showToast('Notification updated live for all users!');
+            } else {
+              const newNotif = {
+                id: 'dev_' + now + '_' + Math.random().toString(36).slice(2, 6),
+                type: 'broadcast',
+                category,
+                title,
+                message,
+                sender: 'Learn with Anurag • Developer',
+                createdAt: new Date(now).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }),
+                ts: now,
+                updatedAt: now,
+                edited: false
+              };
+              seenNotifVersions.set(newNotif.id, newNotif.updatedAt);
+              publishNotificationToCloud(newNotif);
+              showLiveNotifPopup(newNotif);
+              renderDevPanel();
+              showToast('Broadcast sent live to all users!');
+            }
+          });
+        }
+
+        body.querySelectorAll('[data-edit-notif]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.editingNotifId = btn.dataset.editNotif;
+            renderDevPanel();
+          });
+        });
+
+        body.querySelectorAll('[data-del-notif]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const nid = btn.dataset.delNotif;
+            openConfirm(
+              'Delete Notification',
+              'Remove this notification from the website for all users?',
+              () => {
+                if (state.editingNotifId === nid) state.editingNotifId = null;
+                deleteNotificationFromCloud(nid);
+                renderDevPanel();
+                showToast('Notification deleted.');
+              }
+            );
+          });
+        });
       } else {
         if (state.reports.length === 0) {
           body.innerHTML = '<div class="text-center py-8 text-sm text-slate-500">No mistake or helpline reports submitted yet.</div>';
@@ -1819,6 +2445,7 @@
       const pointsEarned = correct;
       const curStudent = getCurrentStudent();
       if (curStudent) {
+        const prevRank = getStudentAllTimeRank(curStudent);
         const { dayKey, monthKey } = getDateKeys();
         if (curStudent.lastDay !== dayKey) {
           curStudent.dailyPts = 0;
@@ -1834,7 +2461,9 @@
         curStudent.testsTaken = (curStudent.testsTaken || 0) + 1;
         curStudent.lastActive = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
         saveJSON('lwa_students', state.students);
+        const newRank = getStudentAllTimeRank(curStudent, curStudent);
         syncStudentToCloud(curStudent);
+        broadcastRankChangeNotification(curStudent, prevRank, newRank, pointsEarned);
       }
 
       const elapsedSec = state.testMode === 'exam' ? Math.max(1, state.totalDurationSec - state.timerSec) : 0;
@@ -2071,6 +2700,9 @@
       state.students = loadJSON('lwa_students', []);
       state.reports = loadJSON('lwa_dev_reports', []);
       state.currentStudentMobile = loadJSON('lwa_current_mobile', null);
+      if (getCurrentStudent()) {
+        state.sessionStudentReady = true;
+      }
 
       if (loadTheme() === 'dark') {
         document.documentElement.classList.add('dark');
@@ -2222,6 +2854,39 @@
         document.getElementById('regReturningNote').classList.add('hidden');
         mobileInput.focus();
       });
+      function registerOrUpdateStudent(nameVal, mobileVal, avatarVal) {
+        const { dayKey, monthKey } = getDateKeys();
+        let existing = state.students.find(s => s.mobile === mobileVal);
+        if (existing) {
+          existing.name = nameVal;
+          if (avatarVal !== undefined) existing.avatar = avatarVal;
+          existing.lastActive = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        } else {
+          existing = {
+            id: Date.now(),
+            name: nameVal,
+            mobile: mobileVal,
+            avatar: avatarVal || '',
+            dailyPts: 0,
+            monthlyPts: 0,
+            alltimePts: 0,
+            testsTaken: 0,
+            lastDay: dayKey,
+            lastMonth: monthKey,
+            lastActive: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+            color: AVATAR_COLORS[state.students.length % AVATAR_COLORS.length]
+          };
+          state.students.push(existing);
+        }
+        state.currentStudentMobile = mobileVal;
+        state.sessionStudentReady = true;
+        saveJSON('lwa_students', state.students);
+        saveJSON('lwa_current_mobile', state.currentStudentMobile);
+        syncStudentToCloud(existing);
+        renderLeaderboard();
+        return existing;
+      }
+
       document.getElementById('studentRegForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const errEl = document.getElementById('regError');
@@ -2244,41 +2909,114 @@
         }
         errEl.classList.add('hidden');
 
-        const { dayKey, monthKey } = getDateKeys();
-        let existing = state.students.find(s => s.mobile === mobileVal);
-        if (existing) {
-          existing.name = nameVal;
-          existing.avatar = state.pendingAvatar || '';
-          existing.lastActive = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-        } else {
-          existing = {
-            id: Date.now(),
-            name: nameVal,
-            mobile: mobileVal,
-            avatar: state.pendingAvatar || '',
-            dailyPts: 0,
-            monthlyPts: 0,
-            alltimePts: 0,
-            testsTaken: 0,
-            lastDay: dayKey,
-            lastMonth: monthKey,
-            lastActive: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
-            color: AVATAR_COLORS[state.students.length % AVATAR_COLORS.length]
-          };
-          state.students.push(existing);
-        }
-        state.currentStudentMobile = mobileVal;
-        state.sessionStudentReady = true;
-        saveJSON('lwa_students', state.students);
-        saveJSON('lwa_current_mobile', state.currentStudentMobile);
-        syncStudentToCloud(existing);
-        renderLeaderboard();
+        registerOrUpdateStudent(nameVal, mobileVal, state.pendingAvatar || '');
 
         const factory = state.pendingTestFactory;
         closeStudentRegModal();
         showToast(`Welcome, ${nameVal}! Best of luck for your CCC test.`);
         if (factory) startTestObj(factory());
       });
+
+      // Welcome Split Curtain ("Parda") Intro (5s Typewriter + ~1.15s Curtain Open)
+      let welcomeAutoTimer = null;
+      let welcomeTickTimer = null;
+      let welcomeTypeTimer = null;
+      let welcomeHideTimer = null;
+
+      function closeWelcomeEntryModal(immediate = false) {
+        if (welcomeAutoTimer) { clearTimeout(welcomeAutoTimer); welcomeAutoTimer = null; }
+        if (welcomeTickTimer) { clearInterval(welcomeTickTimer); welcomeTickTimer = null; }
+        if (welcomeTypeTimer) { clearInterval(welcomeTypeTimer); welcomeTypeTimer = null; }
+        if (welcomeHideTimer) { clearTimeout(welcomeHideTimer); welcomeHideTimer = null; }
+        const modal = document.getElementById('welcomeEntryModal');
+        if (!modal || modal.classList.contains('hidden')) return;
+        if (immediate) {
+          modal.classList.remove('curtain-open');
+          modal.classList.add('hidden');
+          return;
+        }
+        modal.classList.add('curtain-open');
+        welcomeHideTimer = setTimeout(() => {
+          modal.classList.add('hidden');
+          modal.classList.remove('curtain-open');
+        }, 1180);
+      }
+
+      function openWelcomeEntryModal() {
+        const modal = document.getElementById('welcomeEntryModal');
+        if (!modal) return;
+        const titleEl = document.getElementById('twTitle');
+        const enEl = document.getElementById('twDescEn');
+        const hiEl = document.getElementById('twDescHi');
+        const barEl = document.getElementById('welcomeProgressBar');
+        const cdEl = document.getElementById('welcomeCountdown');
+
+        const fullTitle = 'Welcome on Website!';
+        const fullEn = 'Free CCC Online Mock Test Portal • 2,500+ Bilingual Questions, Instant Solutions & Live Ranking';
+        const fullHi = 'आशा करता हूँ आपको यह वेबसाइट पसंद आएगी! 🙏✨';
+
+        titleEl.textContent = '';
+        enEl.textContent = '';
+        hiEl.textContent = '';
+        if (cdEl) cdEl.textContent = '5s';
+
+        pushModalHistory();
+        modal.classList.remove('curtain-open');
+        modal.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+
+        if (barEl) {
+          barEl.style.transition = 'none';
+          barEl.style.width = '100%';
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              barEl.style.transition = 'width 5s linear';
+              barEl.style.width = '0%';
+            });
+          });
+        }
+
+        let step = 0;
+        const totalChars = fullTitle.length + fullEn.length + fullHi.length;
+        welcomeTypeTimer = setInterval(() => {
+          step += 2;
+          if (step <= fullTitle.length) {
+            titleEl.textContent = fullTitle.slice(0, step);
+          } else if (step <= fullTitle.length + fullEn.length) {
+            titleEl.textContent = fullTitle;
+            enEl.textContent = fullEn.slice(0, step - fullTitle.length);
+          } else {
+            titleEl.textContent = fullTitle;
+            enEl.textContent = fullEn;
+            hiEl.textContent = fullHi.slice(0, step - fullTitle.length - fullEn.length);
+          }
+          if (step >= totalChars) {
+            clearInterval(welcomeTypeTimer);
+            welcomeTypeTimer = null;
+          }
+        }, 32);
+
+        let secLeft = 5;
+        welcomeTickTimer = setInterval(() => {
+          secLeft -= 1;
+          if (cdEl && secLeft >= 0) cdEl.textContent = `${secLeft}s`;
+          if (secLeft <= 0) {
+            clearInterval(welcomeTickTimer);
+            welcomeTickTimer = null;
+          }
+        }, 1000);
+
+        // At 5.0s, open the split curtain ("parda") over ~1.15s (total ~6.15s)
+        welcomeAutoTimer = setTimeout(() => {
+          closeWelcomeEntryModal(false);
+        }, 5000);
+      }
+
+      document.getElementById('closeWelcomeBtn').addEventListener('click', () => closeWelcomeEntryModal(false));
+
+      if (new URLSearchParams(window.location.search).get('dev') !== 'anurag') {
+        openWelcomeEntryModal();
+      }
 
       // Hidden Developer Access (NO visible button for regular users):
       // Open via ?dev=anurag in URL or press Ctrl+Shift+D
@@ -2316,11 +3054,9 @@
         if (cloudDb) {
           cloudDb.ref('dev_students').once('value').then(snap => {
             const val = snap.val();
-            if (val) {
-              state.students = Object.values(val);
-              saveJSON('lwa_students', state.students);
-              renderDevPanel();
-            }
+            state.students = val ? Object.values(val) : [];
+            saveJSON('lwa_students', state.students);
+            renderDevPanel();
           }).catch(() => {});
           cloudDb.ref('dev_reports').once('value').then(snap => {
             const val = snap.val();
@@ -2344,6 +3080,10 @@
         state.devTab = 'reports';
         renderDevPanel();
       });
+      document.getElementById('devTabNotifs').addEventListener('click', () => {
+        state.devTab = 'notifs';
+        renderDevPanel();
+      });
       document.getElementById('devExportCsvBtn').addEventListener('click', () => {
         let csv = '';
         let filename = '';
@@ -2352,6 +3092,10 @@
           const sorted = [...state.students].sort((a, b) => (b.alltimePts || 0) - (a.alltimePts || 0));
           csv += sorted.map((s, i) => `${i + 1},"${s.name.replace(/"/g, '""')}",+91${s.mobile},${s.alltimePts || 0},${s.testsTaken || 0},"${s.lastActive || ''}"`).join('\n');
           filename = 'learnwithanurag_students.csv';
+        } else if (state.devTab === 'notifs') {
+          csv = 'Date,Type,Category,Title,Message,Sender\n';
+          csv += state.notifications.map(n => `"${n.createdAt || ''}","${n.type || ''}","${n.category || ''}","${(n.title || '').replace(/"/g, '""')}","${(n.message || '').replace(/"/g, '""')}","${(n.sender || '').replace(/"/g, '""')}"`).join('\n');
+          filename = 'learnwithanurag_notifications.csv';
         } else {
           csv = 'Date,Name,Mobile,Test,Question ID,Status,Message\n';
           csv += state.reports.map(r => `"${r.createdAt}","${r.name.replace(/"/g, '""')}","${r.mobile ? '+91' + r.mobile : ''}","${(r.testTitle || '').replace(/"/g, '""')}","${r.questionId || ''}","${r.status}","${(r.message || '').replace(/"/g, '""')}"`).join('\n');
@@ -2477,7 +3221,7 @@
         history.pushState({ view: 'home', homeTab: 'full' }, '', '#main');
       } catch (e) {}
       window.addEventListener('popstate', (e) => {
-        const anyModalOpen = ['studentRegModal', 'helplineModal', 'confirmModal', 'devPinModal', 'devPanelModal']
+        const anyModalOpen = ['welcomeEntryModal', 'studentRegModal', 'helplineModal', 'confirmModal', 'devPinModal', 'devPanelModal', 'notifModal', 'shareModal']
           .some(id => {
             const el = document.getElementById(id);
             return el && !el.classList.contains('hidden');
@@ -2515,12 +3259,164 @@
         }
         switchView(st.view, 'pop');
       });
+      // Share Website button & modal
+      function getWebsiteShareUrl() {
+        const loc = window.location.href || '';
+        if (loc.startsWith('http://') || loc.startsWith('https://')) {
+          const clean = loc.split('#')[0].split('?')[0];
+          if (!clean.includes('localhost') && !clean.includes('127.0.0.1') && !clean.includes('sandbox')) {
+            return clean;
+          }
+        }
+        return 'https://alvianrao123.github.io/learn-with-rao-ccc/';
+      }
+
+      function openShareModal() {
+        const shareUrl = getWebsiteShareUrl();
+        const shareText = `🎓 Learn with Anurag — Free CCC Live Mock Tests & All-Time Leaderboard!\nAbhi apna Live Test dein aur apni Rank check karein 👇\n${shareUrl}`;
+        const urlInput = document.getElementById('shareUrlInput');
+        if (urlInput) urlInput.value = shareUrl;
+        const wa = document.getElementById('shareWhatsappLink');
+        if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(shareText);
+        const tg = document.getElementById('shareTelegramLink');
+        if (tg) tg.href = 'https://t.me/share/url?url=' + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent('🎓 Learn with Anurag — Free CCC Live Mock Tests & All-Time Leaderboard!');
+        pushModalHistory();
+        document.getElementById('shareModal').classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      document.getElementById('shareWebsiteBtn').addEventListener('click', () => {
+        const shareUrl = getWebsiteShareUrl();
+        const shareData = {
+          title: 'Learn with Anurag — CCC Live Mock Tests',
+          text: '🎓 Free CCC Live Mock Tests, Chapterwise Practice & Live Leaderboard par apni rank check karein!',
+          url: shareUrl
+        };
+        if (navigator.share) {
+          navigator.share(shareData).catch((err) => {
+            if (err && err.name !== 'AbortError') openShareModal();
+          });
+        } else {
+          openShareModal();
+        }
+      });
+
+      document.getElementById('closeShareModalBtn').addEventListener('click', () => {
+        document.getElementById('shareModal').classList.add('hidden');
+      });
+      document.getElementById('shareModal').addEventListener('click', (e) => {
+        if (e.target.id === 'shareModal') document.getElementById('shareModal').classList.add('hidden');
+      });
+      document.getElementById('copyShareUrlBtn').addEventListener('click', () => {
+        const urlVal = document.getElementById('shareUrlInput').value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(urlVal).then(() => {
+            showToast('Website link copied! 🔗');
+          }).catch(() => {
+            document.getElementById('shareUrlInput').select();
+            document.execCommand('copy');
+            showToast('Website link copied! 🔗');
+          });
+        } else {
+          document.getElementById('shareUrlInput').select();
+          document.execCommand('copy');
+          showToast('Website link copied! 🔗');
+        }
+      });
+
+      // Notification Center controls
+      state.notifications = loadJSON('lwa_notifications', []);
+      state.notifications.forEach(n => {
+        if (n && n.id) seenNotifVersions.set(n.id, n.updatedAt || n.ts || 0);
+      });
+      updateNotifBadge();
+
+      document.getElementById('notifBellBtn').addEventListener('click', openNotifModal);
+      document.getElementById('closeNotifModalBtn').addEventListener('click', () => {
+        document.getElementById('notifModal').classList.add('hidden');
+      });
+      document.getElementById('notifModal').addEventListener('click', (e) => {
+        if (e.target.id === 'notifModal') {
+          document.getElementById('notifModal').classList.add('hidden');
+        }
+      });
+      document.getElementById('markAllReadBtn').addEventListener('click', () => {
+        setNotifLastReadTs(Date.now());
+        updateNotifBadge();
+        renderNotifCenter();
+        showToast('All notifications marked as read.');
+      });
+      document.getElementById('enableBrowserNotifBtn').addEventListener('click', () => {
+        if (!('Notification' in window)) {
+          showToast('Live in-app notifications are already active!');
+          return;
+        }
+        if (Notification.permission === 'granted') {
+          showToast('Device alerts are already enabled!');
+          updateBrowserNotifBtn();
+          return;
+        }
+        Notification.requestPermission().then(perm => {
+          updateBrowserNotifBtn();
+          if (perm === 'granted') {
+            showToast('Device notification alerts enabled! 🔔');
+          } else {
+            showToast('In-app notifications will still work on the website.');
+          }
+        }).catch(() => {});
+      });
+      document.getElementById('closeLiveNotifBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.getElementById('liveNotifBanner').classList.add('hidden');
+      });
+      document.getElementById('liveNotifBanner').addEventListener('click', () => {
+        document.getElementById('liveNotifBanner').classList.add('hidden');
+        openNotifModal();
+      });
+
       renderHome();
       if (cloudDb) {
         cloudDb.ref('public_ranks').on('value', (snap) => {
           const val = snap.val() || {};
           state.publicRanks = Object.values(val);
           renderLeaderboard();
+        });
+        cloudDb.ref('public_notifications').on('value', (snap) => {
+          const val = snap.val() || {};
+          const incoming = Object.values(val).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+          const newlyChanged = [];
+          incoming.forEach(item => {
+            if (!item || !item.id) return;
+            const ver = item.updatedAt || item.ts || 0;
+            if (!seenNotifVersions.has(item.id) || seenNotifVersions.get(item.id) < ver) {
+              newlyChanged.push(item);
+              seenNotifVersions.set(item.id, ver);
+            }
+          });
+          state.notifications = incoming;
+          saveJSON('lwa_notifications', state.notifications);
+          updateNotifBadge();
+          if (!document.getElementById('notifModal').classList.contains('hidden')) {
+            renderNotifCenter();
+          }
+          if (!document.getElementById('devPanelModal').classList.contains('hidden') && state.devTab === 'notifs') {
+            renderDevPanel();
+          }
+          if (notifInitialSynced && newlyChanged.length > 0) {
+            showLiveNotifPopup(newlyChanged[0]);
+          } else if (!notifInitialSynced && incoming.length > 0) {
+            // Show latest unread developer broadcast from last 24h on fresh visit (after splash)
+            const lastRead = getNotifLastReadTs();
+            const recentDev = incoming.find(n => n.type === 'broadcast' && (n.updatedAt || n.ts || 0) > lastRead && (Date.now() - (n.ts || 0)) < 86400000);
+            if (recentDev) {
+              setTimeout(() => {
+                if (document.getElementById('welcomeEntryModal').classList.contains('hidden')) {
+                  showLiveNotifPopup(recentDev);
+                }
+              }, 7000);
+            }
+          }
+          notifInitialSynced = true;
         });
       }
       if (window.lucide) lucide.createIcons();

@@ -314,6 +314,9 @@
         <button data-nav="chapters" type="button" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition-colors hidden sm:inline-flex">
           Chapters
         </button>
+        <button data-nav="notes" type="button" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition-colors hidden md:inline-flex">
+          Chapter Notes
+        </button>
         <button data-nav="history" type="button" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition-colors hidden sm:inline-flex">
           History
         </button>
@@ -353,6 +356,10 @@
           <button type="button" data-drawer-nav="chapters" class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl neu-btn text-sm font-bold text-slate-800 dark:text-slate-100 justify-start">
             <i data-lucide="book-open" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
             <span>Chapters</span>
+          </button>
+          <button type="button" data-drawer-nav="notes" class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl neu-btn text-sm font-bold text-slate-800 dark:text-slate-100 justify-start">
+            <i data-lucide="file-text" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+            <span>Chapter Notes</span>
           </button>
           <button type="button" data-drawer-nav="history" class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl neu-btn text-sm font-bold text-slate-800 dark:text-slate-100 justify-start">
             <i data-lucide="history" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
@@ -536,6 +543,34 @@
 
       <div id="chaptersPageGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- VIEW 1C: FULL-WINDOW CHAPTER NOTES READER -->
+    <section id="view-notes" class="hidden fixed inset-0 z-50 overflow-y-auto bg-[#e6ebf2] dark:bg-[#1e2430] text-slate-800 dark:text-slate-100">
+      <!-- Sticky Top Bar -->
+      <div class="sticky top-0 z-20 neu-bar">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button id="notesBackHomeBtn" type="button" class="px-3.5 py-2 rounded-xl neu-btn text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> Back
+            </button>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">Chapter Notes</h2>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">CCC Complete Theory Notes (हिंदी + English Terms)</p>
+            </div>
+          </div>
+          <div id="notesChapterTabs" class="flex items-center gap-1.5 overflow-x-auto max-w-full py-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Window Spacious Content Area -->
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <div id="notesContentBody" class="space-y-6">
+          <!-- Populated by JS -->
+        </div>
       </div>
     </section>
 
@@ -1245,7 +1280,8 @@
     // --- APP STATE ---
     let state = {
       currentView: 'home',
-      homeTab: 'full',       // 'full' | 'chapter'
+      homeTab: 'full',
+      activeNoteChapter: 1,       // 'full' | 'chapter'
       testMode: 'exam',      // 'exam' | 'practice'
       lbTab: 'alltime',      // Live All-Time Ranking
       activeTest: null,
@@ -1487,7 +1523,7 @@
         try { history.replaceState({ view: viewName, homeTab: state.homeTab }, '', hashTarget); } catch (e) {}
       }
       state.currentView = viewName;
-      ['home', 'chapters', 'exam', 'result', 'history', 'about'].forEach(v => {
+      ['home', 'chapters', 'notes', 'exam', 'result', 'history', 'about'].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
       });
 
@@ -1503,6 +1539,7 @@
 
       if (viewName === 'home') renderHome();
       if (viewName === 'chapters') renderChaptersPage();
+      if (viewName === 'notes') renderNotesPage();
       if (viewName === 'history') renderHistory();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       if (window.lucide) lucide.createIcons();
@@ -1603,6 +1640,842 @@
       grid.querySelectorAll('.start-ch-page-btn').forEach(btn => {
         btn.addEventListener('click', () => requestStartTest(() => buildChapterTest(Number(btn.dataset.chId))));
       });
+    }
+
+    const CHAPTER_NOTES_DATA = {
+      1: {
+        title: "Introduction to Computer (कंप्यूटर का परिचय)",
+        subtitle: "Fundamentals, Generations, Hardware, Memory, Software, IT Gadgets & Full Forms",
+        sections: [
+          {
+            id: "fund",
+            title: "1. Computer Fundamentals (कंप्यूटर के मूल सिद्धांत)",
+            points: [
+              "<strong>परिभाषा (Definition):</strong> Computer एक स्वचालित Electronic Device है जो User से Raw Data (Input) लेता है, उस पर गणना (Process) करता है और सार्थक परिणाम (Output) देता है।",
+              "<strong>शब्द की उत्पत्ति:</strong> 'Computer' शब्द Latin भाषा के <strong>'Computare'</strong> से बना है, जिसका अर्थ 'गणना करना' होता है।",
+              "<strong>IPO Cycle (कार्यप्रणाली):</strong> Input (डेटा देना) &rarr; Process (CPU द्वारा गणना) &rarr; Output (परिणाम दिखाना) &rarr; Storage (डेटा सुरक्षित रखना)।",
+              "<strong>Speed (तीव्र गति):</strong> कंप्यूटर लाखों निर्देश प्रति सेकंड (MIPS) में पूरा करता है।",
+              "<strong>Accuracy (शुद्धता):</strong> सही Input पर 100% सटीक परिणाम देता है (GIGO: Garbage In, Garbage Out)।",
+              "<strong>Diligence (कर्मठता):</strong> बिना थके और बिना बोर हुए लगातार कई घंटों तक काम कर सकता है।",
+              "<strong>Versatility (बहुमुखी प्रतिभा):</strong> एक साथ अनेक प्रकार के कार्य (Typing, Music, Calculation) कर सकता है।",
+              "<strong>Limitations (सीमाएं):</strong> कंप्यूटर का IQ शून्य (Zero IQ) होता है, इसमें भावनाएं नहीं होतीं और यह बिना Program व बिजली के काम नहीं कर सकता।"
+            ]
+          },
+          {
+            id: "gen",
+            title: "2. Evolution & Generations of Computers (कंप्यूटर का विकास व पीढ़ियां)",
+            points: [
+              "<strong>Abacus:</strong> विश्व का पहला गणना यंत्र (चीन में विकसित)।",
+              "<strong>Pascaline (1642):</strong> Blaise Pascal द्वारा बनाया गया पहला Mechanical Calculator।",
+              "<strong>Analytical Engine (1833):</strong> Charles Babbage द्वारा बनाया गया; इसी कारण उन्हें <strong>Father of Computer</strong> कहा जाता है।",
+              "<strong>1st Generation (1940–1956):</strong> Vacuum Tubes का उपयोग; Machine Language (0, 1); उदाहरण: ENIAC, EDVAC, UNIVAC-I।",
+              "<strong>2nd Generation (1956–1963):</strong> Transistors का उपयोग; Assembly, FORTRAN व COBOL भाषा; उदाहरण: IBM 1401।",
+              "<strong>3rd Generation (1964–1971):</strong> Integrated Circuits (ICs - Silicon चिप); High-Level Language (BASIC, C); उदाहरण: IBM 360।",
+              "<strong>4th Generation (1971–वर्तमान):</strong> Microprocessor (VLSI तकनीक); GUI Operating System; उदाहरण: Intel 4004, Desktop, Laptop।",
+              "<strong>5th Generation (वर्तमान व भविष्य):</strong> ULSI व Artificial Intelligence (AI); उदाहरण: Robots, Voice Assistants, Quantum Computer।"
+            ]
+          },
+          {
+            id: "types",
+            title: "3. Types & Applications of Computers (प्रकार और उपयोग)",
+            points: [
+              "<strong>Supercomputer:</strong> सबसे तेज और महंगा कंप्यूटर; मौसम व अंतरिक्ष शोध में उपयोग। भारत का पहला सुपरकंप्यूटर <strong>PARAM 8000</strong> था। इसकी गति <strong>FLOPS</strong> में मापी जाती है।",
+              "<strong>Mainframe Computer:</strong> बैंकों, रेलवे और बड़े संस्थानों में हजारों Users के एक साथ कार्य करने हेतु।",
+              "<strong>Minicomputer:</strong> मध्यम आकार की कंपनियों व प्रयोगशालाओं के लिए Multi-user सिस्टम।",
+              "<strong>Microcomputer:</strong> व्यक्तिगत उपयोग (Personal Use) हेतु — Desktop, Laptop, Tablet, Smartphone।",
+              "<strong>Analog, Digital & Hybrid:</strong> Analog भौतिक संकेत (Speedometer), Digital 0 व 1 (PC), और Hybrid दोनों का मिश्रण (ICU ECG मशीन, Petrol Pump) होता है।",
+              "<strong>Applications:</strong> शिक्षा (e-Learning), बैंकिंग (ATM, UPI), चिकित्सा (MRI, CT Scan) और E-Governance में प्रमुख उपयोग।"
+            ]
+          },
+          {
+            id: "gadgets",
+            title: "4. Latest IT Gadgets (नवीनतम आईटी गैजेट्स)",
+            points: [
+              "<strong>Smartphone & Tablet:</strong> Touchscreen आधारित पोर्टेबल कंप्यूटर (Android/iOS) जो ऑनलाइन क्लास, कॉलिंग व डिजिटल पेमेंट में काम आते हैं।",
+              "<strong>Smartwatch & Fitness Band:</strong> Wearable डिवाइस जो Steps, Heart Rate और मोबाइल नोटिफिकेशन दिखाती है।",
+              "<strong>Smart TV & Smart Speakers:</strong> इंटरनेट से जुड़ने वाले टीवी तथा Alexa / Google Nest जैसे Voice Assistant उपकरण।",
+              "<strong>E-Book Reader (Kindle):</strong> E-Ink स्क्रीन वाला डिवाइस जिससे आंखों पर बिना दबाव डाले किताबें पढ़ी जाती हैं।",
+              "<strong>VR / AR Headsets & Drones:</strong> 3D Virtual अनुभव व हवाई फोटोग्राफी/कृषि निगरानी में उपयोगी आधुनिक गैजेट्स।"
+            ]
+          },
+          {
+            id: "hw",
+            title: "5. Hardware – CPU, ALU, CU, Input & Output Devices",
+            points: [
+              "<strong>Hardware:</strong> कंप्यूटर के वे भौतिक भाग जिन्हें हम देख और छू सकते हैं (Keyboard, Monitor, Motherboard)।",
+              "<strong>CPU (Central Processing Unit):</strong> इसे कंप्यूटर का मस्तिष्क (Brain) कहते हैं। इसके 3 मुख्य भाग हैं:",
+              "<strong>ALU (Arithmetic Logic Unit):</strong> सभी गणितीय (+, -, *, /) और तार्किक (&lt;, &gt;, =) कार्य करता है।",
+              "<strong>CU (Control Unit):</strong> कंप्यूटर के सभी भागों के बीच डेटा प्रवाह व संकेतों को नियंत्रित करता है।",
+              "<strong>Registers:</strong> CPU के अंदर स्थित सबसे तेज व छोटी अस्थायी Memory।",
+              "<strong>Input Devices:</strong> Keyboard (104 Keys), Mouse, Scanner, MICR (बैंक चेक), OMR (परीक्षा शीट), OCR, Barcode Reader, Joystick, Microphone, Webcam।",
+              "<strong>Output Devices:</strong> Monitor (VDU - Pixels), Impact Printer (Dot Matrix), Non-Impact Printer (Inkjet, Laser - गुणवत्ता DPI में), Plotter (बड़े नक्शे), Speaker, Projector।"
+            ]
+          },
+          {
+            id: "mem",
+            title: "6. Memory – RAM, ROM, Cache, HDD, SSD & Units",
+            points: [
+              "<strong>RAM (Random Access Memory):</strong> Volatile (अस्थायी) Memory — बिजली जाने पर डेटा मिट जाता है। प्रकार: SRAM (तेज) व DRAM।",
+              "<strong>ROM (Read Only Memory):</strong> Non-Volatile (स्थायी) Memory — इसमें BIOS स्टोर रहता है। प्रकार: PROM, EPROM (UV किरण), EEPROM (विद्युत सिग्नल)।",
+              "<strong>Cache Memory:</strong> CPU और RAM के बीच स्थित अत्यंत तेज Buffer Memory।",
+              "<strong>HDD (Hard Disk Drive):</strong> घूमने वाली Magnetic डिस्क पर आधारित स्टोरेज (सस्ती पर धीमी)।",
+              "<strong>SSD (Solid State Drive):</strong> Flash चिप आधारित स्टोरेज (कोई घूमने वाला भाग नहीं, बहुत तेज व सुरक्षित)।",
+              "<strong>Optical & Flash Storage:</strong> CD (700 MB), DVD (4.7 GB), Blu-ray (25–50 GB), Pen Drive।",
+              "<strong>Memory Units:</strong> 1 Bit (0 या 1) &rarr; 4 Bits = 1 Nibble &rarr; 8 Bits = 1 Byte &rarr; 1024 B = 1 KB &rarr; 1024 KB = 1 MB &rarr; 1024 MB = 1 GB &rarr; 1024 GB = 1 TB &rarr; 1024 TB = 1 PB।"
+            ]
+          },
+          {
+            id: "sw",
+            title: "7. Software, Open Source, Proprietary & Mobile Apps",
+            points: [
+              "<strong>System Software:</strong> Hardware को चलाता है — Operating System (Windows, Linux), Translators (Compiler, Interpreter, Assembler), Device Drivers।",
+              "<strong>Application Software:</strong> User के विशेष कार्य हेतु — LibreOffice, MS Office, Chrome, TallyPrime।",
+              "<strong>Utility Software:</strong> रखरखाव व सुरक्षा हेतु — Antivirus, Disk Defragmenter, WinZip, Backup Tools।",
+              "<strong>Open Source Software:</strong> Source Code सभी के लिए Free व Editable होता है — Linux, Ubuntu, LibreOffice, Python, GIMP, Firefox, VLC।",
+              "<strong>Proprietary Software:</strong> Source Code गुप्त रहता है और License खरीदना पड़ता है — MS Windows, MS Office, Adobe Photoshop, TallyPrime।",
+              "<strong>Mobile Applications:</strong> UMANG (सरकारी सेवाएं), BHIM (UPI पेमेंट), DigiLocker (डिजिटल दस्तावेज), mParivahan (RC/DL), Aarogya Setu, IRCTC।"
+            ]
+          },
+          {
+            id: "oneliners",
+            title: "8. Important One-Liners & Frequently Confused Concepts",
+            points: [
+              "<strong>Father of Computer:</strong> Charles Babbage | <strong>First Programmer:</strong> Lady Ada Lovelace | <strong>Computer Literacy Day:</strong> 2 दिसंबर।",
+              "<strong>भारत का पहला कंप्यूटर:</strong> Siddhartha | <strong>पहला इलेक्ट्रॉनिक कंप्यूटर:</strong> ENIAC | <strong>सबसे तेज Memory:</strong> CPU Registers।",
+              "<strong>RAM vs ROM:</strong> RAM अस्थायी (Read/Write) है, जबकि ROM स्थायी (Read Only) है।",
+              "<strong>Compiler vs Interpreter:</strong> Compiler पूरा Program एक साथ Translate करता है; Interpreter एक-एक लाइन (Line-by-Line) Translate करता है।",
+              "<strong>Cold Boot vs Warm Boot:</strong> बंद कंप्यूटर को Power बटन से चालू करना Cold Boot; Restart (Ctrl+Alt+Del) करना Warm Boot कहलाता है।",
+              "<strong>Open Source vs Freeware:</strong> Open Source में Code बदल सकते हैं (Linux); Freeware मुफ्त होता है पर Code नहीं बदल सकते (Skype)।"
+            ]
+          }
+        ],
+        fullForms: [
+          ["CPU", "Central Processing Unit"],
+          ["ALU", "Arithmetic Logic Unit"],
+          ["CU", "Control Unit"],
+          ["RAM", "Random Access Memory"],
+          ["ROM", "Read Only Memory"],
+          ["SRAM / DRAM", "Static RAM / Dynamic RAM"],
+          ["PROM / EPROM", "Programmable / Erasable Programmable ROM"],
+          ["EEPROM", "Electrically Erasable Programmable ROM"],
+          ["BIOS", "Basic Input Output System"],
+          ["POST", "Power On Self Test"],
+          ["HDD / SSD", "Hard Disk Drive / Solid State Drive"],
+          ["CD / DVD", "Compact Disc / Digital Versatile Disc"],
+          ["MICR", "Magnetic Ink Character Recognition"],
+          ["OMR / OCR", "Optical Mark Reader / Optical Character Recognition"],
+          ["VDU / DPI", "Visual Display Unit / Dots Per Inch"],
+          ["MIPS / FLOPS", "Million Instructions Per Sec / Floating Point Operations Per Sec"],
+          ["ASCII", "American Standard Code for Information Interchange"],
+          ["USB / GUI", "Universal Serial Bus / Graphical User Interface"]
+        ]
+      },
+      2: {
+        title: "Introduction to Operating System (ऑपरेटिंग सिस्टम का परिचय)",
+        subtitle: "OS Types, Functions, Desktop/Mobile OS, GUI vs CUI, File Extensions & Full Forms",
+        sections: [
+          {
+            id: "os-intro",
+            title: "1. Operating System क्या है व इसके मुख्य कार्य",
+            points: [
+              "<strong>परिभाषा:</strong> Operating System (OS) एक System Software है जो User और Computer Hardware के बीच एक पुल (Interface) का काम करता है।",
+              "<strong>Kernel:</strong> यह Operating System का मुख्य केंद्रीय भाग (Core) है जो सीधे Hardware से संवाद करता है।",
+              "<strong>Process Management:</strong> कौन-सा Program कब और कितनी देर CPU का उपयोग करेगा, यह तय करना।",
+              "<strong>Memory Management:</strong> हर चलते हुए Program को RAM में जगह देना और काम पूरा होने पर खाली करना।",
+              "<strong>File & Device Management:</strong> Hard Disk में File/Folder व्यवस्थित रखना तथा Printer, Mouse, Keyboard को Drivers के माध्यम से चलाना।",
+              "<strong>Security:</strong> Password और User Permission द्वारा सिस्टम को सुरक्षित रखना।"
+            ]
+          },
+          {
+            id: "os-types",
+            title: "2. Types of Operating System (OS के प्रकार)",
+            points: [
+              "<strong>Single-User OS:</strong> एक समय में केवल एक User काम कर सकता है (जैसे MS-DOS, Windows 95)।",
+              "<strong>Multi-User OS:</strong> एक समय में अनेक Users एक मुख्य कंप्यूटर से जुड़कर कार्य कर सकते हैं (जैसे Linux, Unix, Windows Server)।",
+              "<strong>Multitasking OS:</strong> एक ही समय में एक साथ कई Programs चलाना — जैसे गाने सुनते हुए LibreOffice Writer में टाइपिंग करना।",
+              "<strong>Batch Processing OS:</strong> समान प्रकार के कार्यों को एक Group (Batch) में इकट्ठा करके एक के बाद एक चलाना।",
+              "<strong>Real-Time OS (RTOS):</strong> निश्चित और बहुत कम समय सीमा में तुरंत प्रतिक्रिया देने वाला OS (जैसे रॉकेट लॉन्च, मेडिकल मशीनें, रोबोटिक्स)।",
+              "<strong>Time-Sharing OS:</strong> प्रत्येक User या Task को CPU का एक छोटा समय (Time Slice) बांटकर देना।"
+            ]
+          },
+          {
+            id: "os-examples",
+            title: "3. Desktop & Mobile Operating Systems",
+            points: [
+              "<strong>Microsoft Windows:</strong> दुनिया का सबसे लोकप्रिय Proprietary GUI Operating System (Windows 7, 10, 11)।",
+              "<strong>Linux & Ubuntu:</strong> मुफ्त और Open Source Operating System; इसे Linus Torvalds ने 1991 में बनाया। यह वायरस से काफी सुरक्षित माना जाता है।",
+              "<strong>macOS:</strong> Apple कंपनी के Mac कंप्यूटर व MacBook के लिए Proprietary OS।",
+              "<strong>BOSS Linux:</strong> भारत सरकार (C-DAC) द्वारा विकसित स्वदेशी भारतीय Operating System (Bharat Operating System Solutions)।",
+              "<strong>Android:</strong> Google द्वारा विकसित Linux-आधारित Open Source मोबाइल OS (Play Store से `.apk` फाइल चलती है)।",
+              "<strong>iOS:</strong> Apple के iPhone और iPad के लिए विकसित मोबाइल Operating System।"
+            ]
+          },
+          {
+            id: "ui-desktop",
+            title: "4. User Interface (GUI vs CUI) व Desktop Elements",
+            points: [
+              "<strong>GUI (Graphical User Interface):</strong> इसमें Icons, Buttons, Windows और Mouse Pointer का उपयोग होता है (जैसे Windows, Ubuntu, macOS)।",
+              "<strong>CUI / CLI (Command Line Interface):</strong> इसमें केवल Keyboard से Text Commands टाइप करके काम करना होता है (जैसे MS-DOS, Linux Terminal)।",
+              "<strong>Desktop:</strong> कंप्यूटर चालू (Boot) होने के बाद दिखने वाली पहली मुख्य स्क्रीन।",
+              "<strong>Taskbar:</strong> स्क्रीन के सबसे नीचे की पट्टी, जिसमें Start Menu, खुली हुई Apps, Search Box और दाईं ओर System Tray (समय/तारीख/Wi-Fi/Volume) होता है।",
+              "<strong>Control Panel / Settings:</strong> कंप्यूटर की Date/Time, Display, Language, User Account, Mouse और Printer सेटिंग्स बदलने तथा Program Install/Uninstall करने का स्थान।",
+              "<strong>Recycle Bin:</strong> Delete की गई Files अस्थायी रूप से यहां जाती हैं, जिन्हें Restore किया जा सकता है। <strong>Shift + Delete</strong> से फाइल स्थायी रूप से (बिना Recycle Bin में जाए) हटती है।"
+            ]
+          },
+          {
+            id: "files-ext",
+            title: "5. File Management & Important File Extensions",
+            points: [
+              "<strong>File और Folder:</strong> File जानकारी का संग्रह है, जबकि Folder (Directory) कई Files को रखने का कंटेनर है।",
+              "<strong>`.txt` / `.rtf`:</strong> Notepad (Plain Text) व WordPad (Rich Text Format) की फाइल।",
+              "<strong>`.odt` / `.docx`:</strong> LibreOffice Writer व Microsoft Word की Document फाइल।",
+              "<strong>`.ods` / `.xlsx`:</strong> LibreOffice Calc व Microsoft Excel की Spreadsheet फाइल।",
+              "<strong>`.odp` / `.pptx`:</strong> LibreOffice Impress व Microsoft PowerPoint की Presentation फाइल।",
+              "<strong>`.pdf`:</strong> Portable Document Format (प्रिंट व शेयरिंग के लिए मानक)।",
+              "<strong>`.exe` / `.apk`:</strong> Windows Executable Program फाइल / Android App Installer फाइल।",
+              "<strong>`.jpg`, `.png`, `.gif`:</strong> Image (फोटो व एनिमेटेड इमेज) फाइलें।",
+              "<strong>`.mp3` / `.mp4`:</strong> Audio (गाना) और Video फाइल एक्सटेंशन।"
+            ]
+          }
+        ],
+        fullForms: [
+          ["OS", "Operating System"],
+          ["GUI", "Graphical User Interface"],
+          ["CUI / CLI", "Character User Interface / Command Line Interface"],
+          ["MS-DOS", "Microsoft Disk Operating System"],
+          ["RTOS", "Real-Time Operating System"],
+          ["BOSS", "Bharat Operating System Solutions"],
+          ["NTFS", "New Technology File System"],
+          ["FAT", "File Allocation Table"],
+          ["APK", "Android Application Package"],
+          ["EXE", "Executable File"],
+          ["PDF", "Portable Document Format"],
+          ["RTF", "Rich Text Format"],
+          ["UEFI", "Unified Extensible Firmware Interface"],
+          ["API", "Application Programming Interface"]
+        ]
+      },
+      3: {
+        title: "Word Processing – LibreOffice Writer (वर्ड प्रोसेसिंग)",
+        subtitle: "Writer Interface, Formatting, Mail Merge, Tables, Shortcuts & Full Forms",
+        sections: [
+          {
+            id: "wr-intro",
+            title: "1. LibreOffice Writer परिचय व Interface",
+            points: [
+              "<strong>Word Processor:</strong> ऐसा Application Software जो Letters, Applications, Resume, Books और Reports लिखने व सजाने के काम आता है (जैसे LibreOffice Writer, MS Word)।",
+              "<strong>Default File Extension:</strong> LibreOffice Writer की फाइल का डिफ़ॉल्ट एक्सटेंशन <strong>`.odt`</strong> (OpenDocument Text) होता है और डिफ़ॉल्ट नाम <strong>Untitled 1</strong> होता है।",
+              "<strong>Title Bar:</strong> सबसे ऊपर की पट्टी जो Document का नाम और Minimize/Maximize/Close बटन दिखाती है।",
+              "<strong>Menu Bar:</strong> File, Edit, View, Insert, Format, Styles, Table, Form, Tools, Window और Help कुल 11 मेनू होते हैं।",
+              "<strong>Status Bar:</strong> सबसे नीचे की पट्टी जो Page Number, Word Count, Character Count, Language और Zoom Slider (Min 20% से Max 600%) दिखाती है।",
+              "<strong>Export as PDF:</strong> File मेनू में जाकर Document को सीधे `.pdf` फॉर्मेट में सुरक्षित किया जा सकता है।"
+            ]
+          },
+          {
+            id: "wr-format",
+            title: "2. Text Editing & Formatting (लेख को सजाना)",
+            points: [
+              "<strong>Font Size:</strong> LibreOffice Writer में ड्रॉपडाउन में मिनिमम Font Size <strong>6 pt</strong> व मैक्सिमम <strong>96 pt</strong> दिखता है (कीबोर्ड से 2 से 999.9 pt तक दे सकते हैं), डिफ़ॉल्ट <strong>12 pt (Liberation Serif)</strong> होता है।",
+              "<strong>Alignment (4 प्रकार):</strong> Left (`Ctrl+L`), Center (`Ctrl+E`), Right (`Ctrl+R`), और Justify (`Ctrl+J`)।",
+              "<strong>Superscript & Subscript:</strong> घात लिखने जैसे $x^2$ के लिए Superscript (<strong>Ctrl+Shift+P</strong>) और रासायनिक सूत्र जैसे $H_2O$ के लिए Subscript (<strong>Ctrl+Shift+B</strong>) का उपयोग होता है।",
+              "<strong>Paste Special (Ctrl+Shift+V):</strong> बिना फॉर्मेटिंग के या विशेष रूप में टेक्स्ट पेस्ट करने हेतु।",
+              "<strong>Find & Replace (Ctrl+H):</strong> किसी शब्द को खोजने (`Ctrl+F`) और दूसरे शब्द से बदलने (`Ctrl+H`) के लिए।",
+              "<strong>Drop Cap:</strong> पैराग्राफ के पहले अक्षर को बड़ा और आकर्षक बनाने के लिए (Format &rarr; Paragraph &rarr; Drop Caps)।"
+            ]
+          },
+          {
+            id: "wr-page-table",
+            title: "3. Page Setup, Tables, Header/Footer व Mail Merge",
+            points: [
+              "<strong>Page Orientation:</strong> दो प्रकार का होता है — <strong>Portrait</strong> (लंबा/खड़ा, डिफ़ॉल्ट) और <strong>Landscape</strong> (चौड़ा/आड़ा)।",
+              "<strong>Header & Footer:</strong> हर पेज के सबसे ऊपर (Header) और सबसे नीचे (Footer) पर टाइटल, तारीख या पेज नंबर जोड़ने के लिए।",
+              "<strong>Page Break (Ctrl+Enter):</strong> किसी स्थान से तुरंत नया पेज शुरू करने की शॉर्टकट कुंजी।",
+              "<strong>Insert Table (Ctrl+F12):</strong> डेटा को Rows और Columns में व्यवस्थित करने के लिए।",
+              "<strong>Mail Merge:</strong> एक ही Letter या Invitation को एक साथ सैकड़ों लोगों के अलग-अलग नाम व पते के साथ तैयार करने की सुविधा (Tools &rarr; Mail Merge Wizard)। इसमें Main Document और Data Source दो मुख्य भाग होते हैं।",
+              "<strong>Spell Check & Thesaurus:</strong> वर्तनी जांचने के लिए <strong>F7</strong> और पर्यायवाची शब्द (Thesaurus) के लिए <strong>Ctrl+F7</strong> का उपयोग होता है।"
+            ]
+          },
+          {
+            id: "wr-shortcuts",
+            title: "4. LibreOffice Writer की महत्वपूर्ण Shortcut Keys",
+            points: [
+              "<strong>Ctrl + N / O / S / P:</strong> New Document / Open / Save / Print।",
+              "<strong>Ctrl + Shift + S:</strong> Save As (नये नाम या स्थान पर सेव करना)।",
+              "<strong>Ctrl + Shift + O:</strong> Print Preview (प्रिंट से पहले पेज देखना)।",
+              "<strong>Ctrl + Z / Ctrl + Y:</strong> Undo (पिछला कार्य वापस लेना) / Redo (वापस दोहराना)।",
+              "<strong>Ctrl + B / I / U:</strong> Bold / Italic / Underline (Double Underline के लिए <strong>Ctrl + D</strong>)।",
+              "<strong>Ctrl + Q:</strong> LibreOffice से बाहर निकलना (Exit); <strong>Ctrl + W:</strong> वर्तमान विंडो बंद करना।",
+              "<strong>Shift + F3:</strong> Cycle Case (UPPERCASE, lowercase, Title Case बदलना)।"
+            ]
+          }
+        ],
+        fullForms: [
+          ["ODT", "OpenDocument Text"],
+          ["DOCX", "Document Extended (MS Word)"],
+          ["RTF", "Rich Text Format"],
+          ["PDF", "Portable Document Format"],
+          ["WYSIWYG", "What You See Is What You Get"],
+          ["TOC", "Table of Contents"],
+          ["DPI", "Dots Per Inch"],
+          ["HTML", "HyperText Markup Language"],
+          ["Ctrl+Shift+P", "Superscript in LibreOffice Writer"],
+          ["Ctrl+Shift+B", "Subscript in LibreOffice Writer"]
+        ]
+      },
+      4: {
+        title: "Spread Sheet – LibreOffice Calc (स्प्रेडशीट)",
+        subtitle: "Rows/Columns, Cell Referencing, Formulas, Functions, Charts & Full Forms",
+        sections: [
+          {
+            id: "calc-intro",
+            title: "1. LibreOffice Calc परिचय व मुख्य संरचना",
+            points: [
+              "<strong>Spreadsheet:</strong> ऐसा सॉफ्टवेयर जो डेटा को Rows और Columns की तालिका में रखकर गणितीय गणना, बजट व ग्राफ (Charts) बनाने के काम आता है।",
+              "<strong>Default File Extension:</strong> LibreOffice Calc का डिफ़ॉल्ट एक्सटेंशन <strong>`.ods`</strong> (OpenDocument Spreadsheet) होता है।",
+              "<strong>Rows और Columns की संख्या:</strong> LibreOffice Calc में कुल <strong>1,048,576 Rows</strong> और <strong>1,024 Columns</strong> (A से AMJ तक) होते हैं।",
+              "<strong>Cell & Cell Address:</strong> Row और Column के कटाव से बना बॉक्स Cell कहलाता है। पहले Column नाम और फिर Row नंबर से Address बनता है (जैसे `A1`, `C5`)।",
+              "<strong>Name Box & Formula Bar:</strong> Name Box सक्रिय Cell का Address दिखाता है, जबकि Formula Bar Cell के अंदर का डेटा या Formula दिखाता है।",
+              "<strong>Zoom Limit:</strong> Calc में न्यूनतम Zoom <strong>20%</strong> और अधिकतम Zoom <strong>400%</strong> होता है।"
+            ]
+          },
+          {
+            id: "calc-ref",
+            title: "2. Cell Referencing, AutoFill & Freeze Panes",
+            points: [
+              "<strong>Formula की शुरुआत:</strong> Calc में हर Formula हमेशा बराबर चिह्न (<strong>`=`</strong>) से शुरू होता है।",
+              "<strong>Relative Reference (`A1`):</strong> Formula कॉपी करने पर Cell Address अपने आप बदल जाता है।",
+              "<strong>Absolute Reference (`$A$1`):</strong> Row और Column दोनों के आगे `$` लगाने से Address फिक्स रहता है (बदलता नहीं)। Shortcut: <strong>F4</strong>।",
+              "<strong>Mixed Reference (`$A1` या `A$1`):</strong> जिसमें केवल Row या केवल Column फिक्स हो।",
+              "<strong>AutoFill:</strong> Cell के निचले दाएं कोने (Fill Handle) को खींचकर 1, 2, 3 या Jan, Feb, Mar जैसी सीरीज अपने आप भरना।",
+              "<strong>Freeze Panes:</strong> स्क्रॉल करते समय ऊपर की Header Row या पहले Column को स्क्रीन पर स्थिर रखना (View &rarr; Freeze Rows and Columns)।"
+            ]
+          },
+          {
+            id: "calc-func",
+            title: "3. Important Formulas & Functions (परीक्षा में पूछे जाने वाले)",
+            points: [
+              "<strong>`=SUM(A1:A5)`:</strong> दी गई रेंज की सभी संख्याओं को जोड़ता है।",
+              "<strong>`=AVERAGE(A1:A5)`:</strong> सभी संख्याओं का औसत (Average) निकालता है।",
+              "<strong>`=MAX(A1:A5)` / `=MIN(A1:A5)`:</strong> सबसे बड़ी और सबसे छोटी संख्या बताता है।",
+              "<strong>`=COUNT(A1:A5)` vs `=COUNTA(A1:A5)`:</strong> `COUNT` केवल नंबर वाले Cells गिनता है, जबकि `COUNTA` नंबर और टेक्स्ट दोनों वाले भरे Cells गिनता है।",
+              "<strong>`=PRODUCT(5, 2)` / `=POWER(2, 3)`:</strong> गुणा (`10`) व घात (`2³ = 8`) निकालता है।",
+              "<strong>`=MOD(10, 3)` / `=QUOTIENT(10, 3)`:</strong> `MOD` शेषफल (`1`) देता है और `QUOTIENT` भागफल (`3`) देता है।",
+              "<strong>`=ROUND(123.456, 2)`:</strong> दशमलव के बाद 2 अंकों तक राउंड ऑफ (`123.46`) करता है।",
+              "<strong>`=TODAY()` / `=NOW()`:</strong> `TODAY()` केवल आज की तारीख देता है, जबकि `NOW()` तारीख और समय दोनों दिखाता है।",
+              "<strong>`=IF(A1>=33, \"Pass\", \"Fail\")`:</strong> शर्त के आधार पर परिणाम दिखाता है।"
+            ]
+          },
+          {
+            id: "calc-charts",
+            title: "4. Charts & Calc Shortcut Keys",
+            points: [
+              "<strong>Charts के प्रकार:</strong> Column Chart, Bar Chart, Pie Chart (प्रतिशत हिस्सेदारी हेतु), Line Chart (समय के साथ बदलाव हेतु), XY Scatter Chart।",
+              "<strong>Ctrl + ; (Semicolon):</strong> वर्तमान तारीख (Current Date) डालने के लिए।",
+              "<strong>Ctrl + Shift + ; :</strong> वर्तमान समय (Current Time) डालने के लिए।",
+              "<strong>F2:</strong> सक्रिय Cell को Edit करने के लिए।",
+              "<strong>Ctrl + 1:</strong> Format Cells डायलॉग बॉक्स खोलने के लिए।",
+              "<strong>### Error:</strong> जब Cell की चौड़ाई संख्या दिखाने के लिए कम हो, तो `###` दिखाई देता है।"
+            ]
+          }
+        ],
+        fullForms: [
+          ["ODS", "OpenDocument Spreadsheet"],
+          ["XLSX", "Excel Open XML Spreadsheet"],
+          ["CSV", "Comma Separated Values"],
+          ["SUM / AVG", "Summation / Average"],
+          ["MOD", "Modulo (Remainder)"],
+          ["PMT", "Payment (Loan EMI Function)"],
+          ["DBMS", "Database Management System"],
+          ["AMJ", "Last Column Name in LibreOffice Calc (1024th Column)"]
+        ]
+      },
+      5: {
+        title: "LibreOffice Impress – Presentation (प्रेजेंटेशन)",
+        subtitle: "Slides, Master Slide, Views, Transitions, Animations, Shortcuts & Full Forms",
+        sections: [
+          {
+            id: "imp-intro",
+            title: "1. Presentation व LibreOffice Impress का परिचय",
+            points: [
+              "<strong>Presentation:</strong> विचारों, प्रोजेक्ट या रिपोर्ट को Slides (Text, Image, Audio, Video, Chart) के रूप में आकर्षक ढंग से प्रस्तुत करना।",
+              "<strong>Default File Extension:</strong> LibreOffice Impress का डिफ़ॉल्ट एक्सटेंशन <strong>`.odp`</strong> (OpenDocument Presentation) होता है।",
+              "<strong>Slide:</strong> Presentation के एक एकल पेज को Slide कहते हैं।",
+              "<strong>Zoom Limit:</strong> Impress में न्यूनतम Zoom <strong>5%</strong> और अधिकतम Zoom <strong>3000%</strong> होता है।",
+              "<strong>New Slide (Ctrl + M):</strong> प्रेजेंटेशन में नई स्लाइड जोड़ने की शॉर्टकट कुंजी <strong>Ctrl + M</strong> होती है (जबकि नई Presentation बनाने के लिए `Ctrl + N`)।"
+            ]
+          },
+          {
+            id: "imp-views",
+            title: "2. Impress Views & Master Slide",
+            points: [
+              "<strong>Normal View:</strong> स्लाइड बनाने और एडिट करने का मुख्य (Default) View।",
+              "<strong>Outline View:</strong> केवल स्लाइड्स का टेक्स्ट (Title व Points) क्रमानुसार देखने के लिए।",
+              "<strong>Notes View:</strong> Presenter के लिए प्रत्येक स्लाइड के नीचे स्पीकर नोट्स लिखने हेतु।",
+              "<strong>Slide Sorter View:</strong> सभी स्लाइड्स को छोटे-छोटे Thumbnails के रूप में एक साथ देखने और उनका क्रम (Order) बदलने के लिए।",
+              "<strong>Master Slide:</strong> एक मुख्य टेम्पलेट स्लाइड — इसमें किया गया बदलाव (जैसे Logo, Font, Background) प्रेजेंटेशन की सभी स्लाइड्स पर एक साथ लागू होता है।"
+            ]
+          },
+          {
+            id: "imp-anim",
+            title: "3. Slide Transition, Animation & Slide Show",
+            points: [
+              "<strong>Slide Transition:</strong> एक स्लाइड से दूसरी स्लाइड पर जाते समय दिखने वाला विजुअल इफेक्ट (जैसे Fade, Wipe, Push)।",
+              "<strong>Custom Animation:</strong> एक ही स्लाइड के अंदर मौजूद Text, Photo या Shape पर लगने वाला मूवमेंट इफेक्ट।",
+              "<strong>Slide Show शुरू करना (F5):</strong> पहली स्लाइड से फुल-स्क्रीन शो शुरू करने के लिए <strong>F5</strong> दबाएं।",
+              "<strong>वर्तमान स्लाइड से शो (Shift + F5):</strong> जिस स्लाइड पर आप हैं, वहीं से शो शुरू करने के लिए <strong>Shift + F5</strong> दबाएं।",
+              "<strong>Esc कुंजी:</strong> चलते हुए Slide Show को बीच में बंद करने के लिए।",
+              "<strong>Handouts:</strong> दर्शकों को बांटने के लिए एक ही कागज़ पर 1, 2, 3, 4, 6 या 9 स्लाइड्स प्रिंट करना।"
+            ]
+          }
+        ],
+        fullForms: [
+          ["ODP", "OpenDocument Presentation"],
+          ["PPTX", "PowerPoint Open XML Presentation"],
+          ["JPEG / JPG", "Joint Photographic Experts Group"],
+          ["PNG", "Portable Network Graphics"],
+          ["GIF", "Graphics Interchange Format"],
+          ["MP4", "MPEG-4 Part 14 (Video Format)"],
+          ["AVI", "Audio Video Interleave"]
+        ]
+      },
+      6: {
+        title: "Introduction to Internet & WWW (इंटरनेट और डब्ल्यूडब्ल्यूडब्ल्यू)",
+        subtitle: "Networks, Topologies, Devices, IP/MAC/IMEI, URL, Protocols & Full Forms",
+        sections: [
+          {
+            id: "net-types",
+            title: "1. Computer Networks (PAN, LAN, MAN, WAN)",
+            points: [
+              "<strong>PAN (Personal Area Network):</strong> बहुत छोटी दूरी (लगभग 10 मीटर) के लिए — जैसे Bluetooth, Mobile Hotspot।",
+              "<strong>LAN (Local Area Network):</strong> किसी एक कमरे, ऑफिस या स्कूल/बिल्डिंग के अंदर जुड़े कंप्यूटर (Ethernet / Wi-Fi)।",
+              "<strong>MAN (Metropolitan Area Network):</strong> पूरे एक शहर को जोड़ने वाला नेटवर्क (जैसे Cable TV नेटवर्क)।",
+              "<strong>WAN (Wide Area Network):</strong> पूरी दुनिया या देशों को जोड़ने वाला विशाल नेटवर्क — सबसे बड़ा उदाहरण <strong>Internet</strong> है।"
+            ]
+          },
+          {
+            id: "net-topo",
+            title: "2. Network Topologies & Networking Devices",
+            points: [
+              "<strong>Bus Topology:</strong> सभी कंप्यूटर एक मुख्य सिंगल केबल (Backbone) से जुड़े होते हैं।",
+              "<strong>Star Topology:</strong> सभी कंप्यूटर एक केंद्रीय Hub या Switch से जुड़े होते हैं (सबसे विश्वसनीय व प्रचलित)।",
+              "<strong>Ring Topology:</strong> सभी कंप्यूटर एक गोले (Ring) में जुड़े होते हैं और डेटा एक दिशा में चलता है।",
+              "<strong>Mesh Topology:</strong> हर कंप्यूटर हर दूसरे कंप्यूटर से सीधे जुड़ा होता है (सबसे सुरक्षित पर महंगी)।",
+              "<strong>Modem:</strong> Digital सिग्नल को Analog (Modulation) और Analog को Digital (Demodulation) में बदलता है।",
+              "<strong>Hub vs Switch:</strong> Hub डेटा को सभी पोर्ट्स पर भेजता है (Dumb Device); Switch केवल सही MAC Address वाले डिवाइस को भेजता है (Intelligent Device)।",
+              "<strong>Router & Gateway:</strong> Router अलग-अलग नेटवर्क्स के बीच डेटा को सही रास्ता (Route) दिखाता है; Gateway दो भिन्न प्रोटोकॉल वाले नेटवर्क्स को जोड़ता है।"
+            ]
+          },
+          {
+            id: "www-ip",
+            title: "3. Internet, WWW, IP Address, MAC, IMEI & URL",
+            points: [
+              "<strong>Internet:</strong> विश्वव्यापी नेटवर्क ऑफ नेटवर्क्स (1969 में <strong>ARPANET</strong> से शुरुआत; जनक: Vint Cerf)।",
+              "<strong>WWW (World Wide Web):</strong> 1989 में <strong>Tim Berners-Lee</strong> द्वारा आविष्कृत, वेबसाइट्स और वेबपेजों का विशाल संग्रह।",
+              "<strong>IPv4 vs IPv6:</strong> IPv4 <strong>32-bit</strong> का होता है (4 भाग, जैसे `192.168.1.1`), जबकि IPv6 <strong>128-bit</strong> का (Hexadecimal) होता है।",
+              "<strong>MAC Address:</strong> नेटवर्क कार्ड (NIC) का स्थायी <strong>48-bit (12 Hex digits)</strong> का फिजिकल पता।",
+              "<strong>IMEI Number:</strong> हर मोबाइल फोन की <strong>15 अंकों</strong> की विशिष्ट पहचान संख्या (जांचने का कोड: `*#06#`)।",
+              "<strong>URL (Uniform Resource Locator):</strong> किसी वेबसाइट का पूरा वेब पता (जैसे `https://www.example.com/index.html`)।",
+              "<strong>Web Browser vs Search Engine:</strong> Browser एक App है जो वेबसाइट खोलता है (Chrome, Firefox, Edge); Search Engine एक वेबसाइट है जो जानकारी खोजती है (Google, Bing, DuckDuckGo)।"
+            ]
+          },
+          {
+            id: "net-proto",
+            title: "4. Important Internet Protocols",
+            points: [
+              "<strong>TCP/IP:</strong> इंटरनेट का मुख्य आधार प्रोटोकॉल जो डेटा को छोटे Packets में तोड़कर सही जगह पहुंचाता है।",
+              "<strong>HTTP / HTTPS:</strong> वेबसाइट व ब्राउज़र के बीच डेटा ट्रांसफर हेतु (`HTTPS` में SSL/TLS एन्क्रिप्शन के कारण सुरक्षा होती है)।",
+              "<strong>FTP (File Transfer Protocol):</strong> सर्वर से फाइल Upload व Download करने हेतु।",
+              "<strong>DNS (Domain Name System):</strong> वेबसाइट के नाम (जैसे `google.com`) को IP Address में बदलता है।"
+            ]
+          }
+        ],
+        fullForms: [
+          ["WWW", "World Wide Web"],
+          ["ARPANET", "Advanced Research Projects Agency Network"],
+          ["PAN / LAN", "Personal Area Network / Local Area Network"],
+          ["MAN / WAN", "Metropolitan Area Network / Wide Area Network"],
+          ["MODEM", "Modulator-Demodulator"],
+          ["ISP", "Internet Service Provider"],
+          ["URL", "Uniform Resource Locator"],
+          ["HTTP / HTTPS", "HyperText Transfer Protocol / Secure"],
+          ["IP / MAC", "Internet Protocol / Media Access Control"],
+          ["IMEI", "International Mobile Equipment Identity"],
+          ["DNS", "Domain Name System"],
+          ["TCP / UDP", "Transmission Control Protocol / User Datagram Protocol"],
+          ["FTP / SSH", "File Transfer Protocol / Secure Shell"],
+          ["Wi-Fi / VoIP", "Wireless Fidelity / Voice over Internet Protocol"],
+          ["NIC / VPN", "Network Interface Card / Virtual Private Network"]
+        ]
+      },
+      7: {
+        title: "E-Mail, Social Networking & E-Governance",
+        subtitle: "Email Structure, CC/BCC, Protocols, Social Media, Digital India & Full Forms",
+        sections: [
+          {
+            id: "em-struct",
+            title: "1. E-Mail की संरचना, Fields व Protocols",
+            points: [
+              "<strong>E-Mail के जनक:</strong> Ray Tomlinson (1971 में पहला ईमेल और `@` चिह्न का उपयोग)।",
+              "<strong>E-Mail Address के दो भाग:</strong> `username@domain.com` — `@` से पहले User Name और `@` के बाद Domain Name (इसमें कोई Space नहीं होता)।",
+              "<strong>To, Cc और Bcc में अंतर:</strong>",
+              "<strong>To:</strong> मुख्य प्राप्तकर्ता (Primary Recipient) का ईमेल पता।",
+              "<strong>Cc (Carbon Copy):</strong> अन्य लोगों को कॉपी भेजने हेतु (सभी को दिखता है कि मेल किसे-किसे गया है)।",
+              "<strong>Bcc (Blind Carbon Copy):</strong> गोपनीय रूप से कॉपी भेजने हेतु (दूसरे प्राप्तकर्ता एक-दूसरे का ईमेल नहीं देख पाते)।",
+              "<strong>Attachment Limit:</strong> Gmail/सामान्य ईमेल में एक बार में अधिकतम <strong>25 MB</strong> तक की फाइल भेजी जा सकती है (बड़ी फाइल Google Drive लिंक से जाती है)।",
+              "<strong>Email Protocols:</strong> मेल भेजने के लिए <strong>SMTP</strong> (Port 25) तथा मेल प्राप्त/डाउनलोड करने के लिए <strong>POP3</strong> (Port 110) या <strong>IMAP</strong> (Port 143) का उपयोग होता है।"
+            ]
+          },
+          {
+            id: "em-social",
+            title: "2. Netiquettes, Social Networking & Messaging",
+            points: [
+              "<strong>Netiquettes:</strong> इंटरनेट और ईमेल पर बात करने के शिष्टाचार नियम — जैसे पूरे मेल को CAPITAL LETTERS में न लिखना (इसे चिल्लाना माना जाता है), सही Subject लिखना और Spam न भेजना।",
+              "<strong>Social Media Platforms:</strong> Facebook (Meta), Instagram (फोटो/रील्स), X / Twitter (Microblogging), LinkedIn (Professional Jobs), YouTube (वीडियो)।",
+              "<strong>Instant Messaging & Blogs:</strong> WhatsApp, Telegram (तुरंत चैट व चैनल), Blog (ऑनलाइन लेख लिखने की वेबसाइट)।"
+            ]
+          },
+          {
+            id: "em-egov",
+            title: "3. E-Governance (ई-गवर्नेंस) व प्रमुख डिजिटल सेवाएं",
+            points: [
+              "<strong>E-Governance के 4 मॉडल:</strong> <strong>G2C</strong> (Government to Citizen), <strong>G2B</strong> (Government to Business), <strong>G2G</strong> (Government to Government), <strong>G2E</strong> (Government to Employee)।",
+              "<strong>UMANG App:</strong> केंद्र व राज्य सरकार की सैकड़ों सेवाओं को एक ही ऐप में उपलब्ध कराता है (13+ भाषाओं में)।",
+              "<strong>DigiLocker:</strong> आधार कार्ड, ड्राइविंग लाइसेंस, मार्कशीट आदि को डिजिटल रूप से सुरक्षित रखने का सरकारी क्लाउड लॉकर।",
+              "<strong>e-Hospital / ORS:</strong> सरकारी अस्पतालों में ऑनलाइन OPD अपॉइंटमेंट लेने हेतु।",
+              "<strong>Jeevan Pramaan:</strong> पेंशनभोगियों के लिए डिजिटल जीवन प्रमाण पत्र।",
+              "<strong>MyGov / Passport Seva / IRCTC:</strong> नागरिक सुझाव पोर्टल, ऑनलाइन पासपोर्ट व रेलवे टिकट बुकिंग सेवाएं।"
+            ]
+          }
+        ],
+        fullForms: [
+          ["E-Mail", "Electronic Mail"],
+          ["CC / BCC", "Carbon Copy / Blind Carbon Copy"],
+          ["SMTP", "Simple Mail Transfer Protocol"],
+          ["POP3", "Post Office Protocol Version 3"],
+          ["IMAP", "Internet Message Access Protocol"],
+          ["MIME", "Multipurpose Internet Mail Extensions"],
+          ["UMANG", "Unified Mobile Application for New-age Governance"],
+          ["G2C / G2B", "Government to Citizen / Government to Business"],
+          ["G2G / G2E", "Government to Government / Government to Employee"],
+          ["ORS", "Online Registration System"],
+          ["UIDAI", "Unique Identification Authority of India"],
+          ["IRCTC", "Indian Railway Catering and Tourism Corporation"],
+          ["CSC", "Common Service Centre"]
+        ]
+      },
+      8: {
+        title: "Digital Financial Tools & Applications",
+        subtitle: "OTP, QR, UPI, AEPS, USSD, e-Wallet, PoS, NEFT, RTGS, IMPS & Full Forms",
+        sections: [
+          {
+            id: "df-tools",
+            title: "1. OTP, QR Code, UPI, AEPS, USSD & e-Wallet",
+            points: [
+              "<strong>OTP (One Time Password):</strong> केवल एक बार और सीमित समय के लिए मान्य सुरक्षा पासवर्ड।",
+              "<strong>QR Code (Quick Response Code):</strong> 2D Matrix बारकोड जिसे स्कैन करके तुरंत पेमेंट या जानकारी खोली जाती है (1994 में Denso Wave, जापान ने बनाया)।",
+              "<strong>UPI (Unified Payments Interface):</strong> NPCI द्वारा विकसित रियल-टाइम बैंक-टू-बैंक पेमेंट प्रणाली (बिना IFSC/खाता नंबर डाले UPI ID व PIN से पेमेंट)।",
+              "<strong>AEPS (Aadhaar Enabled Payment System):</strong> आधार नंबर और अंगूठे के निशान (Biometric) से बिना ATM कार्ड के पैसे निकालने व बैलेंस जांचने की सुविधा।",
+              "<strong>USSD (`*99#`):</strong> बिना इंटरनेट के साधारण कीपैड फोन से भी बैंकिंग सेवा (NUUP) उपयोग करने की सुविधा।",
+              "<strong>e-Wallets & PoS:</strong> Paytm, PhonePe, Google Pay, SBI YONO डिजिटल वॉलेट हैं; दुकान पर कार्ड स्वाइप करने वाली मशीन <strong>PoS (Point of Sale)</strong> कहलाती है।"
+            ]
+          },
+          {
+            id: "df-bank",
+            title: "2. NEFT, RTGS, IMPS व Debit/Credit Cards",
+            points: [
+              "<strong>NEFT (National Electronic Funds Transfer):</strong> आधे-आधे घंटे के बैच में पैसा ट्रांसफर होता है; कोई न्यूनतम (Minimum) सीमा नहीं, 24x7 उपलब्ध।",
+              "<strong>RTGS (Real Time Gross Settlement):</strong> बड़ी रकम के तुरंत ट्रांसफर के लिए; न्यूनतम सीमा <strong>₹2,00,000 (2 लाख)</strong> और अधिकतम कोई सीमा नहीं, 24x7 उपलब्ध।",
+              "<strong>IMPS (Immediate Payment Service):</strong> 24x7 तुरंत (Instant) पैसे भेजने की सेवा (MMID या Account+IFSC द्वारा)।",
+              "<strong>Debit Card vs Credit Card:</strong> Debit Card में आपके खाते का ही पैसा कटता है; Credit Card में बैंक से उधार (Credit Limit) मिलता है। दोनों के पीछे <strong>3 अंकों का CVV</strong> नंबर होता है।",
+              "<strong>E-Commerce Models:</strong> B2B (Business-to-Business), B2C (Amazon/Flipkart), C2C (OLX/Quikr), C2B।"
+            ]
+          }
+        ],
+        fullForms: [
+          ["OTP", "One Time Password"],
+          ["QR Code", "Quick Response Code"],
+          ["UPI", "Unified Payments Interface"],
+          ["NPCI", "National Payments Corporation of India"],
+          ["VPA", "Virtual Payment Address"],
+          ["AEPS", "Aadhaar Enabled Payment System"],
+          ["USSD", "Unstructured Supplementary Service Data"],
+          ["NUUP", "National Unified USSD Platform"],
+          ["PoS", "Point of Sale"],
+          ["NEFT", "National Electronic Funds Transfer"],
+          ["RTGS", "Real Time Gross Settlement"],
+          ["IMPS", "Immediate Payment Service"],
+          ["IFSC", "Indian Financial System Code (11 Characters)"],
+          ["MMID", "Mobile Money Identifier (7 Digits)"],
+          ["CVV", "Card Verification Value"],
+          ["KYC / ATM", "Know Your Customer / Automated Teller Machine"]
+        ]
+      },
+      9: {
+        title: "Overview of Cyber Security (साइबर सुरक्षा का संपूर्ण परिचय)",
+        subtitle: "CIA Triad, Malware Types, Cyber Attacks, PC/Mobile/Browser Security, IT Act 2000 & Full Forms",
+        sections: [
+          {
+            id: "cs-intro",
+            title: "1. Cyber Security क्या है व CIA Triad के 3 स्तंभ",
+            points: [
+              "<strong>Cyber Security:</strong> कंप्यूटर, नेटवर्क, सर्वर, मोबाइल और डिजिटल डेटा को Unauthorized Access, चोरी, हैकिंग और नुकसान से बचाने की प्रक्रिया।",
+              "<strong>Confidentiality (गोपनीयता):</strong> डेटा केवल अधिकृत (Authorized) व्यक्ति ही देख सके — इसके लिए Password, PIN और Encryption का उपयोग होता है।",
+              "<strong>Integrity (अखंडता):</strong> डेटा के ट्रांसफर या स्टोरेज के दौरान बीच में कोई छेड़छाड़ या बदलाव न हो सके।",
+              "<strong>Availability (उपलब्धता):</strong> जरूरत पड़ने पर सही यूज़र को डेटा, वेबसाइट और सिस्टम समय पर बिना रुकावट उपलब्ध रहे।"
+            ]
+          },
+          {
+            id: "cs-malware",
+            title: "2. Malware के प्रकार (हानिकारक सॉफ्टवेयर)",
+            points: [
+              "<strong>Virus (Vital Information Resources Under Seize):</strong> किसी फाइल या प्रोग्राम से जुड़कर फैलने वाला कोड जो डेटा को नष्ट या खराब करता है।",
+              "<strong>Worm:</strong> बिना किसी होस्ट फाइल के नेटवर्क में अपनी कॉपी बनाकर तेजी से फैलता है और नेटवर्क को धीमा कर देता है।",
+              "<strong>Trojan Horse:</strong> उपयोगी या असली सॉफ्टवेयर जैसा दिखने वाला नकली प्रोग्राम, जो इंस्टॉल होने के बाद अंदर से डेटा चुराता या नुकसान पहुंचाता है।",
+              "<strong>Ransomware:</strong> कंप्यूटर या मोबाइल की फाइलों को Encrypt (Lock) कर देता है और खोलने के लिए पैसे (फिरौती) मांगता है (उदाहरण: WannaCry)।",
+              "<strong>Spyware & Keylogger:</strong> चुपचाप यूज़र की जासूसी करता है; Keylogger कीबोर्ड पर टाइप किए गए Password व PIN रिकॉर्ड करके हैकर को भेजता है।",
+              "<strong>Adware & Rootkit:</strong> Adware बार-बार अनचाहे विज्ञापन (Ads) दिखाता है; Rootkit हैकर को सिस्टम का गुप्त Admin कंट्रोल दे देता है।"
+            ]
+          },
+          {
+            id: "cs-attacks",
+            title: "3. प्रमुख Cyber Attacks (साइबर हमले)",
+            points: [
+              "<strong>Phishing:</strong> नकली Email, SMS या बैंक जैसी दिखने वाली फर्जी Website भेजकर Password, OTP और Card डिटेल चुराना।",
+              "<strong>Vishing (Voice Phishing):</strong> फर्जी Phone Call करके (जैसे नकली बैंक अधिकारी बनकर) OTP या KYC जानकारी मांगना।",
+              "<strong>Smishing (SMS Phishing):</strong> फर्जी SMS लिंक (जैसे लॉटरी या बिजली बिल कटने का मैसेज) भेजकर धोखाधड़ी करना।",
+              "<strong>Spoofing:</strong> किसी असली व्यक्ति, Email ID, IP Address या Caller ID की नकल करके धोखा देना।",
+              "<strong>DoS / DDoS Attack:</strong> किसी सर्वर या वेबसाइट पर एक साथ लाखों नकली रिक्वेस्ट भेजकर उसे क्रैश या बंद कर देना।",
+              "<strong>Man-in-the-Middle (MitM):</strong> Public Wi-Fi पर दो लोगों के बीच जा रहे डेटा को बीच में ही चुपचाप पढ़ना या बदलना।",
+              "<strong>SQL Injection & Brute Force:</strong> डेटाबेस में गलत कोड डालकर डेटा निकालना (SQL Injection); बार-बार अलग-अलग Password आज़माकर लॉगिन तोड़ना (Brute Force)।"
+            ]
+          },
+          {
+            id: "cs-pc-mob",
+            title: "4. PC, Smartphone, Browser व Social Media की सुरक्षा",
+            points: [
+              "<strong>Strong Password & 2FA:</strong> कम से कम 8–12 अक्षरों का Password (Capital, Small, Number, Symbol) और Two-Factor Authentication (OTP) हमेशा ON रखें।",
+              "<strong>Firewall:</strong> यह नेटवर्क और कंप्यूटर के बीच एक सुरक्षा दीवार (Security Wall) की तरह अनधिकृत ट्रैफिक को रोकता है।",
+              "<strong>Antivirus & OS Update:</strong> सिस्टम में हमेशा अपडेटेड Antivirus (जैसे Windows Defender, Quick Heal) और नवीनतम Security Updates रखें।",
+              "<strong>HTTPS & Padlock:</strong> बैंकिंग या पेमेंट वेबसाइट पर हमेशा `https://` और ताला (Padlock) निशान देखकर ही लॉगिन करें।",
+              "<strong>Smartphone Security:</strong> केवल Google Play Store / Apple App Store से ही Apps डाउनलोड करें, App Permissions चेक करें और अनजान APK फाइल इंस्टॉल न करें।",
+              "<strong>Social Media & Browser:</strong> दो-स्तरीय सुरक्षा (2FA) चालू रखें, Public Wi-Fi पर बैंकिंग न करें और Incognito Mode / VPN का सुरक्षित उपयोग करें।"
+            ]
+          },
+          {
+            id: "cs-law",
+            title: "5. IT Act 2000, Cyber Crime Helpline & One-Liners",
+            points: [
+              "<strong>IT Act 2000 (Information Technology Act):</strong> भारत में साइबर अपराधों को रोकने और डिजिटल हस्ताक्षर व ई-कॉमर्स को कानूनी मान्यता देने वाला कानून।",
+              "<strong>Cyber Crime Helpline (1930):</strong> ऑनलाइन फ्रॉड होने पर तुरंत <strong>1930</strong> पर कॉल करें या <strong>cybercrime.gov.in</strong> पोर्टल पर शिकायत दर्ज करें।",
+              "<strong>CERT-In:</strong> भारत की राष्ट्रीय साइबर सुरक्षा एजेंसी जो साइबर हमलों की निगरानी और रोकथाम करती है।",
+              "<strong>CAPTCHA:</strong> वेबसाइट पर इंसान और Bot (रोबोट) की पहचान करने वाला सुरक्षा टेस्ट।",
+              "<strong>Digital Signature:</strong> इलेक्ट्रॉनिक दस्तावेज की प्रामाणिकता और पहचान सत्यापित करने की सुरक्षित तकनीक।"
+            ]
+          }
+        ],
+        fullForms: [
+          ["CIA", "Confidentiality, Integrity, Availability"],
+          ["VIRUS", "Vital Information Resources Under Seize"],
+          ["2FA / MFA", "Two-Factor / Multi-Factor Authentication"],
+          ["DoS / DDoS", "Denial of Service / Distributed Denial of Service"],
+          ["MitM", "Man-in-the-Middle Attack"],
+          ["SSL / TLS", "Secure Sockets Layer / Transport Layer Security"],
+          ["HTTPS", "HyperText Transfer Protocol Secure"],
+          ["VPN", "Virtual Private Network"],
+          ["CERT-In", "Indian Computer Emergency Response Team"],
+          ["CAPTCHA", "Completely Automated Public Turing test to tell Computers and Humans Apart"],
+          ["ITA 2000", "Information Technology Act 2000"],
+          ["SQL / XSS", "Structured Query Language / Cross-Site Scripting"],
+          ["OTP / PIN", "One Time Password / Personal Identification Number"]
+        ]
+      },
+      10: {
+        title: "Overview of FutureSkills & Artificial Intelligence",
+        subtitle: "IoT, Big Data, Cloud Computing, VR/AR, AI, ML, Robotics, 3D Printing, Blockchain",
+        sections: [
+          {
+            id: "fs-intro",
+            title: "1. FutureSkills, IoT, Big Data & Cloud Computing",
+            points: [
+              "<strong>FutureSkills Portal:</strong> NASSCOM और भारत सरकार (MeitY) द्वारा नई तकनीकों में कौशल विकास हेतु शुरू किया गया पोर्टल।",
+              "<strong>IoT (Internet of Things):</strong> दैनिक उपयोग की वस्तुओं (Smart AC, Fridge, Watch, Car) को Sensors और इंटरनेट से जोड़कर आपस में डेटा साझा करना (जनक: Kevin Ashton)।",
+              "<strong>Big Data Analytics:</strong> बहुत विशाल और जटिल डेटा का विश्लेषण करना। इसके <strong>5 Vs</strong> हैं — Volume, Velocity, Variety, Veracity और Value।",
+              "<strong>Cloud Computing:</strong> इंटरनेट के माध्यम से डेटा स्टोर करना व सॉफ्टवेयर चलाना (जैसे Google Drive, OneDrive)। इसके 3 मॉडल हैं:",
+              "<strong>IaaS:</strong> Infrastructure as a Service (Server, Storage किराए पर — AWS EC2)।",
+              "<strong>PaaS:</strong> Platform as a Service (App बनाने का प्लेटफॉर्म — Google App Engine)।",
+              "<strong>SaaS:</strong> Software as a Service (सीधे इंटरनेट पर Software चलाना — Gmail, Canva, Google Docs)।"
+            ]
+          },
+          {
+            id: "fs-ai",
+            title: "2. Artificial Intelligence (AI), Machine Learning & Robotics",
+            points: [
+              "<strong>Artificial Intelligence (AI):</strong> मशीनों को इंसान की तरह सोचने, समझने और निर्णय लेने की क्षमता देना (जनक: <strong>John McCarthy</strong>, 1956)।",
+              "<strong>Machine Learning (ML):</strong> AI की वह शाखा जिसमें कंप्यूटर पिछले डेटा से अपने आप सीखता है (Supervised, Unsupervised, Reinforcement Learning)।",
+              "<strong>Deep Learning & NLP:</strong> मानव मस्तिष्क जैसे Neural Networks से सीखना (Deep Learning) और इंसान की भाषा समझना (NLP - ChatGPT, Alexa)।",
+              "<strong>VR vs AR:</strong> <strong>VR (Virtual Reality)</strong> पूरी तरह काल्पनिक 3D दुनिया दिखाता है; <strong>AR (Augmented Reality)</strong> असली दुनिया के ऊपर डिजिटल तत्व जोड़ता है।",
+              "<strong>Robotics & RPA:</strong> भौतिक कार्य करने वाले Robots तथा कंप्यूटर पर दोहराए जाने वाले कार्यों को स्वचालित करना (RPA)।",
+              "<strong>3D Printing & Blockchain:</strong> 3D Printing (Additive Manufacturing) से डिजिटल डिज़ाइन से असली ठोस वस्तु बनती है; <strong>Blockchain</strong> एक सुरक्षित विकेंद्रीकृत डिजिटल बहीखाता (Decentralized Ledger) है जिस पर Bitcoin जैसी Cryptocurrency चलती है।"
+            ]
+          }
+        ],
+        fullForms: [
+          ["AI", "Artificial Intelligence"],
+          ["ML / DL", "Machine Learning / Deep Learning"],
+          ["NLP", "Natural Language Processing"],
+          ["IoT / IIoT", "Internet of Things / Industrial Internet of Things"],
+          ["IaaS", "Infrastructure as a Service"],
+          ["PaaS", "Platform as a Service"],
+          ["SaaS", "Software as a Service"],
+          ["VR / AR / MR", "Virtual Reality / Augmented Reality / Mixed Reality"],
+          ["RPA", "Robotic Process Automation"],
+          ["NASSCOM", "National Association of Software and Service Companies"],
+          ["MeitY", "Ministry of Electronics and Information Technology"],
+          ["3D", "Three-Dimensional"],
+          ["GPU / TPU", "Graphics Processing Unit / Tensor Processing Unit"]
+        ]
+      }
+    };
+
+    function renderNotesPage() {
+      const tabsEl = document.getElementById('notesChapterTabs');
+      const bodyEl = document.getElementById('notesContentBody');
+      if (!tabsEl || !bodyEl) return;
+
+      tabsEl.innerHTML = CHAPTERS.map(ch => {
+        const active = state.activeNoteChapter === ch.id;
+        return `
+          <button type="button" data-note-ch="${ch.id}" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${active ? 'neu-btn-primary' : 'neu-btn text-slate-700 dark:text-slate-200'}">
+            Ch ${ch.id}
+          </button>
+        `;
+      }).join('');
+
+      tabsEl.querySelectorAll('[data-note-ch]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeNoteChapter = Number(btn.dataset.noteCh);
+          renderNotesPage();
+          const notesWrap = document.getElementById('view-notes');
+          if (notesWrap) notesWrap.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      const chNum = state.activeNoteChapter || 1;
+      const chData = CHAPTER_NOTES_DATA[chNum] || CHAPTER_NOTES_DATA[1];
+      const checklistKey = `lwa_ch${chNum}_checklist`;
+      const checkedMap = loadJSON(checklistKey, {});
+      const totalSections = chData.sections.length + 1;
+      const checkedCount = Array.from({ length: totalSections }).filter((_, i) => Boolean(checkedMap[i])).length;
+
+      bodyEl.innerHTML = `
+        <!-- Chapter Hero & Highlighted Topic Index -->
+        <div class="neu-card rounded-3xl p-6 sm:p-8 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-2">
+              <span class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold neu-inset-sm text-indigo-600 dark:text-indigo-400">Chapter ${chNum} &bull; Complete Theory Notes</span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">${chData.title}</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${chData.subtitle}</p>
+            </div>
+            <button id="chNotesStartTestBtn" type="button" class="px-6 py-3 rounded-xl neu-btn-primary text-sm font-bold shrink-0 self-start sm:self-center">
+              Chapter ${chNum} Test दें
+            </button>
+          </div>
+
+          <div class="pt-3 border-t border-slate-200/70 dark:border-slate-700/70">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Topics Index (सीधे टॉपिक पर जाएं)</div>
+            <div class="flex flex-wrap gap-2">
+              ${chData.sections.map(sec => `
+                <a href="#note-sec-${chNum}-${sec.id}" class="px-3 py-1.5 rounded-xl neu-btn text-xs font-bold">${sec.title.split('(')[0].trim()}</a>
+              `).join('')}
+              <a href="#note-fullforms-${chNum}" class="px-3 py-1.5 rounded-xl neu-btn text-xs font-bold text-indigo-600 dark:text-indigo-400">Important Full Forms</a>
+              <a href="#note-check-${chNum}" class="px-3 py-1.5 rounded-xl neu-btn text-xs font-bold text-emerald-700 dark:text-emerald-400">Revision Checklist</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Topic Sections (Every Point Starts on a New Line + Highlighted Headings) -->
+        ${chData.sections.map(sec => `
+          <article id="note-sec-${chNum}-${sec.id}" class="neu-card rounded-3xl p-6 sm:p-8 space-y-4">
+            <div class="border-l-4 border-indigo-600 dark:border-indigo-400 bg-indigo-50/80 dark:bg-indigo-950/40 px-4 py-2.5 rounded-r-2xl">
+              <h4 class="text-lg sm:text-xl font-extrabold text-indigo-800 dark:text-indigo-300">${sec.title}</h4>
+            </div>
+            <ul class="space-y-3 pt-1">
+              ${sec.points.map(pt => `
+                <li class="neu-card-sm rounded-2xl px-4 py-3 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed flex items-start gap-2.5">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400 shrink-0"></span>
+                  <span>${pt}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </article>
+        `).join('')}
+
+        <!-- Complete Chapter Full Forms -->
+        <article id="note-fullforms-${chNum}" class="neu-card rounded-3xl p-6 sm:p-8 space-y-4">
+          <div class="border-l-4 border-amber-500 bg-amber-50/80 dark:bg-amber-950/30 px-4 py-2.5 rounded-r-2xl">
+            <h4 class="text-lg sm:text-xl font-extrabold text-amber-800 dark:text-amber-300">Important Full Forms (Chapter ${chNum} की सभी महत्वपूर्ण Full Forms)</h4>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${chData.fullForms.map(([abbr, full]) => `
+              <div class="neu-card-sm rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-sm">
+                <span class="font-extrabold text-indigo-700 dark:text-indigo-400 shrink-0">${abbr}</span>
+                <span class="text-slate-700 dark:text-slate-200 sm:text-right font-medium">${full}</span>
+              </div>
+            `).join('')}
+          </div>
+        </article>
+
+        <!-- Exam Revision Checklist -->
+        <article id="note-check-${chNum}" class="neu-card rounded-3xl p-6 sm:p-8 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="border-l-4 border-emerald-600 bg-emerald-50/80 dark:bg-emerald-950/30 px-4 py-2 rounded-r-2xl">
+              <h4 class="text-lg sm:text-xl font-extrabold text-emerald-800 dark:text-emerald-300">Exam Revision Checklist (Chapter ${chNum})</h4>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-extrabold neu-inset-sm text-emerald-700 dark:text-emerald-300">${checkedCount} / ${totalSections} तैयार</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${[...chData.sections.map(s => s.title), 'सभी Important Full Forms याद कीं'].map((label, idx) => `
+              <label class="neu-card-sm rounded-2xl p-3.5 flex items-center gap-3 cursor-pointer text-sm text-slate-700 dark:text-slate-200">
+                <input type="checkbox" data-ch-note-check="${idx}" ${checkedMap[idx] ? 'checked' : ''} class="w-4 h-4 accent-indigo-600 rounded shrink-0" />
+                <span class="${checkedMap[idx] ? 'line-through text-slate-400' : 'font-semibold'}">${escapeHtml(label)}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div class="pt-3 flex flex-wrap items-center justify-between gap-3">
+            <button id="chNoteChecklistResetBtn" type="button" class="px-4 py-2.5 rounded-xl neu-btn text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">Checklist Reset करें</button>
+            <div class="flex flex-wrap gap-2.5">
+              ${chNum < 10 ? `<button id="chNoteNextBtn" type="button" class="px-5 py-2.5 rounded-xl neu-btn text-sm font-bold text-indigo-700 dark:text-indigo-300">Next: Chapter ${chNum + 1} &rarr;</button>` : ''}
+              <button id="chNotesBottomTestBtn" type="button" class="px-6 py-3 rounded-xl neu-btn-primary text-sm font-bold">Chapter ${chNum} Mock Test शुरू करें</button>
+            </div>
+          </div>
+        </article>
+      `;
+
+      document.getElementById('chNotesStartTestBtn').addEventListener('click', () => requestStartTest(() => buildChapterTest(chNum)));
+      document.getElementById('chNotesBottomTestBtn').addEventListener('click', () => requestStartTest(() => buildChapterTest(chNum)));
+      const nextBtn = document.getElementById('chNoteNextBtn');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          state.activeNoteChapter = chNum + 1;
+          renderNotesPage();
+          const notesWrap = document.getElementById('view-notes');
+          if (notesWrap) notesWrap.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+      document.getElementById('chNoteChecklistResetBtn').addEventListener('click', () => {
+        saveJSON(checklistKey, {});
+        renderNotesPage();
+      });
+      bodyEl.querySelectorAll('[data-ch-note-check]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const map = loadJSON(checklistKey, {});
+          map[cb.dataset.chNoteCheck] = cb.checked;
+          saveJSON(checklistKey, map);
+          renderNotesPage();
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
     }
 
     function getDateKeys() {
@@ -3034,6 +3907,7 @@
       });
       document.getElementById('drawerThemeBtn').addEventListener('click', toggleAppTheme);
       document.getElementById('chaptersBackHomeBtn').addEventListener('click', () => switchView('home'));
+      document.getElementById('notesBackHomeBtn').addEventListener('click', () => switchView('home'));
       document.getElementById('chaptersPageSearchInput').addEventListener('input', renderChaptersPage);
 
       document.getElementById('brandBtn').addEventListener('click', () => switchView('home'));

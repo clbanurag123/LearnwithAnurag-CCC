@@ -283,9 +283,9 @@
 
   <!-- Floating Side Bar: WhatsApp, Instagram, Helpline, Notification, Share -->
   <div class="fixed right-2.5 sm:right-4 bottom-20 sm:top-1/2 sm:-translate-y-1/2 sm:bottom-auto z-40 flex flex-col gap-2.5">
-    <a href="https://wa.me/919258413360?text=Hello%20LearnWithAnurag%20Team%2C%20I%20need%20help%20regarding%20a%20mock%20test." target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="Open WhatsApp" class="w-11 h-11 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg flex items-center justify-center transition-transform hover:scale-110">
-      <i data-lucide="message-circle" class="w-5 h-5"></i>
-    </a>
+    <button id="cccChatbotFab" type="button" title="CCC Doubt Bot" aria-label="Open CCC Doubt Bot" class="w-11 h-11 rounded-full bg-gradient-to-br from-indigo-600 to-violet-600 hover:opacity-95 text-white shadow-lg flex items-center justify-center transition-transform hover:scale-110">
+      <i data-lucide="bot" class="w-5 h-5"></i>
+    </button>
     <a href="https://www.instagram.com/_ind.anurag?avpt=MXg4Z3B2dzNzOHFiMQ==" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Open Instagram" class="w-11 h-11 rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-violet-600 hover:opacity-90 text-white shadow-lg flex items-center justify-center transition-transform hover:scale-110">
       <i data-lucide="instagram" class="w-5 h-5"></i>
     </a>
@@ -1109,12 +1109,6 @@
       </div>
     </div>
   </div>
-
-  <!-- Floating CCC Doubt Chatbot Button (Bottom-Left) -->
-  <button id="cccChatbotFab" type="button" aria-label="Open CCC Doubt Bot" title="Ask CCC Doubt" class="fixed bottom-4 left-4 z-[55] px-3.5 py-3 rounded-full neu-btn-primary shadow-xl flex items-center gap-2 transition-transform hover:scale-105">
-    <i data-lucide="bot" class="w-5 h-5"></i>
-    <span class="hidden sm:inline text-xs font-extrabold tracking-wide">CCC Doubt Bot</span>
-  </button>
 
   <!-- CCC Doubt Chatbot Modal -->
   <div id="cccChatbotModal" class="hidden fixed inset-0 z-[75] bg-slate-900/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
@@ -4367,76 +4361,127 @@
     };
     let cccChatHistory = [CCC_BOT_WELCOME];
 
-    const CCC_EXACT_KB = [
+    // Dedicated All-Rounder Knowledge Store for CCC & Computer/Tech Doubts
+    const BOT_ALLROUNDER_DB = [
       {
         ch: 1,
-        keys: ['ram vs rom', 'ram aur rom', 'difference between ram and rom', 'ram and rom'],
-        html: `<strong>📌 RAM vs ROM (मुख्य अंतर):</strong><ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs"><li><strong>RAM (Random Access Memory):</strong> अस्थायी (<strong>Volatile</strong>) मेमोरी है; बिजली बंद होने पर डेटा मिट जाता है। इसमें Read और Write दोनों होते हैं (SRAM, DRAM)।</li><li><strong>ROM (Read Only Memory):</strong> स्थायी (<strong>Non-Volatile</strong>) मेमोरी है; बिजली जाने पर भी डेटा सुरक्षित रहता है। इसमें Booting निर्देश (BIOS) होते हैं (PROM, EPROM, EEPROM)।</li></ul>`
+        keys: ['what is computer', 'computer kya hai', 'computer definition', 'ipo cycle', 'computare'],
+        html: `<strong>💻 Computer क्या है?</strong><ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs"><li><strong>परिभाषा:</strong> Computer एक इलेक्ट्रॉनिक मशीन है (Latin शब्द <em>Computare</em> = गणना करना) जो <strong>Input</strong> लेकर उसे <strong>Process (CPU)</strong> करती है और सार्थक <strong>Output</strong> देती है।</li><li><strong>IPO Cycle:</strong> Input &rarr; Process &rarr; Output &rarr; Storage।</li><li><strong>विशेषताएं:</strong> Speed (MIPS), Accuracy (GIGO), Diligence, Versatility; <strong>सीमा:</strong> Zero IQ (कोई भावना नहीं)।</li></ul>`
       },
       {
         ch: 1,
-        keys: ['father of computer', 'computer ke janak', 'kisne banaya computer', 'charles babbage'],
-        html: `<strong>📌 Father of Computer:</strong> <strong>Charles Babbage</strong> को कंप्यूटर का जनक कहा जाता है (उन्होंने 1833 में Analytical Engine बनाया था)।`
+        keys: ['generations of computer', 'computer generation', 'peehdi', 'vacuum tube', 'transistor', 'vlsi', 'ulsi'],
+        html: `<strong>🕰️ Computer की 5 पीढ़ियां (Generations):</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>1st (1940–56):</strong> Vacuum Tubes | Machine Language (ENIAC, UNIVAC)</li><li><strong>2nd (1956–63):</strong> Transistors | Assembly, FORTRAN, COBOL (IBM 1401)</li><li><strong>3rd (1964–71):</strong> Integrated Circuits (IC) | High-Level Language (IBM 360)</li><li><strong>4th (1971–वर्तमान):</strong> Microprocessor (VLSI) | GUI OS (Intel 4004, PC)</li><li><strong>5th (वर्तमान व भविष्य):</strong> ULSI व Artificial Intelligence (AI, Robotics)</li></ul>`
+      },
+      {
+        ch: 1,
+        keys: ['cpu', 'alu', 'control unit', 'brain of computer', 'registers'],
+        html: `<strong>🧠 CPU (Central Processing Unit):</strong><ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs"><li>इसे <strong>Brain of Computer</strong> कहते हैं। इसके 3 मुख्य भाग हैं:</li><li><strong>ALU (Arithmetic Logic Unit):</strong> सभी गणितीय (+, -, *, /) और तार्किक (&lt;, &gt;, =) गणनाएं करता है।</li><li><strong>CU (Control Unit):</strong> कंप्यूटर के सभी हार्डवेयर और निर्देशों के प्रवाह को नियंत्रित करता है।</li><li><strong>Registers:</strong> CPU के अंदर सबसे तेज, छोटी मेमोरी जो वर्तमान निर्देश रखती है।</li></ul>`
+      },
+      {
+        ch: 1,
+        keys: ['ram vs rom', 'ram aur rom', 'ram', 'rom', 'volatile', 'non volatile', 'sram', 'dram'],
+        html: `<strong>📌 RAM vs ROM (मुख्य अंतर):</strong><ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs"><li><strong>RAM (Random Access Memory):</strong> अस्थायी (<strong>Volatile</strong>) मेमोरी है; बिजली बंद होने पर डेटा मिट जाता है। Read/Write दोनों संभव (SRAM तेज/Cache में, DRAM मुख्य मेमोरी में)।</li><li><strong>ROM (Read Only Memory):</strong> स्थायी (<strong>Non-Volatile</strong>) मेमोरी है; बिजली जाने पर भी डेटा सुरक्षित रहता है। इसमें Booting निर्देश (BIOS) होते हैं (PROM, EPROM, EEPROM)।</li></ul>`
+      },
+      {
+        ch: 1,
+        keys: ['cache memory', 'virtual memory', 'hdd vs ssd', 'memory hierarchy', 'memory units', 'kb mb gb tb'],
+        html: `<strong>💾 Memory, Cache &amp; Storage Units:</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>Cache Memory:</strong> CPU और RAM के बीच सबसे तेज SRAM मेमोरी।</li><li><strong>HDD vs SSD:</strong> HDD चुंबकीय डिस्क पर चलता है (सस्ता/धीमा); SSD Flash चिप पर चलता है (बहुत तेज व टिकाऊ)।</li><li><strong>इकाइयां:</strong> 4 Bits = 1 Nibble | 8 Bits = 1 Byte | 1024 Bytes = 1 KB | 1024 KB = 1 MB | 1024 MB = 1 GB | 1024 GB = 1 TB | 1024 TB = 1 PB।</li></ul>`
+      },
+      {
+        ch: 1,
+        keys: ['input device', 'output device', 'printer', 'impact', 'non impact', 'micr', 'ocr', 'omr'],
+        html: `<strong>🖨️ Input &amp; Output Devices:</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>Input:</strong> Keyboard, Mouse, Scanner, MICR (बैंक चेक), OMR (परीक्षा शीट), OCR, Barcode Reader, Joystick, Microphone।</li><li><strong>Output:</strong> Monitor (CRT, LCD, LED), Printer, Plotter (बड़े नक्शे), Speaker, Projector।</li><li><strong>Printers:</strong> Impact (Dot Matrix, Daisy Wheel — शोर करते हैं) vs Non-Impact (Inkjet, Laser — तेज़ व शांत)।</li></ul>`
+      },
+      {
+        ch: 1,
+        keys: ['compiler', 'interpreter', 'assembler', 'system software', 'application software', 'utility software', 'open source'],
+        html: `<strong>⚙️ Software व Language Translators:</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>System Software:</strong> OS, Device Drivers, Translators। <strong>Application:</strong> Writer, Calc, Chrome। <strong>Utility:</strong> Antivirus, Disk Cleanup, WinZip।</li><li><strong>Compiler vs Interpreter:</strong> Compiler पूरे प्रोग्राम को एक साथ Machine Code में बदलता है; Interpreter लाइन-दर-लाइन (Line-by-Line) बदलता है।</li><li><strong>Open Source:</strong> Source Code मुफ्त (Linux, LibreOffice, Python) vs <strong>Proprietary:</strong> पेड लाइसेंस (MS Office, Windows)।</li></ul>`
+      },
+      {
+        ch: 1,
+        keys: ['father of computer', 'charles babbage', 'supercomputer', 'param 8000', 'flops'],
+        html: `<strong>🏆 कंप्यूटर के महत्वपूर्ण तथ्य:</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>Father of Computer:</strong> Charles Babbage (Analytical Engine, 1833)।</li><li><strong>भारत का पहला Supercomputer:</strong> PARAM 8000 (C-DAC); Supercomputer की गति <strong>FLOPS</strong> में मापते हैं।</li></ul>`
       },
       {
         ch: 2,
-        keys: ['gui vs cui', 'cui vs gui', 'gui aur cui', 'difference between gui and cui'],
-        html: `<strong>📌 GUI vs CUI (मुख्य अंतर):</strong><ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs"><li><strong>GUI (Graphical User Interface):</strong> Icons, Menus और Mouse से चलता है; आसान होता है (जैसे Windows, Android, Ubuntu Desktop)।</li><li><strong>CUI / CLI (Character User Interface):</strong> केवल Keyboard Commands से चलता है (जैसे MS-DOS, Linux Terminal)।</li></ul>`
+        keys: ['operating system', 'os kya hai', 'booting', 'cold boot', 'warm boot', 'rtos'],
+        html: `<strong>🖥️ Operating System (OS) व Booting:</strong><ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs"><li><strong>OS:</strong> User और Hardware के बीच सेतु (Interface) का काम करने वाला System Software (जैसे Windows, Linux, Android)।</li><li><strong>Booting:</strong> कंप्यूटर ऑन होने पर OS का RAM में लोड होना। बंद कंप्यूटर को ऑन करना <strong>Cold Booting</strong> और Restart करना <strong>Warm Booting</strong> है।</li><li><strong>प्रकार:</strong> Batch OS, Time-Sharing, Real-Time OS (RTOS), Multi-user, Multitasking।</li></ul>`
+      },
+      {
+        ch: 2,
+        keys: ['gui vs cui', 'cui vs gui', 'gui', 'cui', 'cli', 'linux', 'ubuntu', 'windows', 'recycle bin'],
+        html: `<strong>📌 GUI vs CUI व File Management:</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>GUI:</strong> Icons, Menus, Mouse आधारित (Windows, Ubuntu, Android)। <strong>CUI/CLI:</strong> केवल Command आधारित (MS-DOS, Terminal)।</li><li><strong>Recycle Bin:</strong> Delete की गई फाइलें यहाँ जाती हैं; <strong>Shift + Delete</strong> से फाइल स्थायी रूप से (बिना Recycle Bin में जाए) डिलीट होती है।</li><li><strong>Extensions:</strong> <code>.txt</code> (Text), <code>.pdf</code> (PDF), <code>.exe</code> (Executable), <code>.jpg/.png</code> (Image), <code>.mp3</code> (Audio), <code>.mp4</code> (Video)।</li></ul>`
       },
       {
         ch: 3,
-        keys: ['save vs save as', 'save aur save as', 'difference between save and save as'],
-        html: `<strong>📌 Save vs Save As (मुख्य अंतर):</strong><ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs"><li><strong>Save (Ctrl + S):</strong> वर्तमान फाइल में किए गए बदलावों को उसी नाम और स्थान पर सेव करता है।</li><li><strong>Save As (Ctrl + Shift + S):</strong> फाइल को <strong>नए नाम, नए स्थान या नए Format</strong> में सेव करने के लिए उपयोग होता है।</li></ul>`
-      },
-      {
-        ch: 3,
-        keys: ['writer shortcut', 'libreoffice writer shortcut', 'writer ki shortcut'],
-        html: `<strong>⌨️ LibreOffice Writer की महत्वपूर्ण Shortcut Keys:</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>Ctrl + N:</strong> New Document | <strong>Ctrl + O:</strong> Open | <strong>Ctrl + S:</strong> Save | <strong>Ctrl + Shift + S:</strong> Save As</li><li><strong>Ctrl + P:</strong> Print | <strong>Ctrl + Shift + O:</strong> Print Preview | <strong>Ctrl + W:</strong> Close Doc | <strong>Ctrl + Q:</strong> Exit</li><li><strong>Ctrl + L/E/R/J:</strong> Left / Center / Right / Justify Align</li><li><strong>Ctrl + H:</strong> Find &amp; Replace | <strong>F7:</strong> Spelling Check | <strong>Ctrl + Shift + V:</strong> Paste Special</li></ul>`
+        keys: ['libreoffice writer', 'writer', 'odt', 'mail merge', 'change case', 'save vs save as', 'writer shortcut'],
+        html: `<strong>📝 LibreOffice Writer (Word Processing):</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>Extension:</strong> <code>.odt</code> | <strong>Default Font:</strong> Liberation Serif (12pt) | <strong>Zoom:</strong> 20% से 600%।</li><li><strong>Save vs Save As:</strong> <code>Ctrl+S</code> (उसी फाइल में सेव), <code>Ctrl+Shift+S</code> (नए नाम/स्थान पर सेव)।</li><li><strong>Mail Merge:</strong> <em>Tools Menu</em> में; एक ही पत्र को कई लोगों के नाम/पते पर भेजने हेतु।</li><li><strong>Shortcuts:</strong> <code>Ctrl+N</code> (New), <code>Ctrl+O</code> (Open), <code>Ctrl+P</code> (Print), <code>Ctrl+Shift+O</code> (Print Preview), <code>Ctrl+J</code> (Justify), <code>Ctrl+H</code> (Find &amp; Replace), <code>F7</code> (Spell Check), <code>Shift+F3</code> (Cycle Case)।</li></ul>`
       },
       {
         ch: 4,
-        keys: ['calc shortcut', 'libreoffice calc shortcut', 'spreadsheet shortcut'],
-        html: `<strong>⌨️ LibreOffice Calc की महत्वपूर्ण Shortcut Keys:</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>Ctrl + ;</strong> Current Date | <strong>Ctrl + Shift + ;</strong> Current Time</li><li><strong>Alt + =:</strong> AutoSum | <strong>Ctrl + Shift + L:</strong> AutoFilter</li><li><strong>Ctrl + Shift + V:</strong> Paste Special | <strong>F2:</strong> Edit Cell | <strong>Ctrl + 1:</strong> Format Cells</li><li><strong>Default Extension:</strong> <code>.ods</code> | <strong>Formula Start:</strong> <code>=</code></li></ul>`
+        keys: ['libreoffice calc', 'calc', 'ods', 'rows and columns', 'cell reference', 'autosum', 'calc shortcut', 'calc error'],
+        html: `<strong>📊 LibreOffice Calc (Spreadsheet):</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>Extension:</strong> <code>.ods</code> | <strong>Formula Start:</strong> <code>=</code> चिन्ह से | <strong>Zoom:</strong> 20% से 400%।</li><li><strong>Rows &amp; Columns:</strong> 1,048,576 Rows व 1,024 (AMJ) / 16,384 Columns। Text बाएँ (Left) व Number दाएँ (Right) Align होता है।</li><li><strong>Cell Reference:</strong> Relative (<code>A1</code>), Absolute (<code>$A$1</code>), Mixed (<code>$A1</code>)।</li><li><strong>Shortcuts:</strong> <code>Alt+=</code> (AutoSum), <code>Ctrl+;</code> (Date), <code>Ctrl+Shift+;</code> (Time), <code>Ctrl+Shift+V</code> (Paste Special), <code>Ctrl+Shift+L</code> (AutoFilter), <code>F2</code> (Edit Cell)।</li><li><strong>Functions:</strong> <code>=SUM()</code>, <code>=AVERAGE()</code>, <code>=MAX()</code>, <code>=MIN()</code>, <code>=COUNT()</code>, <code>=IF()</code>।</li></ul>`
       },
       {
         ch: 5,
-        keys: ['impress shortcut', 'libreoffice impress shortcut', 'presentation shortcut', 'slide show shortcut'],
-        html: `<strong>⌨️ LibreOffice Impress की महत्वपूर्ण Shortcut Keys:</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>Ctrl + M:</strong> नई Slide जोड़ना | <strong>F5:</strong> शुरू से Slide Show | <strong>Shift + F5:</strong> वर्तमान Slide से Slide Show</li><li><strong>Esc:</strong> Slide Show बंद करना | <strong>Default Extension:</strong> <code>.odp</code></li></ul>`
+        keys: ['libreoffice impress', 'impress', 'odp', 'master slide', 'slide show', 'handouts', 'impress shortcut'],
+        html: `<strong>🎞️ LibreOffice Impress (Presentation):</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>Extension:</strong> <code>.odp</code> | <strong>Zoom:</strong> 5% से 3000%।</li><li><strong>Shortcuts:</strong> <code>Ctrl+M</code> (नई Slide), <code>F5</code> (शुरू से Slide Show), <code>Shift+F5</code> (वर्तमान Slide से), <code>Esc</code> (बंद करना)।</li><li><strong>Master Slide:</strong> सभी स्लाइड्स पर एक जैसा Logo, Font व Background लगाने हेतु।</li><li><strong>Transition vs Animation:</strong> Transition पूरी Slide बदलने का प्रभाव है; Animation स्लाइड के अंदर Text/Object का प्रभाव है।</li><li><strong>Handouts:</strong> 1 पेज पर 1, 2, 3, 4, 6 या 9 स्लाइड्स प्रिंट करने का विकल्प।</li></ul>`
       },
       {
         ch: 6,
-        keys: ['lan vs wan', 'lan man wan', 'pan lan man wan', 'types of network'],
-        html: `<strong>🌐 Computer Networks के प्रकार:</strong><ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs"><li><strong>PAN (Personal Area Network):</strong> 10 मीटर तक (Bluetooth, Hotspot)।</li><li><strong>LAN (Local Area Network):</strong> एक भवन, स्कूल या ऑफिस तक (Ethernet, Wi-Fi)।</li><li><strong>MAN (Metropolitan Area Network):</strong> पूरे शहर में (Cable TV नेटवर्क)।</li><li><strong>WAN (Wide Area Network):</strong> पूरे देश या दुनिया में (Internet)।</li></ul>`
+        keys: ['lan vs wan', 'pan lan man wan', 'network topology', 'bus star ring mesh', 'router', 'switch', 'hub', 'modem'],
+        html: `<strong>🌐 Computer Networks, Topologies &amp; Devices:</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>Networks:</strong> PAN (10m, Bluetooth), LAN (भवन/ऑफिस), MAN (शहर), WAN (पूरी दुनिया/Internet)।</li><li><strong>Topologies:</strong> Bus (एक मुख्य केबल), Star (केंद्रीय Hub/Switch), Ring (गोलाकार), Mesh (प्रत्येक नोड आपस में जुड़े), Tree/Hybrid।</li><li><strong>Devices:</strong> Hub (Broadcast), Switch (MAC Address से स्मार्ट), Router (IP से नेटवर्क जोड़ता है), Modem (Analog &harr; Digital)।</li></ul>`
       },
       {
         ch: 6,
-        keys: ['http vs https', 'http aur https', 'https kya hai'],
-        html: `<strong>🔒 HTTP vs HTTPS:</strong><ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs"><li><strong>HTTP (Port 80):</strong> सामान्य वेब डेटा ट्रांसफर प्रोटोकॉल (Unencrypted)।</li><li><strong>HTTPS (Port 443):</strong> SSL/TLS Encryption के साथ सुरक्षित (Secure) वेब प्रोटोकॉल; बैंकिंग व लॉगिन साइट्स पर Padlock (🔒) दिखता है।</li></ul>`
+        keys: ['ip address', 'ipv4', 'ipv6', 'mac address', 'imei', 'url', 'isp', 'osi model', 'osi layers'],
+        html: `<strong>🔎 IP, MAC, IMEI, URL &amp; OSI Layers:</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>IPv4:</strong> 32-bit (4 भाग, 0–255) | <strong>IPv6:</strong> 128-bit (Hexadecimal)।</li><li><strong>MAC Address:</strong> 48-bit (6 Bytes) स्थायी Physical Address | <strong>IMEI:</strong> 15 अंकों का मोबाइल नंबर (<code>*#06#</code>)।</li><li><strong>URL:</strong> वेबसाइट का पूरा पता (जैसे <code>https://example.com</code>) | <strong>ISP:</strong> इंटरनेट देने वाली कंपनी (Jio, Airtel, BSNL)।</li><li><strong>OSI 7 Layers:</strong> Physical, Data Link, Network, Transport, Session, Presentation, Application।</li></ul>`
       },
       {
         ch: 6,
-        keys: ['port number', 'ports', 'smtp port', 'pop3 port', 'imap port', 'ftp port'],
-        html: `<strong>🔌 महत्वपूर्ण Internet Port Numbers:</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>FTP:</strong> 20, 21 | <strong>SSH:</strong> 22 | <strong>Telnet:</strong> 23 | <strong>SMTP:</strong> 25</li><li><strong>DNS:</strong> 53 | <strong>HTTP:</strong> 80 | <strong>POP3:</strong> 110 | <strong>IMAP:</strong> 143 | <strong>HTTPS:</strong> 443</li></ul>`
+        keys: ['http vs https', 'port number', 'ports', 'smtp port', 'pop3 port', 'imap port', 'ftp port', 'browser', 'search engine'],
+        html: `<strong>🔌 Protocols, Port Numbers &amp; Browsers:</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>HTTP (Port 80) vs HTTPS (Port 443):</strong> HTTPS में SSL/TLS Encryption होता है (🔒 सुरक्षित)।</li><li><strong>Ports:</strong> FTP (20, 21), SSH (22), Telnet (23), SMTP (25), DNS (53), POP3 (110), IMAP (143)।</li><li><strong>Browser:</strong> Chrome, Firefox, Edge, Safari (Bookmark: <code>Ctrl+D</code>, Incognito: <code>Ctrl+Shift+N</code>)। <strong>Search Engine:</strong> Google, Bing, DuckDuckGo।</li></ul>`
       },
       {
         ch: 7,
-        keys: ['cc vs bcc', 'cc aur bcc', 'difference between cc and bcc', 'cc and bcc'],
-        html: `<strong>📧 E-Mail में CC vs BCC:</strong><ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs"><li><strong>CC (Carbon Copy):</strong> इसमें रखे गए सभी प्राप्तकर्ता एक-दूसरे का Email Address देख सकते हैं।</li><li><strong>BCC (Blind Carbon Copy):</strong> इसमें रखे गए प्राप्तकर्ताओं का Email Address अन्य किसी को दिखाई नहीं देता (गोपनीय रहता है)।</li></ul>`
+        keys: ['email', 'cc vs bcc', 'cc aur bcc', 'inbox outbox', 'smtp', 'pop3', 'imap', 'ray tomlinson', 'netiquette'],
+        html: `<strong>📧 E-Mail संरचना, Protocols व Netiquettes:</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>जनक:</strong> Ray Tomlinson (1971) | <strong>Format:</strong> <code>username@domain.com</code> | <strong>Gmail Attachment Limit:</strong> 25 MB।</li><li><strong>CC vs BCC:</strong> CC में सभी को अन्य ई-मेल पते दिखते हैं; <strong>BCC (Blind Carbon Copy)</strong> में पते गुप्त रहते हैं।</li><li><strong>Protocols:</strong> <strong>SMTP</strong> (भेजने के लिए), <strong>POP3 / IMAP</strong> (प्राप्त करने के लिए)। Trash में डिलीट मेल 30 दिन रहते हैं।</li><li><strong>Netiquette:</strong> इंटरनेट पर सभ्य व्यवहार (पूरा संदेश CAPITAL LETTERS में न लिखें)।</li></ul>`
+      },
+      {
+        ch: 7,
+        keys: ['e-governance', 'ecommerce', 'umang', 'digilocker', 'b2b', 'b2c', 'c2c', 'blog', 'twitter'],
+        html: `<strong>🏛️ E-Governance, DigiLocker &amp; E-Commerce:</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>UMANG App:</strong> केंद्र व राज्य की सैकड़ों सरकारी सेवाएं एक ही ऐप पर।</li><li><strong>DigiLocker:</strong> MeitY द्वारा सरकारी डिजिटल लॉकर (1 GB स्पेस; Aadhaar, DL, Marksheet मान्य)।</li><li><strong>E-Commerce:</strong> B2B, B2C (Amazon/Flipkart), C2C (OLX), C2B। <strong>X/Twitter:</strong> 280 अक्षर सीमा।</li></ul>`
       },
       {
         ch: 8,
-        keys: ['neft vs rtgs', 'neft rtgs imps', 'rtgs limit', 'neft limit', 'imps'],
-        html: `<strong>🏦 NEFT vs RTGS vs IMPS (बैंक ट्रांसफर):</strong><ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs"><li><strong>NEFT:</strong> National Electronic Funds Transfer — न्यूनतम/अधिकतम कोई सीमा नहीं; 24&times;7 (आधे-आधे घंटे के बैच में)।</li><li><strong>RTGS:</strong> Real Time Gross Settlement — बड़े लेन-देन हेतु <strong>न्यूनतम सीमा ₹2 Lakh</strong>; तुरंत रियल-टाइम ट्रांसफर (24&times;7)।</li><li><strong>IMPS:</strong> Immediate Payment Service — मोबाइल/इंटरनेट से तुरंत ट्रांसफर, 24&times;7 उपलब्ध (आमतौर पर ₹5 Lakh तक)।</li></ul>`
+        keys: ['upi', 'aeps', 'ussd', 'qr code', 'otp', 'ewallet', 'pos', 'bbps', 'ifsc', 'micr'],
+        html: `<strong>💳 Digital Financial Tools (UPI, AEPS, USSD, IFSC):</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>UPI:</strong> Unified Payments Interface (NPCI, BHIM) — 24&times;7 तुरंत भुगतान।</li><li><strong>AEPS:</strong> Aadhaar + Biometric (Fingerprint) से नकद निकासी व बैलेंस चेक।</li><li><strong>USSD (*99#):</strong> बिना इंटरनेट के फीचर फोन से बैंकिंग सेवा।</li><li><strong>IFSC:</strong> 11 अक्षरों का अल्फान्यूमेरिक बैंक कोड (5वां अक्षर <code>0</code> होता है) | <strong>MICR:</strong> चेक पर 9 अंकों का कोड।</li><li><strong>PoS:</strong> Point of Sale | <strong>BBPS:</strong> Bharat Bill Payment System | <strong>CVV:</strong> कार्ड के पीछे 3 अंकों का सुरक्षा कोड।</li></ul>`
+      },
+      {
+        ch: 8,
+        keys: ['neft vs rtgs', 'neft', 'rtgs', 'imps', 'rtgs limit', 'neft limit'],
+        html: `<strong>🏦 NEFT vs RTGS vs IMPS (बैंक ट्रांसफर):</strong><ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs"><li><strong>NEFT:</strong> National Electronic Funds Transfer — न्यूनतम/अधिकतम कोई सीमा नहीं; 24&times;7 उपलब्ध।</li><li><strong>RTGS:</strong> Real Time Gross Settlement — बड़े लेन-देन हेतु <strong>न्यूनतम सीमा ₹2 Lakh</strong>; तुरंत रियल-टाइम (24&times;7)।</li><li><strong>IMPS:</strong> Immediate Payment Service — तुरंत ट्रांसफर, 24&times;7 उपलब्ध।</li></ul>`
       },
       {
         ch: 9,
-        keys: ['cyber crime helpline', '1930', 'cyber helpline', 'it act 2000', 'cyber law'],
-        html: `<strong>🛡️ Cyber Crime Helpline &amp; IT Act 2000:</strong><ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs"><li><strong>National Cyber Crime Helpline:</strong> <strong>1930</strong> (वित्तीय धोखाधड़ी तुरंत रिपोर्ट करें) और पोर्टल <strong>cybercrime.gov.in</strong>।</li><li><strong>IT Act 2000:</strong> भारत में <strong>17 October 2000</strong> को लागू हुआ (Section 66C: Identity Theft, Section 66D: Online Cheating)।</li></ul>`
+        keys: ['cyber security', 'cia triad', 'malware', 'virus', 'worm', 'trojan', 'ransomware', 'spyware', 'phishing', 'vishing', 'smishing'],
+        html: `<strong>🛡️ Cyber Security, Malware &amp; Cyber Attacks:</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>CIA Triad:</strong> Confidentiality (गोपनीयता), Integrity (शुद्धता), Availability (उपलब्धता)।</li><li><strong>Malware:</strong> Virus (फाइल से जुड़ता है), Worm (बिना होस्ट के फैलता है), Trojan Horse (नकली वैध ऐप), Ransomware (फाइल Encrypt कर फिरौती मांगता है), Spyware/Keylogger (जासूसी)।</li><li><strong>Attacks:</strong> Phishing (नकली Email/Link), Vishing (नकली Phone Call), Smishing (नकली SMS), DoS/DDoS, Spoofing।</li></ul>`
+      },
+      {
+        ch: 9,
+        keys: ['cyber crime helpline', '1930', 'it act 2000', 'firewall', '2fa', 'cyber law', 'section 66'],
+        html: `<strong>⚖️ Cyber Security Tips, Helpline &amp; IT Act 2000:</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>Helpline:</strong> <strong>1930</strong> व पोर्टल <strong>cybercrime.gov.in</strong>।</li><li><strong>IT Act 2000:</strong> 17 Oct 2000 को लागू; Section 66C (Identity Theft), 66D (Online Cheating), 66F (Cyber Terrorism)।</li><li><strong>सुरक्षा उपाय:</strong> मजबूत पासवर्ड, 2FA (Two-Factor Auth), Firewall, Antivirus, HTTPS व OS अपडेट।</li></ul>`
       },
       {
         ch: 10,
-        keys: ['father of ai', 'ai ke janak', 'john mccarthy', 'ai kya hai', 'what is ai'],
-        html: `<strong>🤖 Artificial Intelligence (AI):</strong><ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs"><li><strong>परिभाषा:</strong> मशीनों में मानव जैसी सोचने, सीखने (Machine Learning) और निर्णय लेने की क्षमता विकसित करना AI कहलाता है।</li><li><strong>Father of AI:</strong> <strong>John McCarthy</strong> (1956, Dartmouth Conference); <strong>Alan Turing</strong> ने 1950 में Turing Test दिया।</li><li><strong>प्रकार:</strong> ANI (Narrow/Weak AI जैसे Siri, Alexa), AGI (General AI), ASI (Super AI)।</li></ul>`
+        keys: ['artificial intelligence', 'father of ai', 'john mccarthy', 'alan turing', 'iot', 'big data', 'cloud computing', 'blockchain', '3d printing', 'rpa', 'vr', 'ar'],
+        html: `<strong>🤖 FutureSkills, AI, IoT, Cloud &amp; Blockchain:</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>AI:</strong> Father of AI <strong>John McCarthy</strong> (1956); Alan Turing (Turing Test)। प्रकार: ANI (Weak), AGI (Strong), ASI (Super)। Subsets: ML, Deep Learning, NLP, Robotics।</li><li><strong>IoT:</strong> Sensors व Internet से स्मार्ट डिवाइस जोड़ना। <strong>Big Data:</strong> 5 V's (Volume, Velocity, Variety, Veracity, Value)।</li><li><strong>Cloud Computing:</strong> IaaS, PaaS, SaaS (Google Drive, AWS)। <strong>Blockchain:</strong> विकेंद्रीकृत सुरक्षित Ledger (Bitcoin)।</li><li><strong>3D Printing:</strong> Additive Manufacturing | <strong>RPA:</strong> Software Bots से ऑटोमेशन | <strong>VR vs AR:</strong> VR पूरी काल्पनिक दुनिया, AR असली दुनिया पर डिजिटल परत (जैसे Pokémon Go)।</li></ul>`
+      },
+      {
+        ch: null,
+        keys: ['programming language', 'python', 'java', 'html', 'css', 'javascript', 'sql', 'c language'],
+        html: `<strong>👨‍💻 प्रमुख Programming &amp; Web Languages:</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>C / C++:</strong> Dennis Ritchie (C) और Bjarne Stroustrup (C++) — System व High-Speed सॉफ्टवेयर हेतु।</li><li><strong>Python:</strong> Guido van Rossum — AI, Data Science व Automation के लिए सबसे लोकप्रिय।</li><li><strong>HTML / CSS / JavaScript:</strong> Web Page संरचना (HTML), डिज़ाइन (CSS), और इंटरैक्टिविटी (JS)।</li><li><strong>SQL:</strong> Database (RDBMS) से डेटा निकालने व प्रबंधित करने की भाषा।</li></ul>`
       }
     ];
 
@@ -4606,11 +4651,30 @@
         }
       }
 
-      // 5. Exact Curated CCC Knowledge Base (Comparisons, Shortcuts, Ports, Limits)
-      for (const item of CCC_EXACT_KB) {
-        if (item.keys.some(k => q.includes(k))) {
-          return { html: item.html, noteChapter: item.ch };
+      // 5. All-Rounder Built-in Knowledge Store (Exact Phrase + Smart Token Match)
+      let bestDbItem = null;
+      let bestDbScore = 0;
+      const qWords = q.split(' ').filter(w => w.length >= 2);
+      for (const item of BOT_ALLROUNDER_DB) {
+        let score = 0;
+        for (const k of item.keys) {
+          if (q === k) score = Math.max(score, 100);
+          else if (q.includes(k)) score = Math.max(score, 30 + k.length);
+          else {
+            const kWords = k.split(' ');
+            const hitCount = kWords.filter(kw => qWords.includes(kw)).length;
+            if (hitCount > 0 && hitCount === kWords.length) {
+              score = Math.max(score, 20 + k.length);
+            }
+          }
         }
+        if (score > bestDbScore) {
+          bestDbScore = score;
+          bestDbItem = item;
+        }
+      }
+      if (bestDbItem && bestDbScore >= 20) {
+        return { html: bestDbItem.html, noteChapter: bestDbItem.ch || null };
       }
 
       // 6. Full Form Lookup (Check EXTRA_FULL_FORMS + all 10 chapters)
@@ -4783,23 +4847,67 @@
       }
     }
 
+    function synthesizeOwnAnswer(rawQuery, hits) {
+      const validHits = (hits || []).filter(Boolean);
+      if (!validHits.length) return null;
+
+      // Combine sentences from external sources, deduplicate, and format in bot's own tutor style
+      const primary = validHits[0];
+      const allSentences = [];
+      validHits.forEach(h => {
+        const parts = String(h.extract || '').split(/(?<=[.।])\s+/).map(s => s.trim()).filter(s => s.length > 15);
+        parts.forEach(p => {
+          if (!allSentences.some(existing => existing.toLowerCase() === p.toLowerCase())) {
+            allSentences.push(p);
+          }
+        });
+      });
+
+      const defSentence = allSentences[0] || primary.extract;
+      const keyPoints = allSentences.slice(1, 4);
+      const qLow = normalizeBotQuery(rawQuery);
+      const isDiff = /\bvs\b|difference|antar/.test(qLow);
+      const label = isDiff ? 'तुलना व मुख्य बिंदु' : 'मुख्य जानकारी (सरल भाषा में)';
+
+      let bulletsHtml = '';
+      if (keyPoints.length > 0) {
+        bulletsHtml = `<ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs">${keyPoints.map(pt => `<li>${escapeHtml(pt)}</li>`).join('')}</ul>`;
+      }
+
+      return {
+        html: `<strong>💡 ${escapeHtml(primary.title)} — ${label}:</strong>
+          <p class="mt-1 text-xs leading-relaxed"><strong>परिचय:</strong> ${escapeHtml(defSentence)}</p>
+          ${bulletsHtml}`
+      };
+    }
+
     async function fetchLiveWebAnswer(rawQuery) {
       const searchQ = cleanLiveSearchQuery(rawQuery);
       const hasHindi = /[\u0900-\u097F]/.test(rawQuery);
       const primaryLang = hasHindi ? 'hi' : 'en';
       const fallbackLang = hasHindi ? 'en' : 'hi';
-      let hit = await queryWikipediaLang(primaryLang, searchQ);
-      if (!hit) hit = await queryDuckDuckGo(searchQ);
-      if (!hit) hit = await queryWikipediaLang(fallbackLang, searchQ);
+
+      // Read external sources in parallel so the bot gathers complete facts quickly
+      const [wikiPrimary, ddgHit] = await Promise.all([
+        queryWikipediaLang(primaryLang, searchQ),
+        queryDuckDuckGo(searchQ)
+      ]);
+
+      const hits = [];
+      if (wikiPrimary) hits.push(wikiPrimary);
+      if (ddgHit) hits.push(ddgHit);
+
+      if (hits.length === 0) {
+        const wikiFallback = await queryWikipediaLang(fallbackLang, searchQ);
+        if (wikiFallback) hits.push(wikiFallback);
+      }
+
+      const synthesized = synthesizeOwnAnswer(rawQuery, hits);
+      if (synthesized) return synthesized;
 
       const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(rawQuery)}`;
-      if (!hit) {
-        return {
-          html: `<strong>🔎 Web Search:</strong> इस प्रश्न का सीधा उत्तर अभी उपलब्ध नहीं हो सका — <a href="${googleUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-600 dark:text-indigo-400 underline">Google par exact answer dekhein &rarr;</a>`
-        };
-      }
       return {
-        html: `<strong>🌐 Live Web Answer (${escapeHtml(hit.title)}):</strong><p class="mt-1 text-xs leading-relaxed">${escapeHtml(hit.extract)}</p><div class="mt-1.5 flex flex-wrap gap-3">${hit.url ? `<a href="${hit.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 underline">Read Article &rarr;</a>` : ''}<a href="${googleUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-slate-600 dark:text-slate-300 underline">Google Search &rarr;</a></div>`
+        html: `<strong>🔎 Web Search:</strong> इस विषय पर अभी बाहरी डेटा नहीं मिल सका — <a href="${googleUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-600 dark:text-indigo-400 underline">यहाँ क्लिक करके Google पर देखें &rarr;</a>`
       };
     }
 

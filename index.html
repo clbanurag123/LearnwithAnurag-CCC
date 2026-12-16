@@ -416,8 +416,8 @@
             CCC Online Mock Tests
           </p>
           <div class="pt-1 flex flex-wrap items-center gap-3">
-            <button id="quickStartFullBtn" type="button" class="px-5 py-2.5 rounded-xl bg-white text-indigo-700 font-semibold text-sm shadow hover:bg-indigo-50 transition-colors inline-flex items-center gap-2">
-              <i data-lucide="play" class="w-4 h-4"></i> Start Full Test
+            <button id="heroChapterNotesBtn" type="button" class="px-5 py-2.5 rounded-xl bg-white text-indigo-700 font-semibold text-sm shadow hover:bg-indigo-50 transition-colors inline-flex items-center gap-2">
+              <i data-lucide="book-open" class="w-4 h-4"></i> Chapter Notes
             </button>
             <button id="heroHelplineBtn" type="button" class="px-4 py-2.5 rounded-xl bg-white/15 text-white font-medium text-sm hover:bg-white/25 transition-colors inline-flex items-center gap-1.5">
               <i data-lucide="headphones" class="w-4 h-4"></i> Helpline
@@ -559,6 +559,9 @@
               <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">Chapter Notes</h2>
               <p class="text-[11px] text-slate-500 dark:text-slate-400">CCC Complete Theory Notes (हिंदी + English Terms)</p>
             </div>
+            <button id="notesTopShareBtn" type="button" class="px-3 py-2 rounded-xl neu-btn text-xs font-bold text-indigo-600 dark:text-indigo-400 inline-flex items-center gap-1.5 shrink-0" title="Share Chapter Notes">
+              <i data-lucide="share-2" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Share Notes</span>
+            </button>
           </div>
           <div id="notesChapterTabs" class="flex items-center gap-1.5 overflow-x-auto max-w-full py-1">
             <!-- Populated by JS -->
@@ -1059,15 +1062,15 @@
   </div>
 
   <!-- Share Website Modal -->
-  <div id="shareModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="shareModal" class="hidden fixed inset-0 z-[65] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="neu-card rounded-3xl max-w-md w-full p-5 sm:p-6 space-y-4">
       <div class="flex items-center justify-between gap-2">
         <div>
           <h3 class="font-extrabold text-lg text-slate-900 dark:text-white flex items-center gap-2">
             <i data-lucide="share-2" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
-            Share Learn with Anurag
+            <span id="shareModalTitle">Share Learn with Anurag</span>
           </h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Apne doston ke saath CCC Live Mock Test portal share karein</p>
+          <p id="shareModalSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Apne doston ke saath CCC Live Mock Test portal share karein</p>
         </div>
         <button id="closeShareModalBtn" type="button" class="p-2 rounded-xl neu-btn text-slate-500 dark:text-slate-300">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -1748,6 +1751,17 @@
               "<strong>Open Source vs Freeware:</strong> Open Source में Code बदल सकते हैं (Linux); Freeware मुफ्त होता है पर Code नहीं बदल सकते (Skype)।"
             ]
           }
+          ,{
+            id: "modelqa",
+            title: "9. Model Questions & Answers (मॉडल प्रश्न व उत्तर)",
+            points: [
+              "<strong>Q1. कंप्यूटर का मस्तिष्क (Brain of Computer) किसे कहते हैं?</strong> &rarr; उत्तर: <strong>CPU (Central Processing Unit)</strong> को।",
+              "<strong>Q2. पहली पीढ़ी के कंप्यूटर में किस तकनीक का उपयोग हुआ था?</strong> &rarr; उत्तर: <strong>Vacuum Tubes</strong> का।",
+              "<strong>Q3. भारत का पहला Supercomputer कौन सा था?</strong> &rarr; उत्तर: <strong>PARAM 8000</strong> (C-DAC द्वारा निर्मित)।",
+              "<strong>Q4. बिजली बंद होने पर किस Memory का डेटा मिट जाता है?</strong> &rarr; उत्तर: <strong>RAM (Volatile Memory)</strong> का।",
+              "<strong>Q5. LibreOffice किस प्रकार का Software है?</strong> &rarr; उत्तर: <strong>Open Source Application Software</strong>।"
+            ]
+          }
         ],
         fullForms: [
           ["CPU", "Central Processing Unit"],
@@ -1837,6 +1851,28 @@
               "<strong>`.mp3` / `.mp4`:</strong> Audio (गाना) और Video फाइल एक्सटेंशन।"
             ]
           }
+          ,{
+            id: "settings",
+            title: "6. OS Simple Settings: Mouse, Date/Time, Display & Printers (सरल सेटिंग्स)",
+            points: [
+              "<strong>Mouse Properties:</strong> Control Panel / Settings से Mouse के Primary/Secondary Button (Left/Right Click बदलना), Double-Click Speed और Pointer की गति बदल सकते हैं।",
+              "<strong>System Date and Time:</strong> Taskbar के दाईं ओर Clock पर क्लिक करके या Settings &rarr; Time & Language से Date, Time और Time Zone (भारत: <strong>IST +5:30</strong>) बदला जाता है।",
+              "<strong>Display Properties:</strong> Desktop पर Right Click &rarr; <strong>Display Settings / Personalize</strong> से Screen Resolution, Brightness, Wallpaper और Theme बदली जाती है।",
+              "<strong>Add or Remove Programs:</strong> Control Panel &rarr; <strong>Programs and Features</strong> (या Settings &rarr; Apps) से नए Software Install या पुराने Uninstall किए जाते हैं।",
+              "<strong>Adding, Removing & Sharing Printers:</strong> Settings &rarr; Devices &rarr; <strong>Printers & Scanners</strong> से नया Printer जोड़ने, हटाने, Default Printer सेट करने व Network पर Share करने का कार्य होता है।"
+            ]
+          },
+          {
+            id: "modelqa",
+            title: "7. Model Questions & Answers (मॉडल प्रश्न व उत्तर)",
+            points: [
+              "<strong>Q1. Computer Boot होने पर सबसे पहले कौन सा Software लोड होता है?</strong> &rarr; उत्तर: <strong>Operating System (OS)</strong>।",
+              "<strong>Q2. Windows में Taskbar सामान्यतः स्क्रीन पर कहाँ होता है?</strong> &rarr; उत्तर: स्क्रीन के सबसे नीचे (Bottom) पर।",
+              "<strong>Q3. Linux किस प्रकार का Operating System है?</strong> &rarr; उत्तर: <strong>Open Source, Multi-user व Multitasking OS</strong>।",
+              "<strong>Q4. Windows में किसी Program को Remove करने के लिए कहाँ जाते हैं?</strong> &rarr; उत्तर: Control Panel के <strong>Programs and Features</strong> में।",
+              "<strong>Q5. किसी File के प्रकार की पहचान किससे होती है?</strong> &rarr; उत्तर: उसके <strong>File Extension</strong> (जैसे .pdf, .docx, .odt) से।"
+            ]
+          }
         ],
         fullForms: [
           ["OS", "Operating System"],
@@ -1908,6 +1944,28 @@
               "<strong>Shift + F3:</strong> Cycle Case (UPPERCASE, lowercase, Title Case बदलना)।"
             ]
           }
+          ,{
+            id: "docops",
+            title: "5. Opening, Closing, Save/Save As, Print & PDF (दस्तावेज़ प्रबंधन व प्रिंटिंग)",
+            points: [
+              "<strong>Creating & Opening Document:</strong> नया Document बनाने के लिए <strong>Ctrl + N</strong> और पहले से सेव फाइल खोलने के लिए <strong>Ctrl + O</strong> का उपयोग होता है।",
+              "<strong>Save vs Save As:</strong> <strong>Save (Ctrl + S)</strong> वर्तमान फाइल में बदलाव सहेजता है, जबकि <strong>Save As (Ctrl + Shift + S)</strong> फाइल को नए नाम, नए स्थान या नए Format में सेव करता है।",
+              "<strong>Closing Document:</strong> केवल वर्तमान Document बंद करने के लिए <strong>Ctrl + W</strong> और पूरा LibreOffice बंद करने के लिए <strong>Ctrl + Q</strong> दबाते हैं।",
+              "<strong>Page Setup & Print Preview:</strong> Format &rarr; Page Style से Margin, Orientation (Portrait/Landscape) सेट करते हैं और <strong>Ctrl + Shift + O</strong> से Print Preview देखते हैं।",
+              "<strong>Printing & Export as PDF:</strong> प्रिंट करने के लिए <strong>Ctrl + P</strong> दबाते हैं और File &rarr; <strong>Export as PDF</strong> से Document को सीधे PDF फाइल के रूप में सेव किया जाता है।"
+            ]
+          },
+          {
+            id: "modelqa",
+            title: "6. Model Questions & Answers (मॉडल प्रश्न व उत्तर)",
+            points: [
+              "<strong>Q1. LibreOffice Writer में Default File Extension क्या है?</strong> &rarr; उत्तर: <strong>.odt (OpenDocument Text)</strong>।",
+              "<strong>Q2. Save As की Shortcut Key क्या होती है?</strong> &rarr; उत्तर: <strong>Ctrl + Shift + S</strong>।",
+              "<strong>Q3. Print Preview देखने की Shortcut Key क्या है?</strong> &rarr; उत्तर: <strong>Ctrl + Shift + O</strong>।",
+              "<strong>Q4. Text को Justify Align करने की Shortcut Key क्या है?</strong> &rarr; उत्तर: <strong>Ctrl + J</strong>।",
+              "<strong>Q5. Writer में Mail Merge विकल्प किस Menu में होता है?</strong> &rarr; उत्तर: <strong>Tools Menu</strong> में (Mail Merge Wizard)।"
+            ]
+          }
         ],
         fullForms: [
           ["ODT", "OpenDocument Text"],
@@ -1977,6 +2035,28 @@
               "<strong>### Error:</strong> जब Cell की चौड़ाई संख्या दिखाने के लिए कम हो, तो `###` दिखाई देता है।"
             ]
           }
+          ,{
+            id: "manipulation",
+            title: "5. Entering Data, Paste Special, Sorting, Filtering & AutoSum (डेटा व शीट नियंत्रण)",
+            points: [
+              "<strong>Entering Data Types:</strong> Calc सेल में <strong>Text</strong> (बाएँ ओर Align), <strong>Numbers</strong> (दाएँ ओर Align) और <strong>Date/Time</strong> दर्ज किए जाते हैं।",
+              "<strong>Paste Special (Ctrl + Shift + V):</strong> सामान्य Paste के बजाय केवल Values, Formulas, Formatting या Transpose को अपनी इच्छा अनुसार Paste करने की सुविधा।",
+              "<strong>Rows & Columns Management:</strong> Row/Column की Height-Width बदलना, नया Insert/Delete करना तथा आवश्यकता न होने पर उन्हें <strong>Hide/Show</strong> करना।",
+              "<strong>Sorting & Filtering:</strong> <strong>Sort</strong> डेटा को Ascending (A–Z) या Descending (Z–A) क्रम में लगाता है; <strong>AutoFilter (Ctrl + Shift + L)</strong> केवल शर्त के अनुसार डेटा दिखाता है।",
+              "<strong>AutoSum (&Sigma;):</strong> चुनी हुई संख्याओं के नीचे या बगल में तुरंत कुल योग (<code>=SUM()</code>) निकालने का तेज़ टूल (Shortcut: <strong>Alt + =</strong>)।"
+            ]
+          },
+          {
+            id: "modelqa",
+            title: "6. Model Questions & Answers (मॉडल प्रश्न व उत्तर)",
+            points: [
+              "<strong>Q1. LibreOffice Calc में Default File Extension क्या है?</strong> &rarr; उत्तर: <strong>.ods (OpenDocument Spreadsheet)</strong>।",
+              "<strong>Q2. Calc में किसी Formula की शुरुआत किस चिन्ह से होती है?</strong> &rarr; उत्तर: <strong>= (Equal Sign)</strong> से।",
+              "<strong>Q3. Paste Special की Shortcut Key क्या है?</strong> &rarr; उत्तर: <strong>Ctrl + Shift + V</strong>।",
+              "<strong>Q4. Calc में कुल कितनी Rows और Columns होती हैं?</strong> &rarr; उत्तर: <strong>1,048,576 Rows</strong> और <strong>1,024 (AMJ) Columns</strong> (नए संस्करण में 16,384 Columns)।",
+              "<strong>Q5. सेल में Number डालने पर वह किस ओर Align होता है?</strong> &rarr; उत्तर: <strong>Right (दाईं ओर)</strong>।"
+            ]
+          }
         ],
         fullForms: [
           ["ODS", "OpenDocument Spreadsheet"],
@@ -2025,6 +2105,37 @@
               "<strong>वर्तमान स्लाइड से शो (Shift + F5):</strong> जिस स्लाइड पर आप हैं, वहीं से शो शुरू करने के लिए <strong>Shift + F5</strong> दबाएं।",
               "<strong>Esc कुंजी:</strong> चलते हुए Slide Show को बीच में बंद करने के लिए।",
               "<strong>Handouts:</strong> दर्शकों को बांटने के लिए एक ही कागज़ पर 1, 2, 3, 4, 6 या 9 स्लाइड्स प्रिंट करना।"
+            ]
+          }
+          ,{
+            id: "manipulate",
+            title: "4. Creating & Manipulating Slides: Table, Pictures & Objects (स्लाइड संपादन)",
+            points: [
+              "<strong>Template vs Blank Presentation:</strong> <strong>Template</strong> में पहले से डिज़ाइन और लेआउट तैयार होते हैं, जबकि <strong>Blank Presentation</strong> बिल्कुल खाली स्लाइड से शुरू होती है।",
+              "<strong>Insert/Delete & Save Slides:</strong> नई Slide जोड़ने के लिए <strong>Ctrl + M</strong>, Delete करने के लिए Slide चुनकर Delete बटन, तथा Presentation सेव करने के लिए <strong>Ctrl + S</strong> (Extension: <strong>.odp</strong>) का उपयोग होता है।",
+              "<strong>Inserting Table & Pictures:</strong> <strong>Insert &rarr; Table</strong> से डेटा तालिका और <strong>Insert &rarr; Image / Gallery (ClipArt)</strong> से चित्र स्लाइड में जोड़े जाते हैं।",
+              "<strong>Inserting Objects, Resizing & Scaling:</strong> Chart, Shapes या OLE Object जोड़कर उनके कोनों (Handles) से उन्हें Resize या Scale (आकार बड़ा-छोटा) किया जा सकता है।"
+            ]
+          },
+          {
+            id: "aesthetics",
+            title: "5. Aesthetics, Movies/Sounds, Header/Footer & Printing (सजावट व प्रिंटिंग)",
+            points: [
+              "<strong>Enhancing Text, Color & Line Style:</strong> Font Style, Background Color, Gradient और Shape की Line Style बदलकर स्लाइड को आकर्षक बनाया जाता है।",
+              "<strong>Adding Movies & Sounds:</strong> <strong>Insert &rarr; Audio or Video</strong> के माध्यम से स्लाइड में ऑडियो या वीडियो क्लिप जोड़ी जा सकती है।",
+              "<strong>Headers, Footers & Speaker Notes:</strong> <strong>Insert &rarr; Header and Footer</strong> से हर स्लाइड पर Date, Slide Number व Footer जुड़ता है; Notes View में प्रस्तुतकर्ता के लिए Speaker Notes लिखे जाते हैं।",
+              "<strong>Automating Slide Show & Printing Handouts:</strong> Rehearse Timings से Slide Show स्वचालित (Automate) होता है और <strong>File &rarr; Print</strong> में 1 पेज पर 1, 2, 4, 6 या 9 स्लाइड वाले <strong>Handouts</strong> प्रिंट किए जाते हैं।"
+            ]
+          },
+          {
+            id: "modelqa",
+            title: "6. Model Questions & Answers (मॉडल प्रश्न व उत्तर)",
+            points: [
+              "<strong>Q1. LibreOffice Impress का Default File Extension क्या है?</strong> &rarr; उत्तर: <strong>.odp (OpenDocument Presentation)</strong>।",
+              "<strong>Q2. वर्तमान स्लाइड से Slide Show शुरू करने की Shortcut Key क्या है?</strong> &rarr; उत्तर: <strong>Shift + F5</strong> (शुरू से: <strong>F5</strong>)।",
+              "<strong>Q3. Impress में नई Slide जोड़ने की Shortcut Key क्या है?</strong> &rarr; उत्तर: <strong>Ctrl + M</strong>।",
+              "<strong>Q4. सभी स्लाइड्स पर एक जैसा Logo व डिज़ाइन लगाने के लिए क्या उपयोग होता है?</strong> &rarr; उत्तर: <strong>Master Slide</strong>।",
+              "<strong>Q5. एक पेज पर कई स्लाइड्स को एक साथ प्रिंट करने के लिए क्या चुनते हैं?</strong> &rarr; उत्तर: <strong>Handouts</strong>।"
             ]
           }
         ],
@@ -2088,6 +2199,36 @@
               "<strong>DNS (Domain Name System):</strong> वेबसाइट के नाम (जैसे `google.com`) को IP Address में बदलता है।"
             ]
           }
+          ,{
+            id: "ispconnect",
+            title: "5. ISP & Modes of Connecting Internet (ISP और इंटरनेट जोड़ने के तरीके)",
+            points: [
+              "<strong>ISP (Internet Service Provider):</strong> वह कंपनी जो यूज़र को इंटरनेट की सुविधा देती है; जैसे Jio, Airtel, BSNL, Vodafone-Idea।",
+              "<strong>Wi-Fi & Hotspot:</strong> <strong>Wi-Fi</strong> बिना तार (Wireless) के राउटर से इंटरनेट देता है, जबकि <strong>Mobile Hotspot</strong> फोन के मोबाइल डेटा को अन्य डिवाइस के साथ Share करता है।",
+              "<strong>LAN Cable (Ethernet):</strong> RJ-45 कनेक्टर वाली तार के माध्यम से तेज और स्थिर (Wired) इंटरनेट कनेक्शन।",
+              "<strong>Broadband & USB Tethering:</strong> <strong>Broadband</strong> (Fiber/DSL) हाई-स्पीड इंटरनेट प्रदान करता है, और <strong>USB Tethering</strong> USB केबल से फोन का इंटरनेट कंप्यूटर में चलाता है।"
+            ]
+          },
+          {
+            id: "browsers",
+            title: "6. Popular Web Browsers & Exploring Internet (वेब ब्राउज़र व इंटरनेट उपयोग)",
+            points: [
+              "<strong>Web Browser:</strong> वेबसाइट खोलने वाला सॉफ्टवेयर; उदाहरण: <strong>Google Chrome, Mozilla Firefox, Microsoft Edge, Opera, Safari</strong>।",
+              "<strong>Surfing & Search Engines:</strong> एक पेज से दूसरे पेज पर जाना <strong>Web Surfing</strong> कहलाता है; जानकारी खोजने वाले टूल <strong>Search Engine</strong> (Google, Bing, Yahoo, DuckDuckGo) कहलाते हैं।",
+              "<strong>Downloading & Printing Web Pages:</strong> इंटरनेट से फाइल/पेज को अपने डिवाइस में सेव करना <strong>Downloading</strong> और <strong>Ctrl + P</strong> से वेब पेज प्रिंट करना कहलाता है (Bookmark: <strong>Ctrl + D</strong>)।"
+            ]
+          },
+          {
+            id: "modelqa",
+            title: "7. Model Questions & Answers (मॉडल प्रश्न व उत्तर)",
+            points: [
+              "<strong>Q1. किसी वेबसाइट के पहले पेज को क्या कहते हैं?</strong> &rarr; उत्तर: <strong>Home Page</strong>।",
+              "<strong>Q2. IPv4 Address कितने Bit का होता है?</strong> &rarr; उत्तर: <strong>32-bit</strong> (IPv6: <strong>128-bit</strong>)।",
+              "<strong>Q3. मोबाइल का 15 अंकों का यूनिक नंबर क्या कहलाता है?</strong> &rarr; उत्तर: <strong>IMEI</strong> (<strong>*#06#</strong> से देखते हैं)।",
+              "<strong>Q4. Google Chrome क्या है?</strong> &rarr; उत्तर: एक <strong>Web Browser</strong> (Google Search एक Search Engine है)।",
+              "<strong>Q5. किसी वेब पेज को Bookmark करने की Shortcut Key क्या है?</strong> &rarr; उत्तर: <strong>Ctrl + D</strong>।"
+            ]
+          }
         ],
         fullForms: [
           ["WWW", "World Wide Web"],
@@ -2146,6 +2287,36 @@
               "<strong>MyGov / Passport Seva / IRCTC:</strong> नागरिक सुझाव पोर्टल, ऑनलाइन पासपोर्ट व रेलवे टिकट बुकिंग सेवाएं।"
             ]
           }
+          ,{
+            id: "emailuse",
+            title: "4. Using E-mails: Mailbox, Reply, Forward, Search & Signature (ई-मेल का उपयोग)",
+            points: [
+              "<strong>Mailbox Folders:</strong> <strong>Inbox</strong> (आए हुए मेल), <strong>Outbox</strong> (भेजे जाने की प्रतीक्षा में मेल), <strong>Sent</strong> (भेजे जा चुके मेल), <strong>Draft</strong> (अधूरे सेव मेल), <strong>Spam/Junk</strong> (अवांछित मेल), <strong>Trash</strong> (डिलीट मेल, 30 दिन तक रहते हैं)।",
+              "<strong>Compose, Reply & Forward:</strong> नया मेल लिखना <strong>Compose</strong>, प्राप्त मेल का उत्तर देना <strong>Reply</strong> (या सभी को <strong>Reply All</strong>), और उसी मेल को किसी नए व्यक्ति को आगे भेजना <strong>Forward</strong> कहलाता है।",
+              "<strong>Searching & Attaching Files:</strong> Search Box से पुराने मेल खोजते हैं; Paperclip (📎) आइकन से Document/Photo (Gmail में अधिकतम <strong>25 MB</strong> तक) Attach करते हैं।",
+              "<strong>Email Signature:</strong> हर भेजे जाने वाले ई-मेल के अंत में स्वतः जुड़ने वाला आपका नाम, पद, मोबाइल नंबर या संपर्क विवरण।"
+            ]
+          },
+          {
+            id: "blogecom",
+            title: "5. Blog & Basics of E-Commerce (ब्लॉग और ई-कॉमर्स के मूल सिद्धांत)",
+            points: [
+              "<strong>Blog (Weblog):</strong> इंटरनेट पर नियमित रूप से लेख, अनुभव या जानकारी प्रकाशित करने वाली वेबसाइट; लिखने वाले को <strong>Blogger</strong> कहते हैं।",
+              "<strong>E-Commerce:</strong> इंटरनेट के माध्यम से वस्तुओं और सेवाओं को खरीदना व बेचना (जैसे Amazon, Flipkart)।",
+              "<strong>E-Commerce Models:</strong> <strong>B2B</strong> (Business to Business), <strong>B2C</strong> (Business to Consumer), <strong>C2C</strong> (Consumer to Consumer जैसे OLX), <strong>C2B</strong> (Consumer to Business)।"
+            ]
+          },
+          {
+            id: "modelqa",
+            title: "6. Model Questions & Answers (मॉडल प्रश्न व उत्तर)",
+            points: [
+              "<strong>Q1. Email भेजने के लिए किस Protocol का उपयोग होता है?</strong> &rarr; उत्तर: <strong>SMTP (Simple Mail Transfer Protocol)</strong>।",
+              "<strong>Q2. बिना अन्य प्राप्तकर्ताओं को दिखाए मेल की कॉपी भेजने के लिए क्या उपयोग होता है?</strong> &rarr; उत्तर: <strong>BCC (Blind Carbon Copy)</strong>।",
+              "<strong>Q3. सरकारी सेवाओं को एक ही ऐप पर देने के लिए कौन सा ऐप है?</strong> &rarr; उत्तर: <strong>UMANG App</strong>।",
+              "<strong>Q4. DigiLocker में डिजिटल दस्तावेज़ सुरक्षित रखने की शुरुआत किसने की?</strong> &rarr; उत्तर: भारत सरकार (MeitY) ने।",
+              "<strong>Q5. OLX किस E-Commerce मॉडल का उदाहरण है?</strong> &rarr; उत्तर: <strong>C2C (Consumer to Consumer)</strong>।"
+            ]
+          }
         ],
         fullForms: [
           ["E-Mail", "Electronic Mail"],
@@ -2188,6 +2359,26 @@
               "<strong>IMPS (Immediate Payment Service):</strong> 24x7 तुरंत (Instant) पैसे भेजने की सेवा (MMID या Account+IFSC द्वारा)।",
               "<strong>Debit Card vs Credit Card:</strong> Debit Card में आपके खाते का ही पैसा कटता है; Credit Card में बैंक से उधार (Credit Limit) मिलता है। दोनों के पीछे <strong>3 अंकों का CVV</strong> नंबर होता है।",
               "<strong>E-Commerce Models:</strong> B2B (Business-to-Business), B2C (Amazon/Flipkart), C2C (OLX/Quikr), C2B।"
+            ]
+          }
+          ,{
+            id: "billpay",
+            title: "3. Online Bill Payment & BBPS (ऑनलाइन बिल भुगतान सेवाएं)",
+            points: [
+              "<strong>Online Bill Payment:</strong> इंटरनेट बैंकिंग, UPI या e-Wallet के माध्यम से घर बैठे बिजली, पानी, गैस, मोबाइल पोस्टपेड, ब्रॉडबैंड और DTH बिलों का तुरंत भुगतान करना।",
+              "<strong>BBPS (Bharat Bill Payment System):</strong> NPCI द्वारा संचालित एकीकृत बिल भुगतान प्रणाली, जिससे किसी भी राज्य के बिजली/पानी/गैस बिल आसानी से जमा होते हैं।",
+              "<strong>Digital Receipt:</strong> ऑनलाइन बिल जमा करने पर तुरंत Transaction ID और Digital Receipt प्राप्त होती है।"
+            ]
+          },
+          {
+            id: "modelqa",
+            title: "4. Model Questions & Answers (मॉडल प्रश्न व उत्तर)",
+            points: [
+              "<strong>Q1. UPI का पूरा नाम क्या है और इसे किसने विकसित किया?</strong> &rarr; उत्तर: <strong>Unified Payments Interface</strong>; <strong>NPCI</strong> ने।",
+              "<strong>Q2. बिना इंटरनेट के फीचर फोन से पैसे भेजने का USSD कोड क्या है?</strong> &rarr; उत्तर: <strong>*99#</strong>।",
+              "<strong>Q3. RTGS में न्यूनतम ट्रांसफर सीमा क्या है?</strong> &rarr; उत्तर: <strong>₹2 Lakh</strong> (अधिकतम की कोई सीमा नहीं)।",
+              "<strong>Q4. AEPS में लेन-देन किसके द्वारा प्रमाणित होता है?</strong> &rarr; उत्तर: आधार नंबर और <strong>Biometric (Fingerprint/Iris)</strong> द्वारा।",
+              "<strong>Q5. PoS का पूरा नाम क्या है?</strong> &rarr; उत्तर: <strong>Point of Sale</strong>।"
             ]
           }
         ],
@@ -2272,6 +2463,17 @@
               "<strong>Digital Signature:</strong> इलेक्ट्रॉनिक दस्तावेज की प्रामाणिकता और पहचान सत्यापित करने की सुरक्षित तकनीक।"
             ]
           }
+          ,{
+            id: "modelqa",
+            title: "6. Model Questions & Answers (मॉडल प्रश्न व उत्तर)",
+            points: [
+              "<strong>Q1. Cyber Security के CIA Triad में 'I' का क्या अर्थ है?</strong> &rarr; उत्तर: <strong>Integrity</strong> (डेटा की शुद्धता व अखंडता)।",
+              "<strong>Q2. कौन सा Malware खुद को वैध सॉफ्टवेयर बताकर सिस्टम में घुसता है?</strong> &rarr; उत्तर: <strong>Trojan Horse</strong>।",
+              "<strong>Q3. कंप्यूटर की फाइलों को Lock (Encrypt) करके फिरौती मांगने वाला हमला क्या है?</strong> &rarr; उत्तर: <strong>Ransomware</strong>।",
+              "<strong>Q4. भारत में साइबर क्राइम रिपोर्ट करने के लिए राष्ट्रीय हेल्पलाइन नंबर क्या है?</strong> &rarr; उत्तर: <strong>1930</strong> (और <strong>cybercrime.gov.in</strong>)।",
+              "<strong>Q5. IT Act 2000 भारत में कब लागू हुआ?</strong> &rarr; उत्तर: <strong>17 October 2000</strong> को।"
+            ]
+          }
         ],
         fullForms: [
           ["CIA", "Confidentiality, Integrity, Availability"],
@@ -2316,6 +2518,47 @@
               "<strong>VR vs AR:</strong> <strong>VR (Virtual Reality)</strong> पूरी तरह काल्पनिक 3D दुनिया दिखाता है; <strong>AR (Augmented Reality)</strong> असली दुनिया के ऊपर डिजिटल तत्व जोड़ता है।",
               "<strong>Robotics & RPA:</strong> भौतिक कार्य करने वाले Robots तथा कंप्यूटर पर दोहराए जाने वाले कार्यों को स्वचालित करना (RPA)।",
               "<strong>3D Printing & Blockchain:</strong> 3D Printing (Additive Manufacturing) से डिजिटल डिज़ाइन से असली ठोस वस्तु बनती है; <strong>Blockchain</strong> एक सुरक्षित विकेंद्रीकृत डिजिटल बहीखाता (Decentralized Ledger) है जिस पर Bitcoin जैसी Cryptocurrency चलती है।"
+            ]
+          }
+          ,{
+            id: "socialmobile",
+            title: "3. Social & Mobile Computing & FutureSkills Overview (सोशल व मोबाइल तकनीक)",
+            points: [
+              "<strong>Social & Mobile (SMAC):</strong> Social Media, Mobile Computing, Analytics और Cloud का संगम, जिससे व्यवसाय और सेवाएं हर समय मोबाइल पर उपलब्ध होती हैं।",
+              "<strong>FutureSkills Initiative:</strong> NASSCOM और भारत सरकार (MeitY) की पहल, जिसका उद्देश्य युवाओं को <strong>IoT, AI, Cloud, Big Data, Blockchain, Cybersecurity, RPA व 3D Printing</strong> जैसी उभरती तकनीकों में दक्ष बनाना है।"
+            ]
+          },
+          ,{
+            id: "aidetail",
+            title: "4. History, Goals, Ethics, Pros & Cons of AI (AI का इतिहास, उद्देश्य, नैतिकता व लाभ-हानि)",
+            points: [
+              "<strong>History of AI:</strong> 1950 में <strong>Alan Turing</strong> ने <strong>Turing Test</strong> दिया; 1956 में <strong>John McCarthy</strong> ने Dartmouth Conference में 'Artificial Intelligence' शब्द दिया (उन्हें <strong>Father of AI</strong> कहते हैं)।",
+              "<strong>Why AI & Goals of AI:</strong> मानव जैसी बुद्धिमत्ता वाली मशीनें बनाना जो स्वयं सीख सकें (Learning), तर्क कर सकें (Reasoning), समस्या सुलझा सकें और सटीक निर्णय ले सकें।",
+              "<strong>Ethics of AI:</strong> AI के उपयोग में डेटा गोपनीयता (Privacy), निष्पक्षता (No Bias), पारदर्शिता (Transparency) और मानवीय जवाबदेही (Accountability) बनाए रखना।",
+              "<strong>Advantages of AI:</strong> 24&times;7 बिना थके कार्य, मानव त्रुटि में कमी, खतरनाक कार्यों (खनन, अंतरिक्ष) में सुरक्षा व तेज़ निर्णय।",
+              "<strong>Disadvantages of AI:</strong> उच्च निर्माण लागत, भावनाओं व रचनात्मकता की कमी, तथा कुछ क्षेत्रों में रोजगार पर प्रभाव और बेरोजगारी की चिंता।"
+            ]
+          },
+          ,{
+            id: "aitypes",
+            title: "5. Types, Subsets, Applications & Future of AI (AI के प्रकार, उप-क्षेत्र, उपयोग व भविष्य)",
+            points: [
+              "<strong>Types of AI (क्षमता के आधार पर):</strong> <strong>ANI (Narrow/Weak AI)</strong> जैसे Siri/Alexa; <strong>AGI (General/Strong AI)</strong> मानव जैसी बुद्धि; <strong>ASI (Super AI)</strong> मानव से भी अधिक बुद्धिमान (काल्पनिक)।",
+              "<strong>Types of AI (कार्यप्रणाली के आधार पर):</strong> Reactive Machines (जैसे Deep Blue), Limited Memory (Self-Driving Cars), Theory of Mind और Self-Awareness।",
+              "<strong>Subsets of AI:</strong> <strong>Machine Learning (ML)</strong>, <strong>Deep Learning (Neural Networks)</strong>, <strong>NLP (Natural Language Processing)</strong>, <strong>Computer Vision</strong>, <strong>Expert Systems</strong> और <strong>Robotics</strong>।",
+              "<strong>Applications & Future Impact of AI:</strong> Healthcare (रोग पहचान), Finance (Fraud Detection), Education (Smart Tutoring), Agriculture, Banking (Chatbots) व Autonomous Vehicles।",
+              "<strong>Myths vs Present AI:</strong> AI अभी केवल विशिष्ट कार्यों में कुशल है (Narrow AI); यह स्वतः मानव जैसा चेतन या विश्व पर कब्ज़ा करने वाली मशीन नहीं बना है।"
+            ]
+          },
+          ,{
+            id: "modelqa",
+            title: "6. Model Questions & Answers (मॉडल प्रश्न व उत्तर)",
+            points: [
+              "<strong>Q1. Father of Artificial Intelligence किसे कहा जाता है?</strong> &rarr; उत्तर: <strong>John McCarthy</strong> को (1956)।",
+              "<strong>Q2. IoT में वस्तुएं आपस में किसके माध्यम से जुड़ती हैं?</strong> &rarr; उत्तर: <strong>Sensors, Software व Internet</strong> के माध्यम से।",
+              "<strong>Q3. Bitcoin किस तकनीक पर आधारित है?</strong> &rarr; उत्तर: <strong>Blockchain Technology</strong> पर।",
+              "<strong>Q4. 3D Printing को और किस नाम से जाना जाता है?</strong> &rarr; उत्तर: <strong>Additive Manufacturing</strong>।",
+              "<strong>Q5. वर्तमान में उपयोग होने वाले Siri, Alexa और ChatGPT किस प्रकार के AI हैं?</strong> &rarr; उत्तर: <strong>Narrow AI (Weak AI)</strong>।"
             ]
           }
         ],
@@ -2376,9 +2619,17 @@
               <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">${chData.title}</h3>
               <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${chData.subtitle}</p>
             </div>
-            <button id="chNotesStartTestBtn" type="button" class="px-6 py-3 rounded-xl neu-btn-primary text-sm font-bold shrink-0 self-start sm:self-center">
-              Chapter ${chNum} Test दें
-            </button>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0 self-start sm:self-center">
+              <button id="chNotesShareBtn" type="button" class="px-4 py-3 rounded-xl neu-btn text-xs sm:text-sm font-bold text-indigo-700 dark:text-indigo-300 inline-flex items-center gap-1.5">
+                <i data-lucide="share-2" class="w-4 h-4"></i> Share Notes
+              </button>
+              <button id="chNotesCopyBtn" type="button" class="px-4 py-3 rounded-xl neu-btn text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5">
+                <i data-lucide="copy" class="w-4 h-4"></i> Copy Notes
+              </button>
+              <button id="chNotesStartTestBtn" type="button" class="px-5 py-3 rounded-xl neu-btn-primary text-xs sm:text-sm font-bold">
+                Chapter ${chNum} Test दें
+              </button>
+            </div>
           </div>
 
           <div class="pt-3 border-t border-slate-200/70 dark:border-slate-700/70">
@@ -2451,6 +2702,8 @@
         </article>
       `;
 
+      document.getElementById('chNotesShareBtn').addEventListener('click', () => shareChapterNotes(chNum));
+      document.getElementById('chNotesCopyBtn').addEventListener('click', () => copyChapterNotesText(chNum));
       document.getElementById('chNotesStartTestBtn').addEventListener('click', () => requestStartTest(() => buildChapterTest(chNum)));
       document.getElementById('chNotesBottomTestBtn').addEventListener('click', () => requestStartTest(() => buildChapterTest(chNum)));
       const nextBtn = document.getElementById('chNoteNextBtn');
@@ -3962,7 +4215,7 @@
 
 
 
-      document.getElementById('quickStartFullBtn').addEventListener('click', () => requestStartTest(() => buildFullTest(100, 90)));
+      document.getElementById('heroChapterNotesBtn').addEventListener('click', () => switchView('notes'));
       document.querySelectorAll('.start-full-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           requestStartTest(() => buildFullTest(Number(btn.dataset.fullCount), Number(btn.dataset.fullMin)));
@@ -4142,8 +4395,14 @@
       document.getElementById('devPinModal').classList.remove('hidden');
         document.getElementById('devPinInput').focus();
       }
-      if (new URLSearchParams(window.location.search).get('dev') === 'anurag') {
+      const initialParams = new URLSearchParams(window.location.search);
+      if (initialParams.get('dev') === 'anurag') {
         triggerHiddenDevLogin();
+      }
+      const sharedNoteCh = Number(initialParams.get('notes'));
+      if (sharedNoteCh >= 1 && sharedNoteCh <= 10) {
+        state.activeNoteChapter = sharedNoteCh;
+        switchView('notes', 'replace');
       }
       document.addEventListener('keydown', (e) => {
         if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'd') {
@@ -4386,18 +4645,109 @@
         return 'https://alvianrao123.github.io/learn-with-rao-ccc/';
       }
 
-      function openShareModal() {
-        const shareUrl = getWebsiteShareUrl();
-        const shareText = `🎓 Learn with Anurag — Free CCC Live Mock Tests & All-Time Leaderboard!\nAbhi apna Live Test dein aur apni Rank check karein 👇\n${shareUrl}`;
+      function stripNotesHtml(str) {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = String(str || '');
+        return (tmp.textContent || tmp.innerText || '').trim();
+      }
+
+      function buildChapterNotesPlainText(chNum) {
+        const chData = CHAPTER_NOTES_DATA[chNum] || CHAPTER_NOTES_DATA[1];
+        const noteUrl = `${getWebsiteShareUrl()}?notes=${chNum}`;
+        const lines = [
+          `📘 *LearnWithAnurag — Chapter ${chNum} Notes*`,
+          `*${chData.title}*`,
+          ''
+        ];
+        chData.sections.forEach(sec => {
+          lines.push(`🔹 *${sec.title}*`);
+          sec.points.forEach(pt => {
+            lines.push(`• ${stripNotesHtml(pt)}`);
+          });
+          lines.push('');
+        });
+        if (chData.fullForms && chData.fullForms.length) {
+          lines.push(`📌 *Important Full Forms (Chapter ${chNum})*`);
+          chData.fullForms.forEach(([abbr, full]) => {
+            lines.push(`• ${abbr}: ${full}`);
+          });
+          lines.push('');
+        }
+        lines.push(`🔗 Read Full Notes & Practice Mock Test: ${noteUrl}`);
+        return lines.join('\n');
+      }
+
+      function copyChapterNotesText(chNum) {
+        const fullText = buildChapterNotesPlainText(chNum);
+        const done = () => showToast(`Chapter ${chNum} ke notes copy ho gaye! 📋`);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(fullText).then(done).catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = fullText;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            done();
+          });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = fullText;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          done();
+        }
+      }
+
+      function openShareModal(opts = {}) {
+        const shareUrl = opts.url || getWebsiteShareUrl();
+        const shareText = opts.text || `🎓 Learn with Anurag — Free CCC Live Mock Tests & All-Time Leaderboard!\nAbhi apna Live Test dein aur apni Rank check karein 👇\n${shareUrl}`;
+        const tgHeadline = opts.tgText || '🎓 Learn with Anurag — Free CCC Live Mock Tests & All-Time Leaderboard!';
+        const titleEl = document.getElementById('shareModalTitle');
+        const subEl = document.getElementById('shareModalSubtitle');
+        if (titleEl) titleEl.textContent = opts.modalTitle || 'Share Learn with Anurag';
+        if (subEl) subEl.textContent = opts.modalSubtitle || 'Apne doston ke saath CCC Live Mock Test portal share karein';
         const urlInput = document.getElementById('shareUrlInput');
         if (urlInput) urlInput.value = shareUrl;
         const wa = document.getElementById('shareWhatsappLink');
         if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(shareText);
         const tg = document.getElementById('shareTelegramLink');
-        if (tg) tg.href = 'https://t.me/share/url?url=' + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent('🎓 Learn with Anurag — Free CCC Live Mock Tests & All-Time Leaderboard!');
+        if (tg) tg.href = 'https://t.me/share/url?url=' + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent(tgHeadline);
         pushModalHistory();
         document.getElementById('shareModal').classList.remove('hidden');
         if (window.lucide) lucide.createIcons();
+      }
+
+      function shareChapterNotes(chNum) {
+        const chData = CHAPTER_NOTES_DATA[chNum] || CHAPTER_NOTES_DATA[1];
+        const noteUrl = `${getWebsiteShareUrl()}?notes=${chNum}`;
+        const topicsList = chData.sections.map(s => `• ${s.title}`).join('\n');
+        const shareText = `📘 *LearnWithAnurag — CCC Chapter ${chNum} Notes*\n*${chData.title}*\n\n${topicsList}\n\nपूरे Notes पढ़ें और Free Mock Test दें 👇\n${noteUrl}`;
+        const modalOpts = {
+          modalTitle: `Share Chapter ${chNum} Notes`,
+          modalSubtitle: `Chapter ${chNum} (${chData.title.split('(')[0].trim()}) ke notes share karein`,
+          url: noteUrl,
+          text: shareText,
+          tgText: `📘 CCC Chapter ${chNum} Notes — ${chData.title}`
+        };
+        if (navigator.share) {
+          navigator.share({
+            title: `Chapter ${chNum} Notes — LearnWithAnurag`,
+            text: shareText,
+            url: noteUrl
+          }).catch((err) => {
+            if (err && err.name !== 'AbortError') openShareModal(modalOpts);
+          });
+        } else {
+          openShareModal(modalOpts);
+        }
+      }
+
+      const notesTopShareBtn = document.getElementById('notesTopShareBtn');
+      if (notesTopShareBtn) {
+        notesTopShareBtn.addEventListener('click', () => shareChapterNotes(state.activeNoteChapter || 1));
       }
 
       document.getElementById('shareWebsiteBtn').addEventListener('click', () => {

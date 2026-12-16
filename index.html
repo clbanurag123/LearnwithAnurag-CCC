@@ -399,7 +399,10 @@
       <div class="neu-card rounded-2xl p-2.5 sm:p-3 flex items-center gap-2.5">
         <div class="relative flex-1">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-          <input id="searchTestsInput" type="text" placeholder="Search chapter (e.g. LibreOffice, Cyber, AI)..." class="w-full pl-9 pr-3 py-2.5 text-sm rounded-xl neu-inset text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="searchTestsInput" type="text" placeholder="Search chapter (e.g. Chapter 9, Cyber, AI)..." class="w-full pl-9 pr-9 py-2.5 text-sm rounded-xl neu-inset text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <button id="clearChapterSearchBtn" type="button" aria-label="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
         </div>
         <button id="chapterSearchBtn" type="button" class="px-4 py-2.5 rounded-xl neu-btn-primary text-xs sm:text-sm font-semibold shrink-0 inline-flex items-center gap-1.5">
           <i data-lucide="search" class="w-4 h-4"></i> Search
@@ -407,7 +410,7 @@
       </div>
 
       <!-- Hero Banner -->
-      <div class="rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-700 text-white p-6 sm:p-8 neu-hero relative overflow-hidden">
+      <div id="heroBannerSection" class="rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-700 text-white p-6 sm:p-8 neu-hero relative overflow-hidden">
         <div class="relative z-10 max-w-2xl space-y-3">
           <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
             LearnWithAnurag
@@ -428,7 +431,7 @@
       </div>
 
       <!-- ONLY TWO OPTIONS: FULL TEST vs CHAPTERWISE TEST -->
-      <div class="neu-card rounded-2xl p-3 flex flex-wrap items-center gap-2.5">
+      <div id="homeModeTabs" class="neu-card rounded-2xl p-3 flex flex-wrap items-center gap-2.5">
         <button id="tabFullTestBtn" type="button" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-sm font-bold neu-btn-primary">
           FULL TEST
         </button>
@@ -1092,6 +1095,14 @@
           <i data-lucide="send" class="w-4 h-4"></i> Telegram
         </a>
       </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="shareCopyNotesModalBtn" type="button" class="hidden flex-1 py-2.5 px-3 rounded-2xl neu-btn text-xs font-extrabold text-indigo-700 dark:text-indigo-300 inline-flex items-center justify-center gap-1.5">
+          <i data-lucide="file-text" class="w-4 h-4"></i> Copy Full Notes
+        </button>
+        <button id="shareNativeAppsBtn" type="button" class="hidden flex-1 py-2.5 px-3 rounded-2xl neu-btn text-xs font-extrabold text-slate-700 dark:text-slate-200 inline-flex items-center justify-center gap-1.5">
+          <i data-lucide="share" class="w-4 h-4"></i> Other Apps
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1549,24 +1560,51 @@
     }
 
     // --- HOME & LEADERBOARD RENDER ---
-    function renderHome() {
+    function filterChaptersByQuery(rawQuery) {
+      const q = String(rawQuery || '').trim().toLowerCase();
+      if (!q) return CHAPTERS;
+      const numMatch = q.match(/^(?:chapter|ch|चैप्टर)?\s*(\d+)$/i);
+      if (numMatch) {
+        const targetId = Number(numMatch[1]);
+        return CHAPTERS.filter(c => c.id === targetId);
+      }
+      return CHAPTERS.filter(c => {
+        const notesObj = CHAPTER_NOTES_DATA[c.id];
+        const secText = notesObj ? notesObj.sections.map(s => s.title).join(' ').toLowerCase() : '';
+        return c.title.toLowerCase().includes(q) ||
+          c.desc.toLowerCase().includes(q) ||
+          `chapter ${c.id}`.includes(q) ||
+          `ch ${c.id}`.includes(q) ||
+          secText.includes(q);
+      });
+    }
 
-      // Toggle Full vs Chapterwise panels
-      const isFull = state.homeTab === 'full';
+    function renderHome() {
+      const searchEl = document.getElementById('searchTestsInput');
+      const q = searchEl ? searchEl.value.trim() : '';
+      const isSearching = q.length > 0;
+      const clearBtn = document.getElementById('clearChapterSearchBtn');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !isSearching);
+
+      const heroEl = document.getElementById('heroBannerSection');
+      const tabsEl = document.getElementById('homeModeTabs');
+      const lbEl = document.getElementById('leaderboardSection');
+      if (heroEl) heroEl.classList.toggle('hidden', isSearching);
+      if (tabsEl) tabsEl.classList.toggle('hidden', isSearching);
+      if (lbEl) lbEl.classList.toggle('hidden', isSearching);
+
+      // When searching, show ONLY matched chapter(s) with no extra sections
+      const isFull = !isSearching && state.homeTab === 'full';
       document.getElementById('panel-full-test').classList.toggle('hidden', !isFull);
       document.getElementById('panel-chapter-test').classList.toggle('hidden', isFull);
 
       if (!isFull) renderChapterCards();
-      renderLeaderboard();
+      if (!isSearching) renderLeaderboard();
     }
 
     function renderChapterCards() {
-      const q = document.getElementById('searchTestsInput').value.trim().toLowerCase();
-      const filtered = CHAPTERS.filter(c =>
-        c.title.toLowerCase().includes(q) ||
-        c.desc.toLowerCase().includes(q) ||
-        `chapter ${c.id}`.includes(q)
-      );
+      const q = document.getElementById('searchTestsInput').value.trim();
+      const filtered = filterChaptersByQuery(q);
 
       const grid = document.getElementById('panel-chapter-test');
       if (filtered.length === 0) {
@@ -1579,18 +1617,22 @@
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">Chapter ${ch.id}</span>
-              
             </div>
             <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-snug">${ch.title}</h3>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${ch.desc}</p>
           </div>
-          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
             <div class="text-xs text-slate-500 font-medium">
               50 Questions &bull; 45 min
             </div>
-            <button type="button" data-ch-id="${ch.id}" class="start-ch-btn px-4 py-2 rounded-xl neu-btn-primary text-xs font-semibold">
-              Start Chapter
-            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" data-ch-id="${ch.id}" class="start-ch-btn px-3.5 py-2 rounded-xl neu-btn-primary text-xs font-semibold">
+                Start Chapter
+              </button>
+              <button type="button" data-note-ch-id="${ch.id}" class="open-ch-notes-btn px-3.5 py-2 rounded-xl neu-btn text-xs font-bold text-indigo-700 dark:text-indigo-300 inline-flex items-center gap-1">
+                <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Chapter Notes
+              </button>
+            </div>
           </div>
         </div>
       `).join('');
@@ -1598,6 +1640,13 @@
       grid.querySelectorAll('.start-ch-btn').forEach(btn => {
         btn.addEventListener('click', () => requestStartTest(() => buildChapterTest(Number(btn.dataset.chId))));
       });
+      grid.querySelectorAll('.open-ch-notes-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeNoteChapter = Number(btn.dataset.noteChId);
+          switchView('notes');
+        });
+      });
+      if (window.lucide) lucide.createIcons();
     }
 
     function renderChaptersPage() {
@@ -1605,12 +1654,8 @@
       if (totalBadge) {
         totalBadge.textContent = `${QUESTION_BANK.length} Total Questions`;
       }
-      const q = ((document.getElementById('chaptersPageSearchInput') || {}).value || '').trim().toLowerCase();
-      const filtered = CHAPTERS.filter(c =>
-        c.title.toLowerCase().includes(q) ||
-        c.desc.toLowerCase().includes(q) ||
-        `chapter ${c.id}`.includes(q)
-      );
+      const q = ((document.getElementById('chaptersPageSearchInput') || {}).value || '').trim();
+      const filtered = filterChaptersByQuery(q);
       const grid = document.getElementById('chaptersPageGrid');
       if (!grid) return;
       if (filtered.length === 0) {
@@ -1629,13 +1674,18 @@
               <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-snug">${ch.title}</h3>
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${ch.desc}</p>
             </div>
-            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
               <div class="text-xs text-slate-500 font-medium">
                 50 Qs Test &bull; 45 min
               </div>
-              <button type="button" data-ch-id="${ch.id}" class="start-ch-page-btn px-4 py-2 rounded-xl neu-btn-primary text-xs font-semibold">
-                Start Chapter
-              </button>
+              <div class="flex items-center gap-2">
+                <button type="button" data-ch-id="${ch.id}" class="start-ch-page-btn px-3.5 py-2 rounded-xl neu-btn-primary text-xs font-semibold">
+                  Start Chapter
+                </button>
+                <button type="button" data-note-ch-id="${ch.id}" class="open-ch-notes-page-btn px-3.5 py-2 rounded-xl neu-btn text-xs font-bold text-indigo-700 dark:text-indigo-300 inline-flex items-center gap-1">
+                  <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Chapter Notes
+                </button>
+              </div>
             </div>
           </div>
         `;
@@ -1643,6 +1693,13 @@
       grid.querySelectorAll('.start-ch-page-btn').forEach(btn => {
         btn.addEventListener('click', () => requestStartTest(() => buildChapterTest(Number(btn.dataset.chId))));
       });
+      grid.querySelectorAll('.open-ch-notes-page-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeNoteChapter = Number(btn.dataset.noteChId);
+          switchView('notes');
+        });
+      });
+      if (window.lucide) lucide.createIcons();
     }
 
     const CHAPTER_NOTES_DATA = {
@@ -2745,6 +2802,124 @@
       });
 
       if (window.lucide) lucide.createIcons();
+    }
+
+    let activeSharePayload = null;
+
+    function getWebsiteShareUrl() {
+      const loc = window.location.href || '';
+      if (loc.startsWith('http://') || loc.startsWith('https://')) {
+        const clean = loc.split('#')[0].split('?')[0];
+        if (!clean.includes('localhost') && !clean.includes('127.0.0.1') && !clean.includes('sandbox')) {
+          return clean;
+        }
+      }
+      return 'https://alvianrao123.github.io/learn-with-rao-ccc/';
+    }
+
+    function stripNotesHtml(str) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = String(str || '');
+      return (tmp.textContent || tmp.innerText || '').trim();
+    }
+
+    function buildChapterNotesPlainText(chNum) {
+      const chData = CHAPTER_NOTES_DATA[chNum] || CHAPTER_NOTES_DATA[1];
+      const noteUrl = `${getWebsiteShareUrl()}?notes=${chNum}`;
+      const lines = [
+        `📘 *LearnWithAnurag — Chapter ${chNum} Notes*`,
+        `*${chData.title}*`,
+        ''
+      ];
+      chData.sections.forEach(sec => {
+        lines.push(`🔹 *${sec.title}*`);
+        sec.points.forEach(pt => {
+          lines.push(`• ${stripNotesHtml(pt)}`);
+        });
+        lines.push('');
+      });
+      if (chData.fullForms && chData.fullForms.length) {
+        lines.push(`📌 *Important Full Forms (Chapter ${chNum})*`);
+        chData.fullForms.forEach(([abbr, full]) => {
+          lines.push(`• ${abbr}: ${full}`);
+        });
+        lines.push('');
+      }
+      lines.push(`🔗 Read Full Notes & Practice Mock Test: ${noteUrl}`);
+      return lines.join('\n');
+    }
+
+    function copyChapterNotesText(chNum) {
+      const fullText = buildChapterNotesPlainText(chNum);
+      const done = () => showToast(`Chapter ${chNum} ke notes copy ho gaye! 📋`);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullText).then(done).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = fullText;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          done();
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = fullText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      }
+    }
+
+    function openShareModal(opts = {}) {
+      const shareUrl = opts.url || getWebsiteShareUrl();
+      const shareText = opts.text || `🎓 Learn with Anurag — Free CCC Live Mock Tests & All-Time Leaderboard!\nAbhi apna Live Test dein aur apni Rank check karein 👇\n${shareUrl}`;
+      const tgHeadline = opts.tgText || '🎓 Learn with Anurag — Free CCC Live Mock Tests & All-Time Leaderboard!';
+      activeSharePayload = {
+        title: opts.nativeTitle || opts.modalTitle || 'Learn with Anurag — CCC Live Mock Tests',
+        text: shareText,
+        url: shareUrl,
+        noteChapter: opts.noteChapter || null
+      };
+      const titleEl = document.getElementById('shareModalTitle');
+      const subEl = document.getElementById('shareModalSubtitle');
+      if (titleEl) titleEl.textContent = opts.modalTitle || 'Share Learn with Anurag';
+      if (subEl) subEl.textContent = opts.modalSubtitle || 'Apne doston ke saath CCC Live Mock Test portal share karein';
+      const urlInput = document.getElementById('shareUrlInput');
+      if (urlInput) urlInput.value = shareUrl;
+      const wa = document.getElementById('shareWhatsappLink');
+      if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(shareText);
+      const tg = document.getElementById('shareTelegramLink');
+      if (tg) tg.href = 'https://t.me/share/url?url=' + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent(tgHeadline);
+      const copyNotesModalBtn = document.getElementById('shareCopyNotesModalBtn');
+      if (copyNotesModalBtn) {
+        copyNotesModalBtn.classList.toggle('hidden', !opts.noteChapter);
+      }
+      const nativeShareBtn = document.getElementById('shareNativeAppsBtn');
+      if (nativeShareBtn) {
+        nativeShareBtn.classList.toggle('hidden', !navigator.share);
+      }
+      pushModalHistory();
+      document.getElementById('shareModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function shareChapterNotes(chNum) {
+      const chData = CHAPTER_NOTES_DATA[chNum] || CHAPTER_NOTES_DATA[1];
+      const noteUrl = `${getWebsiteShareUrl()}?notes=${chNum}`;
+      const topicsList = chData.sections.map(s => `• ${s.title}`).join('\n');
+      const shareText = `📘 *LearnWithAnurag — CCC Chapter ${chNum} Notes*\n*${chData.title}*\n\n${topicsList}\n\nपूरे Notes पढ़ें और Free Mock Test दें 👇\n${noteUrl}`;
+      openShareModal({
+        modalTitle: `Share Chapter ${chNum} Notes`,
+        modalSubtitle: `Chapter ${chNum} (${chData.title.split('(')[0].trim()}) ke notes share karein`,
+        nativeTitle: `Chapter ${chNum} Notes — LearnWithAnurag`,
+        url: noteUrl,
+        text: shareText,
+        tgText: `📘 CCC Chapter ${chNum} Notes — ${chData.title}`,
+        noteChapter: chNum
+      });
     }
 
     function getDateKeys() {
@@ -4222,21 +4397,30 @@
         });
       });
 
-      function handleChapterSearch(shouldScroll) {
-        if (state.homeTab !== 'chapter') {
-          state.homeTab = 'chapter';
-          tabChapterBtn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-sm font-bold neu-btn-primary';
-          tabFullBtn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-sm font-bold neu-btn text-slate-700 dark:text-slate-200';
-          renderHome();
-        } else {
-          renderChapterCards();
+      function handleChapterSearch() {
+        const searchEl = document.getElementById('searchTestsInput');
+        const q = searchEl ? searchEl.value.trim() : '';
+        if (q && state.homeTab !== 'chapter') {
+          setHomeTabUI('chapter');
         }
-        if (shouldScroll) {
-          document.getElementById('panel-chapter-test').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        renderHome();
       }
-      document.getElementById('searchTestsInput').addEventListener('input', () => handleChapterSearch(false));
-      document.getElementById('chapterSearchBtn').addEventListener('click', () => handleChapterSearch(true));
+      document.getElementById('searchTestsInput').addEventListener('input', () => handleChapterSearch());
+      document.getElementById('searchTestsInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleChapterSearch();
+        }
+      });
+      document.getElementById('chapterSearchBtn').addEventListener('click', () => handleChapterSearch());
+      const clearSearchBtnEl = document.getElementById('clearChapterSearchBtn');
+      if (clearSearchBtnEl) {
+        clearSearchBtnEl.addEventListener('click', () => {
+          const searchEl = document.getElementById('searchTestsInput');
+          if (searchEl) searchEl.value = '';
+          renderHome();
+        });
+      }
 
       // Leaderboard Tabs, Search & Show All
       document.querySelectorAll('.lb-tab').forEach(btn => {
@@ -4634,116 +4818,7 @@
         switchView(st.view, 'pop');
       });
       // Share Website button & modal
-      function getWebsiteShareUrl() {
-        const loc = window.location.href || '';
-        if (loc.startsWith('http://') || loc.startsWith('https://')) {
-          const clean = loc.split('#')[0].split('?')[0];
-          if (!clean.includes('localhost') && !clean.includes('127.0.0.1') && !clean.includes('sandbox')) {
-            return clean;
-          }
-        }
-        return 'https://alvianrao123.github.io/learn-with-rao-ccc/';
-      }
 
-      function stripNotesHtml(str) {
-        const tmp = document.createElement('div');
-        tmp.innerHTML = String(str || '');
-        return (tmp.textContent || tmp.innerText || '').trim();
-      }
-
-      function buildChapterNotesPlainText(chNum) {
-        const chData = CHAPTER_NOTES_DATA[chNum] || CHAPTER_NOTES_DATA[1];
-        const noteUrl = `${getWebsiteShareUrl()}?notes=${chNum}`;
-        const lines = [
-          `📘 *LearnWithAnurag — Chapter ${chNum} Notes*`,
-          `*${chData.title}*`,
-          ''
-        ];
-        chData.sections.forEach(sec => {
-          lines.push(`🔹 *${sec.title}*`);
-          sec.points.forEach(pt => {
-            lines.push(`• ${stripNotesHtml(pt)}`);
-          });
-          lines.push('');
-        });
-        if (chData.fullForms && chData.fullForms.length) {
-          lines.push(`📌 *Important Full Forms (Chapter ${chNum})*`);
-          chData.fullForms.forEach(([abbr, full]) => {
-            lines.push(`• ${abbr}: ${full}`);
-          });
-          lines.push('');
-        }
-        lines.push(`🔗 Read Full Notes & Practice Mock Test: ${noteUrl}`);
-        return lines.join('\n');
-      }
-
-      function copyChapterNotesText(chNum) {
-        const fullText = buildChapterNotesPlainText(chNum);
-        const done = () => showToast(`Chapter ${chNum} ke notes copy ho gaye! 📋`);
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(fullText).then(done).catch(() => {
-            const ta = document.createElement('textarea');
-            ta.value = fullText;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            done();
-          });
-        } else {
-          const ta = document.createElement('textarea');
-          ta.value = fullText;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          done();
-        }
-      }
-
-      function openShareModal(opts = {}) {
-        const shareUrl = opts.url || getWebsiteShareUrl();
-        const shareText = opts.text || `🎓 Learn with Anurag — Free CCC Live Mock Tests & All-Time Leaderboard!\nAbhi apna Live Test dein aur apni Rank check karein 👇\n${shareUrl}`;
-        const tgHeadline = opts.tgText || '🎓 Learn with Anurag — Free CCC Live Mock Tests & All-Time Leaderboard!';
-        const titleEl = document.getElementById('shareModalTitle');
-        const subEl = document.getElementById('shareModalSubtitle');
-        if (titleEl) titleEl.textContent = opts.modalTitle || 'Share Learn with Anurag';
-        if (subEl) subEl.textContent = opts.modalSubtitle || 'Apne doston ke saath CCC Live Mock Test portal share karein';
-        const urlInput = document.getElementById('shareUrlInput');
-        if (urlInput) urlInput.value = shareUrl;
-        const wa = document.getElementById('shareWhatsappLink');
-        if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(shareText);
-        const tg = document.getElementById('shareTelegramLink');
-        if (tg) tg.href = 'https://t.me/share/url?url=' + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent(tgHeadline);
-        pushModalHistory();
-        document.getElementById('shareModal').classList.remove('hidden');
-        if (window.lucide) lucide.createIcons();
-      }
-
-      function shareChapterNotes(chNum) {
-        const chData = CHAPTER_NOTES_DATA[chNum] || CHAPTER_NOTES_DATA[1];
-        const noteUrl = `${getWebsiteShareUrl()}?notes=${chNum}`;
-        const topicsList = chData.sections.map(s => `• ${s.title}`).join('\n');
-        const shareText = `📘 *LearnWithAnurag — CCC Chapter ${chNum} Notes*\n*${chData.title}*\n\n${topicsList}\n\nपूरे Notes पढ़ें और Free Mock Test दें 👇\n${noteUrl}`;
-        const modalOpts = {
-          modalTitle: `Share Chapter ${chNum} Notes`,
-          modalSubtitle: `Chapter ${chNum} (${chData.title.split('(')[0].trim()}) ke notes share karein`,
-          url: noteUrl,
-          text: shareText,
-          tgText: `📘 CCC Chapter ${chNum} Notes — ${chData.title}`
-        };
-        if (navigator.share) {
-          navigator.share({
-            title: `Chapter ${chNum} Notes — LearnWithAnurag`,
-            text: shareText,
-            url: noteUrl
-          }).catch((err) => {
-            if (err && err.name !== 'AbortError') openShareModal(modalOpts);
-          });
-        } else {
-          openShareModal(modalOpts);
-        }
-      }
 
       const notesTopShareBtn = document.getElementById('notesTopShareBtn');
       if (notesTopShareBtn) {
@@ -4772,6 +4847,26 @@
       document.getElementById('shareModal').addEventListener('click', (e) => {
         if (e.target.id === 'shareModal') document.getElementById('shareModal').classList.add('hidden');
       });
+      const shareCopyNotesModalBtn = document.getElementById('shareCopyNotesModalBtn');
+      if (shareCopyNotesModalBtn) {
+        shareCopyNotesModalBtn.addEventListener('click', () => {
+          if (activeSharePayload && activeSharePayload.noteChapter) {
+            copyChapterNotesText(activeSharePayload.noteChapter);
+          }
+        });
+      }
+      const shareNativeAppsBtn = document.getElementById('shareNativeAppsBtn');
+      if (shareNativeAppsBtn) {
+        shareNativeAppsBtn.addEventListener('click', () => {
+          if (navigator.share && activeSharePayload) {
+            navigator.share({
+              title: activeSharePayload.title,
+              text: activeSharePayload.text,
+              url: activeSharePayload.url
+            }).catch(() => {});
+          }
+        });
+      }
       document.getElementById('copyShareUrlBtn').addEventListener('click', () => {
         const urlVal = document.getElementById('shareUrlInput').value;
         if (navigator.clipboard && navigator.clipboard.writeText) {

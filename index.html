@@ -361,6 +361,10 @@
             <i data-lucide="file-text" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
             <span>Chapter Notes</span>
           </button>
+          <button id="drawerChatbotBtn" type="button" class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl neu-btn text-sm font-bold text-indigo-700 dark:text-indigo-300 justify-start">
+            <i data-lucide="bot" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+            <span>CCC Doubt Bot</span>
+          </button>
           <button type="button" data-drawer-nav="history" class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl neu-btn text-sm font-bold text-slate-800 dark:text-slate-100 justify-start">
             <i data-lucide="history" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
             <span>History</span>
@@ -1106,6 +1110,62 @@
     </div>
   </div>
 
+  <!-- Floating CCC Doubt Chatbot Button (Bottom-Left) -->
+  <button id="cccChatbotFab" type="button" aria-label="Open CCC Doubt Bot" title="Ask CCC Doubt" class="fixed bottom-4 left-4 z-[55] px-3.5 py-3 rounded-full neu-btn-primary shadow-xl flex items-center gap-2 transition-transform hover:scale-105">
+    <i data-lucide="bot" class="w-5 h-5"></i>
+    <span class="hidden sm:inline text-xs font-extrabold tracking-wide">CCC Doubt Bot</span>
+  </button>
+
+  <!-- CCC Doubt Chatbot Modal -->
+  <div id="cccChatbotModal" class="hidden fixed inset-0 z-[75] bg-slate-900/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="neu-card rounded-3xl max-w-md w-full h-[80vh] max-h-[620px] flex flex-col overflow-hidden">
+      <!-- Chat Header -->
+      <div class="px-4 py-3.5 border-b border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-2xl neu-btn-primary flex items-center justify-center shrink-0">
+            <i data-lucide="bot" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white leading-tight">CCC Doubt Bot</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Syllabus, Topics, Full Forms &amp; Q&amp;A Assistant</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="cccChatClearBtn" type="button" title="Clear chat" class="px-2.5 py-1.5 rounded-xl neu-btn text-[11px] font-bold text-slate-600 dark:text-slate-300">
+            Clear
+          </button>
+          <button id="cccChatCloseBtn" type="button" aria-label="Close chatbot" class="p-2 rounded-xl neu-btn text-slate-500 dark:text-slate-300">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Suggested Chips -->
+      <div id="cccChatQuickChips" class="px-3.5 py-2.5 border-b border-slate-200/60 dark:border-slate-700/60 flex items-center gap-1.5 overflow-x-auto shrink-0">
+        <button type="button" data-bot-q="CCC Syllabus" class="px-2.5 py-1 rounded-xl neu-btn text-[11px] font-bold whitespace-nowrap text-indigo-700 dark:text-indigo-300">CCC Syllabus</button>
+        <button type="button" data-bot-q="Exam Pattern" class="px-2.5 py-1 rounded-xl neu-btn text-[11px] font-bold whitespace-nowrap">Exam Pattern</button>
+        <button type="button" data-bot-q="RAM vs ROM" class="px-2.5 py-1 rounded-xl neu-btn text-[11px] font-bold whitespace-nowrap">RAM vs ROM</button>
+        <button type="button" data-bot-q="Writer Shortcuts" class="px-2.5 py-1 rounded-xl neu-btn text-[11px] font-bold whitespace-nowrap">Writer Shortcuts</button>
+        <button type="button" data-bot-q="UPI AEPS USSD" class="px-2.5 py-1 rounded-xl neu-btn text-[11px] font-bold whitespace-nowrap">UPI / AEPS</button>
+        <button type="button" data-bot-q="Cyber Security" class="px-2.5 py-1 rounded-xl neu-btn text-[11px] font-bold whitespace-nowrap">Cyber Security</button>
+        <button type="button" data-bot-q="AI kya hai" class="px-2.5 py-1 rounded-xl neu-btn text-[11px] font-bold whitespace-nowrap">AI &amp; IoT</button>
+      </div>
+
+      <!-- Chat Messages -->
+      <div id="cccChatMessages" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Chat Input Form -->
+      <form id="cccChatForm" class="p-3 border-t border-slate-200/70 dark:border-slate-700/70 flex items-center gap-2 shrink-0">
+        <input id="cccChatInput" type="text" autocomplete="off" placeholder="Apna CCC question ya topic likhein..." class="flex-1 px-3.5 py-2.5 rounded-xl neu-inset text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <button id="cccChatSendBtn" type="submit" class="px-4 py-2.5 rounded-xl neu-btn-primary text-xs sm:text-sm font-bold shrink-0 inline-flex items-center gap-1">
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- Mobile Screen Notification Permission Prompt -->
   <div id="notifPermBanner" class="hidden fixed bottom-4 left-3 right-3 sm:left-auto sm:right-5 sm:w-[360px] z-[60] neu-card rounded-2xl p-3.5 border-l-4 border-indigo-600 flex items-center justify-between gap-3">
     <div class="flex items-center gap-2.5 min-w-0">
@@ -1512,7 +1572,7 @@
     }
 
     function closeAllModals() {
-      ['sideMenuDrawer', 'studentRegModal', 'helplineModal', 'confirmModal', 'devPinModal', 'devPanelModal', 'notifModal', 'shareModal'].forEach(id => {
+      ['sideMenuDrawer', 'studentRegModal', 'helplineModal', 'confirmModal', 'devPinModal', 'devPanelModal', 'notifModal', 'shareModal', 'cccChatbotModal'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
       });
@@ -4300,6 +4360,518 @@
     }
 
     // --- INIT ---
+    // ==================== CCC DOUBT CHATBOT ENGINE (EXACT + MULTI-SOURCE + LIVE WIKI FALLBACK) ====================
+    const CCC_BOT_WELCOME = {
+      sender: 'bot',
+      html: `<strong>नमस्ते! मैं LearnWithAnurag CCC Doubt Bot हूँ।</strong><br/>आप मुझसे किसी भी तरह से (Hindi, English या Hinglish में) <strong>CCC Syllabus, Topic, Difference (जैसे RAM vs ROM), Shortcut Key, Full Form, Port Number, MCQ Question</strong> या कोई भी Computer Doubt पूछ सकते हैं — मैं तुरंत Exact Real Answer दूँगा!`
+    };
+    let cccChatHistory = [CCC_BOT_WELCOME];
+
+    const CCC_EXACT_KB = [
+      {
+        ch: 1,
+        keys: ['ram vs rom', 'ram aur rom', 'difference between ram and rom', 'ram and rom'],
+        html: `<strong>📌 RAM vs ROM (मुख्य अंतर):</strong><ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs"><li><strong>RAM (Random Access Memory):</strong> अस्थायी (<strong>Volatile</strong>) मेमोरी है; बिजली बंद होने पर डेटा मिट जाता है। इसमें Read और Write दोनों होते हैं (SRAM, DRAM)।</li><li><strong>ROM (Read Only Memory):</strong> स्थायी (<strong>Non-Volatile</strong>) मेमोरी है; बिजली जाने पर भी डेटा सुरक्षित रहता है। इसमें Booting निर्देश (BIOS) होते हैं (PROM, EPROM, EEPROM)।</li></ul>`
+      },
+      {
+        ch: 1,
+        keys: ['father of computer', 'computer ke janak', 'kisne banaya computer', 'charles babbage'],
+        html: `<strong>📌 Father of Computer:</strong> <strong>Charles Babbage</strong> को कंप्यूटर का जनक कहा जाता है (उन्होंने 1833 में Analytical Engine बनाया था)।`
+      },
+      {
+        ch: 2,
+        keys: ['gui vs cui', 'cui vs gui', 'gui aur cui', 'difference between gui and cui'],
+        html: `<strong>📌 GUI vs CUI (मुख्य अंतर):</strong><ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs"><li><strong>GUI (Graphical User Interface):</strong> Icons, Menus और Mouse से चलता है; आसान होता है (जैसे Windows, Android, Ubuntu Desktop)।</li><li><strong>CUI / CLI (Character User Interface):</strong> केवल Keyboard Commands से चलता है (जैसे MS-DOS, Linux Terminal)।</li></ul>`
+      },
+      {
+        ch: 3,
+        keys: ['save vs save as', 'save aur save as', 'difference between save and save as'],
+        html: `<strong>📌 Save vs Save As (मुख्य अंतर):</strong><ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs"><li><strong>Save (Ctrl + S):</strong> वर्तमान फाइल में किए गए बदलावों को उसी नाम और स्थान पर सेव करता है।</li><li><strong>Save As (Ctrl + Shift + S):</strong> फाइल को <strong>नए नाम, नए स्थान या नए Format</strong> में सेव करने के लिए उपयोग होता है।</li></ul>`
+      },
+      {
+        ch: 3,
+        keys: ['writer shortcut', 'libreoffice writer shortcut', 'writer ki shortcut'],
+        html: `<strong>⌨️ LibreOffice Writer की महत्वपूर्ण Shortcut Keys:</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>Ctrl + N:</strong> New Document | <strong>Ctrl + O:</strong> Open | <strong>Ctrl + S:</strong> Save | <strong>Ctrl + Shift + S:</strong> Save As</li><li><strong>Ctrl + P:</strong> Print | <strong>Ctrl + Shift + O:</strong> Print Preview | <strong>Ctrl + W:</strong> Close Doc | <strong>Ctrl + Q:</strong> Exit</li><li><strong>Ctrl + L/E/R/J:</strong> Left / Center / Right / Justify Align</li><li><strong>Ctrl + H:</strong> Find &amp; Replace | <strong>F7:</strong> Spelling Check | <strong>Ctrl + Shift + V:</strong> Paste Special</li></ul>`
+      },
+      {
+        ch: 4,
+        keys: ['calc shortcut', 'libreoffice calc shortcut', 'spreadsheet shortcut'],
+        html: `<strong>⌨️ LibreOffice Calc की महत्वपूर्ण Shortcut Keys:</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>Ctrl + ;</strong> Current Date | <strong>Ctrl + Shift + ;</strong> Current Time</li><li><strong>Alt + =:</strong> AutoSum | <strong>Ctrl + Shift + L:</strong> AutoFilter</li><li><strong>Ctrl + Shift + V:</strong> Paste Special | <strong>F2:</strong> Edit Cell | <strong>Ctrl + 1:</strong> Format Cells</li><li><strong>Default Extension:</strong> <code>.ods</code> | <strong>Formula Start:</strong> <code>=</code></li></ul>`
+      },
+      {
+        ch: 5,
+        keys: ['impress shortcut', 'libreoffice impress shortcut', 'presentation shortcut', 'slide show shortcut'],
+        html: `<strong>⌨️ LibreOffice Impress की महत्वपूर्ण Shortcut Keys:</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>Ctrl + M:</strong> नई Slide जोड़ना | <strong>F5:</strong> शुरू से Slide Show | <strong>Shift + F5:</strong> वर्तमान Slide से Slide Show</li><li><strong>Esc:</strong> Slide Show बंद करना | <strong>Default Extension:</strong> <code>.odp</code></li></ul>`
+      },
+      {
+        ch: 6,
+        keys: ['lan vs wan', 'lan man wan', 'pan lan man wan', 'types of network'],
+        html: `<strong>🌐 Computer Networks के प्रकार:</strong><ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs"><li><strong>PAN (Personal Area Network):</strong> 10 मीटर तक (Bluetooth, Hotspot)।</li><li><strong>LAN (Local Area Network):</strong> एक भवन, स्कूल या ऑफिस तक (Ethernet, Wi-Fi)।</li><li><strong>MAN (Metropolitan Area Network):</strong> पूरे शहर में (Cable TV नेटवर्क)।</li><li><strong>WAN (Wide Area Network):</strong> पूरे देश या दुनिया में (Internet)।</li></ul>`
+      },
+      {
+        ch: 6,
+        keys: ['http vs https', 'http aur https', 'https kya hai'],
+        html: `<strong>🔒 HTTP vs HTTPS:</strong><ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs"><li><strong>HTTP (Port 80):</strong> सामान्य वेब डेटा ट्रांसफर प्रोटोकॉल (Unencrypted)।</li><li><strong>HTTPS (Port 443):</strong> SSL/TLS Encryption के साथ सुरक्षित (Secure) वेब प्रोटोकॉल; बैंकिंग व लॉगिन साइट्स पर Padlock (🔒) दिखता है।</li></ul>`
+      },
+      {
+        ch: 6,
+        keys: ['port number', 'ports', 'smtp port', 'pop3 port', 'imap port', 'ftp port'],
+        html: `<strong>🔌 महत्वपूर्ण Internet Port Numbers:</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs"><li><strong>FTP:</strong> 20, 21 | <strong>SSH:</strong> 22 | <strong>Telnet:</strong> 23 | <strong>SMTP:</strong> 25</li><li><strong>DNS:</strong> 53 | <strong>HTTP:</strong> 80 | <strong>POP3:</strong> 110 | <strong>IMAP:</strong> 143 | <strong>HTTPS:</strong> 443</li></ul>`
+      },
+      {
+        ch: 7,
+        keys: ['cc vs bcc', 'cc aur bcc', 'difference between cc and bcc', 'cc and bcc'],
+        html: `<strong>📧 E-Mail में CC vs BCC:</strong><ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs"><li><strong>CC (Carbon Copy):</strong> इसमें रखे गए सभी प्राप्तकर्ता एक-दूसरे का Email Address देख सकते हैं।</li><li><strong>BCC (Blind Carbon Copy):</strong> इसमें रखे गए प्राप्तकर्ताओं का Email Address अन्य किसी को दिखाई नहीं देता (गोपनीय रहता है)।</li></ul>`
+      },
+      {
+        ch: 8,
+        keys: ['neft vs rtgs', 'neft rtgs imps', 'rtgs limit', 'neft limit', 'imps'],
+        html: `<strong>🏦 NEFT vs RTGS vs IMPS (बैंक ट्रांसफर):</strong><ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs"><li><strong>NEFT:</strong> National Electronic Funds Transfer — न्यूनतम/अधिकतम कोई सीमा नहीं; 24&times;7 (आधे-आधे घंटे के बैच में)।</li><li><strong>RTGS:</strong> Real Time Gross Settlement — बड़े लेन-देन हेतु <strong>न्यूनतम सीमा ₹2 Lakh</strong>; तुरंत रियल-टाइम ट्रांसफर (24&times;7)।</li><li><strong>IMPS:</strong> Immediate Payment Service — मोबाइल/इंटरनेट से तुरंत ट्रांसफर, 24&times;7 उपलब्ध (आमतौर पर ₹5 Lakh तक)।</li></ul>`
+      },
+      {
+        ch: 9,
+        keys: ['cyber crime helpline', '1930', 'cyber helpline', 'it act 2000', 'cyber law'],
+        html: `<strong>🛡️ Cyber Crime Helpline &amp; IT Act 2000:</strong><ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs"><li><strong>National Cyber Crime Helpline:</strong> <strong>1930</strong> (वित्तीय धोखाधड़ी तुरंत रिपोर्ट करें) और पोर्टल <strong>cybercrime.gov.in</strong>।</li><li><strong>IT Act 2000:</strong> भारत में <strong>17 October 2000</strong> को लागू हुआ (Section 66C: Identity Theft, Section 66D: Online Cheating)।</li></ul>`
+      },
+      {
+        ch: 10,
+        keys: ['father of ai', 'ai ke janak', 'john mccarthy', 'ai kya hai', 'what is ai'],
+        html: `<strong>🤖 Artificial Intelligence (AI):</strong><ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs"><li><strong>परिभाषा:</strong> मशीनों में मानव जैसी सोचने, सीखने (Machine Learning) और निर्णय लेने की क्षमता विकसित करना AI कहलाता है।</li><li><strong>Father of AI:</strong> <strong>John McCarthy</strong> (1956, Dartmouth Conference); <strong>Alan Turing</strong> ने 1950 में Turing Test दिया।</li><li><strong>प्रकार:</strong> ANI (Narrow/Weak AI जैसे Siri, Alexa), AGI (General AI), ASI (Super AI)।</li></ul>`
+      }
+    ];
+
+    const EXTRA_FULL_FORMS = {
+      'CPU': 'Central Processing Unit', 'ALU': 'Arithmetic Logic Unit', 'CU': 'Control Unit',
+      'RAM': 'Random Access Memory', 'ROM': 'Read Only Memory', 'PROM': 'Programmable Read Only Memory',
+      'EPROM': 'Erasable Programmable Read Only Memory', 'EEPROM': 'Electrically Erasable Programmable Read Only Memory',
+      'BIOS': 'Basic Input Output System', 'POST': 'Power On Self Test', 'CMOS': 'Complementary Metal Oxide Semiconductor',
+      'HDD': 'Hard Disk Drive', 'SSD': 'Solid State Drive', 'USB': 'Universal Serial Bus',
+      'HDMI': 'High-Definition Multimedia Interface', 'VGA': 'Video Graphics Array', 'LCD': 'Liquid Crystal Display',
+      'LED': 'Light Emitting Diode', 'CRT': 'Cathode Ray Tube', 'MICR': 'Magnetic Ink Character Recognition',
+      'OCR': 'Optical Character Recognition', 'OMR': 'Optical Mark Recognition', 'BCR': 'Bar Code Reader',
+      'GUI': 'Graphical User Interface', 'CUI': 'Character User Interface', 'CLI': 'Command Line Interface',
+      'OS': 'Operating System', 'DOS': 'Disk Operating System', 'PDF': 'Portable Document Format',
+      'ODT': 'OpenDocument Text', 'ODS': 'OpenDocument Spreadsheet', 'ODP': 'OpenDocument Presentation',
+      'WWW': 'World Wide Web', 'URL': 'Uniform Resource Locator', 'HTTP': 'HyperText Transfer Protocol',
+      'HTTPS': 'HyperText Transfer Protocol Secure', 'HTML': 'HyperText Markup Language', 'CSS': 'Cascading Style Sheets',
+      'ISP': 'Internet Service Provider', 'DNS': 'Domain Name System', 'DHCP': 'Dynamic Host Configuration Protocol',
+      'IP': 'Internet Protocol', 'TCP': 'Transmission Control Protocol', 'UDP': 'User Datagram Protocol',
+      'MAC': 'Media Access Control', 'IMEI': 'International Mobile Equipment Identity', 'LAN': 'Local Area Network',
+      'MAN': 'Metropolitan Area Network', 'WAN': 'Wide Area Network', 'PAN': 'Personal Area Network',
+      'VPN': 'Virtual Private Network', 'MODEM': 'Modulator Demodulator', 'WIFI': 'Wireless Fidelity',
+      'SMTP': 'Simple Mail Transfer Protocol', 'POP3': 'Post Office Protocol Version 3', 'IMAP': 'Internet Message Access Protocol',
+      'FTP': 'File Transfer Protocol', 'CC': 'Carbon Copy', 'BCC': 'Blind Carbon Copy',
+      'UMANG': 'Unified Mobile Application for New-age Governance', 'IRCTC': 'Indian Railway Catering and Tourism Corporation',
+      'OTP': 'One Time Password', 'QR': 'Quick Response', 'UPI': 'Unified Payments Interface',
+      'NPCI': 'National Payments Corporation of India', 'BHIM': 'Bharat Interface for Money',
+      'AEPS': 'Aadhaar Enabled Payment System', 'USSD': 'Unstructured Supplementary Service Data',
+      'NEFT': 'National Electronic Funds Transfer', 'RTGS': 'Real Time Gross Settlement',
+      'IMPS': 'Immediate Payment Service', 'IFSC': 'Indian Financial System Code',
+      'POS': 'Point of Sale', 'BBPS': 'Bharat Bill Payment System', 'CVV': 'Card Verification Value',
+      'PIN': 'Personal Identification Number', 'ATM': 'Automated Teller Machine', 'KYC': 'Know Your Customer',
+      'CIA': 'Confidentiality, Integrity, Availability', 'SSL': 'Secure Sockets Layer', 'TLS': 'Transport Layer Security',
+      '2FA': 'Two-Factor Authentication', 'MFA': 'Multi-Factor Authentication', 'CERT-IN': 'Indian Computer Emergency Response Team',
+      'AI': 'Artificial Intelligence', 'ML': 'Machine Learning', 'DL': 'Deep Learning',
+      'NLP': 'Natural Language Processing', 'IOT': 'Internet of Things', 'RPA': 'Robotic Process Automation',
+      'VR': 'Virtual Reality', 'AR': 'Augmented Reality', 'CAD': 'Computer-Aided Design',
+      'DBMS': 'Database Management System', 'SQL': 'Structured Query Language', 'ASCII': 'American Standard Code for Information Interchange',
+      'FLOPS': 'Floating Point Operations Per Second', 'MIPS': 'Million Instructions Per Second',
+      'GIGO': 'Garbage In, Garbage Out', 'WYSIWYG': 'What You See Is What You Get'
+    };
+
+    // Build dynamic fuzzy spell-correction vocabulary from all CCC terms & notes
+    const BOT_VOCAB = (() => {
+      const words = new Set([
+        'computer', 'keyboard', 'mouse', 'monitor', 'printer', 'scanner', 'speaker', 'microphone',
+        'hardware', 'software', 'memory', 'storage', 'processor', 'microprocessor', 'motherboard',
+        'operating', 'system', 'windows', 'linux', 'ubuntu', 'android', 'ios', 'desktop', 'laptop',
+        'libreoffice', 'writer', 'calc', 'impress', 'document', 'spreadsheet', 'presentation',
+        'shortcut', 'extension', 'formatting', 'alignment', 'justify', 'indent', 'header', 'footer',
+        'table', 'formula', 'function', 'autosum', 'filter', 'sorting', 'freeze', 'chart', 'slide',
+        'master', 'transition', 'animation', 'handout', 'internet', 'network', 'topology', 'router',
+        'switch', 'modem', 'broadband', 'hotspot', 'tethering', 'ethernet', 'browser', 'chrome',
+        'firefox', 'search', 'engine', 'bookmark', 'download', 'upload', 'protocol', 'address',
+        'email', 'inbox', 'outbox', 'draft', 'spam', 'trash', 'signature', 'attachment', 'forward',
+        'netiquette', 'ecommerce', 'blog', 'umang', 'digilocker', 'passport', 'railway',
+        'payment', 'wallet', 'debit', 'credit', 'rupay', 'transfer', 'banking', 'bill',
+        'cyber', 'security', 'malware', 'virus', 'worm', 'trojan', 'ransomware', 'spyware',
+        'adware', 'phishing', 'vishing', 'smishing', 'spoofing', 'hacking', 'firewall', 'antivirus',
+        'password', 'encryption', 'decryption', 'biometric', 'certificate', 'helpline',
+        'futureskills', 'artificial', 'intelligence', 'machine', 'learning', 'robotics', 'blockchain',
+        'bitcoin', 'cloud', 'virtual', 'reality', 'augmented', 'analytics', 'printing', 'additive',
+        'python', 'javascript', 'html', 'database', 'algorithm', 'compiler', 'interpreter',
+        'application', 'utility', 'proprietary', 'opensource', 'volatile', 'nonvolatile',
+        'difference', 'fullform', 'syllabus', 'question', 'answer', 'passing', 'negative'
+      ]);
+      Object.keys(EXTRA_FULL_FORMS).forEach(k => words.add(k.toLowerCase()));
+      return Array.from(words);
+    })();
+
+    function editDistance(a, b) {
+      if (a === b) return 0;
+      const al = a.length, bl = b.length;
+      if (Math.abs(al - bl) > 2) return 99;
+      const dp = Array.from({ length: al + 1 }, (_, i) => [i]);
+      for (let j = 0; j <= bl; j++) dp[0][j] = j;
+      for (let i = 1; i <= al; i++) {
+        for (let j = 1; j <= bl; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[al][bl];
+    }
+
+    function fuzzyCorrectWord(w) {
+      if (w.length < 4 || /^\d+$/.test(w) || BOT_VOCAB.includes(w)) return w;
+      let best = w;
+      let bestDist = w.length >= 7 ? 2 : 1;
+      for (const cand of BOT_VOCAB) {
+        if (Math.abs(cand.length - w.length) > bestDist) continue;
+        if (cand[0] !== w[0] && w.length < 6) continue;
+        const d = editDistance(w, cand);
+        if (d <= bestDist) {
+          bestDist = d;
+          best = cand;
+          if (d === 1) break;
+        }
+      }
+      return best;
+    }
+
+    function normalizeBotQuery(q) {
+      let s = String(q || '').toLowerCase()
+        .replace(/[?!.,।|"'`~()\[\]{}]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const typos = [
+        ['\bkampyutar\b', 'computer'], ['\bshartkat\b', 'shortcut'], ['\bshrtcut\b', 'shortcut'],
+        ['\bful form\b', 'full form'], ['\bfullform\b', 'full form'],
+        ['\bpoora naam\b', 'full form'], ['\bpura naam\b', 'full form'],
+        ['\bfishing\b', 'phishing'], ['\bsaibar\b', 'cyber'],
+        ['\blibra\b', 'libreoffice'], ['\blibre\b', 'libreoffice'],
+        ['\bantar\b', 'vs'], ['\bfark\b', 'vs'], ['\bdifference between\b', 'vs'],
+        ['\binteranet\b', 'internet'], ['\bpasword\b', 'password']
+      ];
+      typos.forEach(([pat, rep]) => { s = s.replace(new RegExp(pat, 'g'), rep); });
+      const corrected = s.split(' ').map(fuzzyCorrectWord).join(' ');
+      return corrected.trim();
+    }
+
+    function answerCccDoubtLocal(rawQuery) {
+      const q = normalizeBotQuery(rawQuery);
+      if (!q) return null;
+
+      // 1. Greetings
+      if (/^(hi|hello|hey|namaste|नमस्ते|hlo|hii|help|start)$/.test(q)) {
+        return {
+          html: `<strong>नमस्ते! 👋</strong> पूछिए अपना कोई भी प्रश्न — जैसे:<br/>• <em>"RAM vs ROM"</em> या <em>"Save As shortcut"</em><br/>• <em>"UPI ka full form"</em> या <em>"NEFT vs RTGS"</em><br/>• <em>"Phishing kya hai?"</em> या कोई भी बाहर का टॉपिक (<em>Python, ChatGPT, Quantum Computer</em>)!`
+        };
+      }
+
+      // 2. Exam Pattern / Passing Marks / Negative Marking
+      if (/(exam pattern|passing|pass mark|negative marking|kitne question|kitne marks|exam duration|परीक्षा पैटर्न|पासिंग)/.test(q)) {
+        return {
+          html: `<strong>📋 CCC Exam Pattern (परीक्षा पैटर्न):</strong>
+            <ul class="list-disc pl-4 mt-1.5 space-y-1 text-xs">
+              <li><strong>कुल प्रश्न:</strong> 100 Objective / True-False Questions</li>
+              <li><strong>समय:</strong> 90 Minutes (1.5 घंटे)</li>
+              <li><strong>Passing Marks:</strong> कम से कम 50% (50 सही उत्तर)</li>
+              <li><strong>Negative Marking:</strong> कोई Negative Marking नहीं होती।</li>
+              <li><strong>Grades:</strong> S (&ge;85%), A (75–84%), B (65–74%), C (55–64%), D (50–54%)।</li>
+            </ul>`
+        };
+      }
+
+      // 3. Complete Syllabus
+      if (/^(ccc syllabus|syllabus|all chapters|chapters|सिलेबस|सभी चैप्टर)$/.test(q) || (q.includes('syllabus') && !q.match(/chapter\s*\d+/))) {
+        const listHtml = CHAPTERS.map(c => `<li><strong>Ch ${c.id}:</strong> ${escapeHtml(c.title)}</li>`).join('');
+        return {
+          html: `<strong>📚 CCC Complete Syllabus (सभी 10 Chapters):</strong><ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs">${listHtml}</ul>`,
+          noteChapter: 1
+        };
+      }
+
+      // 4. Direct Chapter Number query
+      const chMatch = q.match(/^(?:about\s+)?(?:chapter|ch|चैप्टर)\s*(\d+)(?:\s+(?:notes|topics|kya hai|summary|ke notes))?$/i);
+      if (chMatch) {
+        const chNum = Number(chMatch[1]);
+        const chData = CHAPTER_NOTES_DATA[chNum];
+        if (chData) {
+          const topics = chData.sections.map(s => `<li>${escapeHtml(s.title)}</li>`).join('');
+          return {
+            html: `<strong>📘 Chapter ${chNum}: ${escapeHtml(chData.title)}</strong><p class="mt-1 text-xs">${escapeHtml(chData.subtitle)}</p><div class="mt-2 font-bold text-xs">मुख्य Topics:</div><ul class="list-disc pl-4 mt-1 space-y-0.5 text-xs">${topics}</ul>`,
+            noteChapter: chNum
+          };
+        }
+      }
+
+      // 5. Exact Curated CCC Knowledge Base (Comparisons, Shortcuts, Ports, Limits)
+      for (const item of CCC_EXACT_KB) {
+        if (item.keys.some(k => q.includes(k))) {
+          return { html: item.html, noteChapter: item.ch };
+        }
+      }
+
+      // 6. Full Form Lookup (Check EXTRA_FULL_FORMS + all 10 chapters)
+      const upperClean = q.replace(/full form|of|ka|ki|ke|kya|hai|what|is|the|meaning/g, '').trim().toUpperCase();
+      const ffMatches = [];
+      if (upperClean && EXTRA_FULL_FORMS[upperClean]) {
+        ffMatches.push({ ch: null, abbr: upperClean, full: EXTRA_FULL_FORMS[upperClean] });
+      }
+      for (let ch = 1; ch <= 10; ch++) {
+        const chData = CHAPTER_NOTES_DATA[ch];
+        if (!chData || !chData.fullForms) continue;
+        chData.fullForms.forEach(([abbr, full]) => {
+          const abbrLow = abbr.toLowerCase();
+          if (q === abbrLow || upperClean === abbr.toUpperCase() || q.includes(abbrLow + ' full') || q.includes('full form ' + abbrLow) || (q.includes('full form') && q.includes(abbrLow))) {
+            if (!ffMatches.some(m => m.abbr.toUpperCase() === abbr.toUpperCase())) {
+              ffMatches.push({ ch, abbr, full });
+            }
+          }
+        });
+      }
+      if (ffMatches.length > 0) {
+        const items = ffMatches.slice(0, 6).map(m => `<li><strong>${escapeHtml(m.abbr)}</strong> = ${escapeHtml(m.full)}${m.ch ? ` <span class="opacity-70">(Ch ${m.ch})</span>` : ''}</li>`).join('');
+        return {
+          html: `<strong>📌 Exact Full Form:</strong><ul class="list-disc pl-4 mt-1.5 space-y-1">${items}</ul>`,
+          noteChapter: ffMatches[0].ch || null
+        };
+      }
+
+      // 7. Deep Search across ALL CHAPTER_NOTES_DATA + QUESTION_BANK (with fuzzy-corrected terms!)
+      const stopWords = new Set(['kya', 'hai', 'ka', 'ki', 'ke', 'ko', 'me', 'mein', 'se', 'par', 'aur', 'or', 'hoti', 'hota', 'hote', 'kis', 'kise', 'kaun', 'kitne', 'kitna', 'what', 'is', 'are', 'was', 'the', 'of', 'in', 'to', 'for', 'how', 'why', 'when', 'where', 'which', 'who', 'explain', 'define', 'about', 'batao', 'samjhao', 'chapter', 'topic', 'notes', 'answer', 'question', 'please', 'tell', 'baare', 'bare']);
+      const tokens = q.split(' ').filter(w => w.length >= 2 && !stopWords.has(w));
+      const searchTerms = tokens.length ? tokens : [q];
+
+      const scoredNotes = [];
+      for (let ch = 1; ch <= 10; ch++) {
+        const chData = CHAPTER_NOTES_DATA[ch];
+        if (!chData) continue;
+        chData.sections.forEach(sec => {
+          const secTitleLow = sec.title.toLowerCase();
+          sec.points.forEach(pt => {
+            const plain = stripNotesHtml(pt);
+            const plainLow = plain.toLowerCase();
+            const boldMatches = (pt.match(/<strong>(.*?)<\/strong>/gi) || []).join(' ').toLowerCase();
+            let score = 0;
+            if (plainLow.includes(q)) score += 16;
+            if (boldMatches.includes(q)) score += 14;
+            if (secTitleLow.includes(q)) score += 10;
+            let matchedTokens = 0;
+            searchTerms.forEach(t => {
+              if (boldMatches.includes(t)) { score += 6; matchedTokens++; }
+              else if (plainLow.includes(t)) { score += 3; matchedTokens++; }
+              if (secTitleLow.includes(t)) score += 2;
+            });
+            if (searchTerms.length > 1 && matchedTokens === searchTerms.length) score += 6;
+            if (score >= 4) scoredNotes.push({ ch, secTitle: sec.title, ptHtml: pt, score });
+          });
+        });
+      }
+      scoredNotes.sort((a, b) => b.score - a.score);
+
+      const scoredMcqs = [];
+      if (searchTerms.length > 0) {
+        QUESTION_BANK.forEach(item => {
+          const qText = (item.q || '').toLowerCase();
+          const ansText = (item.options && item.options[item.ans] ? item.options[item.ans] : '').toLowerCase();
+          let score = 0;
+          if (qText.includes(q)) score += 16;
+          let matchedTokens = 0;
+          searchTerms.forEach(t => {
+            if (qText.includes(t)) { score += 3; matchedTokens++; }
+            else if (ansText.includes(t)) { score += 2; matchedTokens++; }
+          });
+          if (searchTerms.length > 1 && matchedTokens === searchTerms.length) score += 6;
+          if (score >= 5) scoredMcqs.push({ item, score });
+        });
+        scoredMcqs.sort((a, b) => b.score - a.score);
+      }
+
+      if (scoredNotes.length > 0 || scoredMcqs.length > 0) {
+        const topNoteScore = scoredNotes.length ? scoredNotes[0].score : 0;
+        const topMcqScore = scoredMcqs.length ? scoredMcqs[0].score : 0;
+        const bestCh = topMcqScore > topNoteScore ? scoredMcqs[0].item.ch : scoredNotes[0].ch;
+        const htmlParts = [];
+
+        if (scoredNotes.length > 0) {
+          const topNotes = scoredNotes.slice(0, 3);
+          htmlParts.push(`<strong>📖 Chapter ${scoredNotes[0].ch} Notes से सटीक उत्तर:</strong>`);
+          htmlParts.push(`<ul class="space-y-1.5 mt-1.5 text-xs">${topNotes.map(n => `<li class="p-2 rounded-xl bg-white/60 dark:bg-slate-800/60">${n.ptHtml}</li>`).join('')}</ul>`);
+        }
+        if (scoredMcqs.length > 0) {
+          const topMcqs = scoredMcqs.slice(0, scoredNotes.length ? 1 : 2);
+          htmlParts.push(`<div class="${scoredNotes.length ? 'mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-700/70 ' : ''}text-xs space-y-2">${topMcqs.map(m => {
+            const ansText = m.item.options && m.item.options[m.item.ans] ? m.item.options[m.item.ans] : '';
+            return `<div><strong>❓ Exam Question (Ch ${m.item.ch}):</strong><div class="mt-0.5">${escapeHtml(m.item.q)}</div><div class="mt-0.5 font-bold text-emerald-700 dark:text-emerald-400">✔ सही उत्तर: ${escapeHtml(ansText)}</div></div>`;
+          }).join('')}</div>`);
+        }
+        const bestScore = Math.max(topNoteScore, topMcqScore);
+        const topHasAllTokens = searchTerms.every(t => {
+          const nPlain = scoredNotes.length ? stripNotesHtml(scoredNotes[0].ptHtml).toLowerCase() : '';
+          const mPlain = scoredMcqs.length ? (scoredMcqs[0].item.q || '').toLowerCase() : '';
+          return nPlain.includes(t) || mPlain.includes(t);
+        });
+        return {
+          html: htmlParts.join(''),
+          noteChapter: bestCh,
+          confidence: bestScore,
+          isStrongLocal: bestScore >= 10 && topHasAllTokens
+        };
+      }
+
+      return null;
+    }
+
+    function cleanLiveSearchQuery(rawQuery) {
+      const normalized = normalizeBotQuery(rawQuery);
+      const filler = new Set(['kya', 'hai', 'hota', 'hoti', 'hote', 'ka', 'ki', 'ke', 'ko', 'me', 'mein', 'se', 'par', 'baare', 'bare', 'batao', 'samjhao', 'kise', 'kehte', 'kaun', 'kisne', 'banaya', 'what', 'is', 'are', 'was', 'were', 'who', 'where', 'when', 'why', 'how', 'define', 'explain', 'about', 'tell', 'meaning', 'of', 'in', 'the', 'a', 'an', 'hindi', 'english', 'please']);
+      const words = normalized.split(/\s+/);
+      const kept = words.filter(w => w && !filler.has(w));
+      return (kept.length ? kept.join(' ') : normalized || String(rawQuery || '').trim());
+    }
+
+    async function queryWikipediaLang(lang, searchQ) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 7000);
+      try {
+        const apiUrl = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(searchQ)}&gsrlimit=3&prop=extracts|info&exintro=1&explaintext=1&inprop=url&format=json&origin=*`;
+        const res = await fetch(apiUrl, { signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) return null;
+        const data = await res.json();
+        const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
+        pages.sort((a, b) => (a.index || 99) - (b.index || 99));
+        for (const page of pages) {
+          if (!page || !page.extract) continue;
+          const txt = page.extract.trim();
+          if (txt.length < 30 || /may refer to:|संदर्भ हो सकता है/i.test(txt)) continue;
+          const sentences = txt.split(/(?<=[.।])\s+/).slice(0, 3).join(' ');
+          return {
+            title: page.title,
+            extract: sentences,
+            url: page.fullurl || `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(page.title)}`
+          };
+        }
+        return null;
+      } catch (e) {
+        clearTimeout(timer);
+        return null;
+      }
+    }
+
+    async function queryDuckDuckGo(searchQ) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 6000);
+      try {
+        const url = `https://api.duckduckgo.com/?q=${encodeURIComponent(searchQ)}&format=json&no_html=1&skip_disambig=1`;
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) return null;
+        const d = await res.json();
+        const abstract = (d.AbstractText || d.Answer || d.Definition || '').trim();
+        if (!abstract || abstract.length < 20) return null;
+        return {
+          title: d.Heading || searchQ,
+          extract: abstract,
+          url: d.AbstractURL || ''
+        };
+      } catch (e) {
+        clearTimeout(timer);
+        return null;
+      }
+    }
+
+    async function fetchLiveWebAnswer(rawQuery) {
+      const searchQ = cleanLiveSearchQuery(rawQuery);
+      const hasHindi = /[\u0900-\u097F]/.test(rawQuery);
+      const primaryLang = hasHindi ? 'hi' : 'en';
+      const fallbackLang = hasHindi ? 'en' : 'hi';
+      let hit = await queryWikipediaLang(primaryLang, searchQ);
+      if (!hit) hit = await queryDuckDuckGo(searchQ);
+      if (!hit) hit = await queryWikipediaLang(fallbackLang, searchQ);
+
+      const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(rawQuery)}`;
+      if (!hit) {
+        return {
+          html: `<strong>🔎 Web Search:</strong> इस प्रश्न का सीधा उत्तर अभी उपलब्ध नहीं हो सका — <a href="${googleUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-600 dark:text-indigo-400 underline">Google par exact answer dekhein &rarr;</a>`
+        };
+      }
+      return {
+        html: `<strong>🌐 Live Web Answer (${escapeHtml(hit.title)}):</strong><p class="mt-1 text-xs leading-relaxed">${escapeHtml(hit.extract)}</p><div class="mt-1.5 flex flex-wrap gap-3">${hit.url ? `<a href="${hit.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 underline">Read Article &rarr;</a>` : ''}<a href="${googleUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-slate-600 dark:text-slate-300 underline">Google Search &rarr;</a></div>`
+      };
+    }
+
+    function renderCccChat() {
+      const box = document.getElementById('cccChatMessages');
+      if (!box) return;
+      box.innerHTML = cccChatHistory.map(msg => {
+        if (msg.sender === 'user') {
+          return `<div class="flex justify-end"><div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl rounded-br-sm bg-indigo-600 text-white text-xs sm:text-sm font-medium shadow-sm">${escapeHtml(msg.text)}</div></div>`;
+        }
+        const chBtn = msg.noteChapter ? `<button type="button" data-bot-open-ch="${msg.noteChapter}" class="mt-2.5 px-3 py-1.5 rounded-xl neu-btn-primary text-[11px] font-bold inline-flex items-center gap-1"><i data-lucide="book-open" class="w-3.5 h-3.5"></i> Chapter ${msg.noteChapter} Notes खोलें</button>` : '';
+        return `<div class="flex justify-start"><div class="max-w-[90%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm neu-card-sm text-xs sm:text-sm text-slate-800 dark:text-slate-100 leading-relaxed">${msg.html}${chBtn ? '<div>' + chBtn + '</div>' : ''}</div></div>`;
+      }).join('');
+      box.querySelectorAll('[data-bot-open-ch]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chNum = Number(btn.dataset.botOpenCh);
+          document.getElementById('cccChatbotModal').classList.add('hidden');
+          state.activeNoteChapter = chNum;
+          switchView('notes');
+        });
+      });
+      box.scrollTop = box.scrollHeight;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openCccChatbot() {
+      pushModalHistory();
+      document.getElementById('cccChatbotModal').classList.remove('hidden');
+      renderCccChat();
+      setTimeout(() => {
+        const inp = document.getElementById('cccChatInput');
+        if (inp) inp.focus();
+      }, 60);
+    }
+
+    async function submitCccBotQuery(qText) {
+      const clean = String(qText || '').trim();
+      if (!clean) return;
+      cccChatHistory.push({ sender: 'user', text: clean });
+      const localRes = answerCccDoubtLocal(clean);
+      // Direct exact hits (Greetings, Exam Pattern, Syllabus, Chapter #, Exact KB, Full Forms, or strong all-token local match) return immediately
+      if (localRes && (localRes.isStrongLocal || localRes.confidence === undefined)) {
+        cccChatHistory.push({ sender: 'bot', html: localRes.html, noteChapter: localRes.noteChapter || null });
+        renderCccChat();
+        return;
+      }
+
+      // Otherwise run Live Web Search (and combine with partial local match if helpful)
+      const loadingIdx = cccChatHistory.length;
+      cccChatHistory.push({ sender: 'bot', html: `<span class="text-slate-500 italic">🔍 Live search ho raha hai...</span>` });
+      renderCccChat();
+
+      const liveRes = await fetchLiveWebAnswer(clean);
+      if (liveRes && localRes) {
+        cccChatHistory[loadingIdx] = {
+          sender: 'bot',
+          html: `${liveRes.html}<div class="mt-2.5 pt-2 border-t border-slate-200/70 dark:border-slate-700/70">${localRes.html}</div>`,
+          noteChapter: localRes.noteChapter || null
+        };
+      } else if (liveRes) {
+        cccChatHistory[loadingIdx] = { sender: 'bot', html: liveRes.html };
+      } else if (localRes) {
+        cccChatHistory[loadingIdx] = { sender: 'bot', html: localRes.html, noteChapter: localRes.noteChapter || null };
+      } else {
+        cccChatHistory[loadingIdx] = {
+          sender: 'bot',
+          html: `माफ़ कीजिए, मुझे "<strong>${escapeHtml(clean)}</strong>" का सटीक उत्तर नहीं मिला। कृपया इंटरनेट कनेक्शन जांचें या मुख्य शब्द लिखें — जैसे <em>RAM vs ROM, Python, ChatGPT, UPI, Cyber Security</em>।`
+        };
+      }
+      renderCccChat();
+    }
+
     function init() {
       state.history = loadJSON('lwa_mock_history', []);
       state.seenQids = loadJSON('lwa_seen_qids', []);
@@ -4779,7 +5351,7 @@
         history.pushState({ view: 'home', homeTab: 'full' }, '', '#main');
       } catch (e) {}
       window.addEventListener('popstate', (e) => {
-        const anyModalOpen = ['sideMenuDrawer', 'studentRegModal', 'helplineModal', 'confirmModal', 'devPinModal', 'devPanelModal', 'notifModal', 'shareModal']
+        const anyModalOpen = ['sideMenuDrawer', 'studentRegModal', 'helplineModal', 'confirmModal', 'devPinModal', 'devPanelModal', 'notifModal', 'shareModal', 'cccChatbotModal']
           .some(id => {
             const el = document.getElementById(id);
             return el && !el.classList.contains('hidden');
@@ -4819,6 +5391,46 @@
       });
       // Share Website button & modal
 
+
+      const cccFab = document.getElementById('cccChatbotFab');
+      if (cccFab) cccFab.addEventListener('click', openCccChatbot);
+      const drawerBotBtn = document.getElementById('drawerChatbotBtn');
+      if (drawerBotBtn) {
+        drawerBotBtn.addEventListener('click', () => {
+          closeSideMenu();
+          openCccChatbot();
+        });
+      }
+      const chatModalEl = document.getElementById('cccChatbotModal');
+      const chatCloseBtn = document.getElementById('cccChatCloseBtn');
+      if (chatCloseBtn && chatModalEl) {
+        chatCloseBtn.addEventListener('click', () => chatModalEl.classList.add('hidden'));
+        chatModalEl.addEventListener('click', (e) => {
+          if (e.target.id === 'cccChatbotModal') chatModalEl.classList.add('hidden');
+        });
+      }
+      const chatClearBtn = document.getElementById('cccChatClearBtn');
+      if (chatClearBtn) {
+        chatClearBtn.addEventListener('click', () => {
+          cccChatHistory = [CCC_BOT_WELCOME];
+          renderCccChat();
+        });
+      }
+      document.querySelectorAll('[data-bot-q]').forEach(btn => {
+        btn.addEventListener('click', () => submitCccBotQuery(btn.dataset.botQ));
+      });
+      const chatForm = document.getElementById('cccChatForm');
+      if (chatForm) {
+        chatForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('cccChatInput');
+          if (!inp) return;
+          const val = inp.value.trim();
+          if (!val) return;
+          inp.value = '';
+          submitCccBotQuery(val);
+        });
+      }
 
       const notesTopShareBtn = document.getElementById('notesTopShareBtn');
       if (notesTopShareBtn) {

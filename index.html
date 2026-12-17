@@ -1020,18 +1020,21 @@
         <div class="flex flex-col sm:flex-row gap-1.5">
           <input id="cccGeminiKeyInput" type="password" autocomplete="off" placeholder="Gemini API Key डालें (AIza...)" class="flex-1 px-2.5 py-1.5 rounded-xl text-xs bg-white dark:bg-slate-900 border border-indigo-200 dark:border-slate-600 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
           <select id="cccGeminiModelSelect" class="px-2 py-1.5 rounded-xl text-xs bg-white dark:bg-slate-900 border border-indigo-200 dark:border-slate-600 text-slate-700 dark:text-slate-200">
-            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
-            <option value="gemini-1.5-flash">gemini-1.5-flash</option>
+            <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
           </select>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex gap-1.5">
             <button id="cccGeminiSaveBtn" type="button" class="px-3 py-1 rounded-xl bg-indigo-600 text-white text-[11px] font-bold">सेव करें</button>
+            <button id="cccGeminiTestBtn" type="button" class="px-3 py-1 rounded-xl bg-emerald-600 text-white text-[11px] font-bold">🧪 टेस्ट करें</button>
             <button id="cccGeminiRemoveBtn" type="button" class="px-3 py-1 rounded-xl neu-btn text-[11px] font-bold text-rose-600 dark:text-rose-400">हटाएं</button>
           </div>
           <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-indigo-700 dark:text-indigo-300 underline">Get API Key ↗</a>
         </div>
-        <p class="text-[10px] text-slate-500 dark:text-slate-400">यह विकल्प केवल Developer PIN लॉग-इन के बाद ही दिखता है। कोई सामान्य यूज़र API Key नहीं देख या डाल सकता।</p>
+        <div id="cccGeminiTestResult" class="hidden text-[11px] px-2.5 py-1.5 rounded-xl font-medium"></div>
+        <p class="text-[10px] text-slate-500 dark:text-slate-400">नोट: की सेव करने के बाद <strong>🧪 टेस्ट करें</strong> दबाकर चेक करें। बॉट में किसी भी जवाब के नीचे <strong>✨ Gemini AI</strong> बटन से सीधा Gemini उत्तर मिलेगा।</p>
       </div>
       <div id="devPanelBody" class="p-5 overflow-y-auto flex-1 space-y-3">
         <!-- Populated by JS -->
@@ -1283,6 +1286,7 @@
           alltimePts: stu.alltimePts || 0,
           testsTaken: stu.testsTaken || 0,
           lastActive: stu.lastActive || '',
+          passwordHash: stu.passwordHash || '',
           color: stu.color || 'from-indigo-500 to-violet-600',
           avatar: stu.avatar || '',
           updatedAt: Date.now()
@@ -1597,6 +1601,11 @@
     }
 
     function switchView(viewName, historyMode = 'push') {
+      const isDevUrl = new URLSearchParams(window.location.search).get('dev') === 'anurag';
+      if (!isUserAuthenticated() && !isDevUrl && !state.isDeveloper) {
+        applyAuthGate();
+        return;
+      }
       const prevView = state.currentView;
       if (autoNextTimer) {
         clearTimeout(autoNextTimer);
@@ -3091,12 +3100,14 @@
           : '';
         bar.innerHTML = `
           <span class="flex items-center">${miniDp}<span>Active Candidate: <strong class="text-slate-800 dark:text-white">${escapeHtml(cur.name)}</strong></span></span>
-          <button id="switchStudentBtn" type="button" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Switch Student</button>
+          <span class="flex items-center gap-3"><button id="switchStudentBtn" type="button" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Switch Student</button><button id="authLogoutBtn" type="button" class="text-rose-600 dark:text-rose-400 font-semibold hover:underline">Logout</button></span>
         `;
         document.getElementById('switchStudentBtn').addEventListener('click', () => {
           state.sessionStudentReady = false;
           openStudentRegModal(null);
         });
+        const loBtn = document.getElementById('authLogoutBtn');
+        if (loBtn) loBtn.addEventListener('click', logoutAuthUser);
       } else {
         bar.innerHTML = '<span>No student registered yet. Start any test to enter your name &amp; join rankings.</span>';
       }
@@ -3599,6 +3610,32 @@
       showLiveNotifPopup(notifObj);
     }
 
+    function openConfirm(title, message, onConfirm) {
+      const modal = document.getElementById('confirmModal');
+      const titleEl = document.getElementById('modalTitle');
+      const msgEl = document.getElementById('modalMessage');
+      const cancelBtn = document.getElementById('modalCancelBtn');
+      const okBtn = document.getElementById('modalConfirmBtn');
+      if (!modal || !okBtn || !cancelBtn) {
+        if (typeof onConfirm === 'function') onConfirm();
+        return;
+      }
+      if (titleEl) titleEl.textContent = String(title || 'Confirm Action');
+      if (msgEl) msgEl.textContent = String(message || 'Are you sure?');
+      modal.classList.remove('hidden');
+
+      const close = () => {
+        modal.classList.add('hidden');
+        okBtn.onclick = null;
+        cancelBtn.onclick = null;
+      };
+      cancelBtn.onclick = close;
+      okBtn.onclick = () => {
+        close();
+        if (typeof onConfirm === 'function') onConfirm();
+      };
+    }
+
     function renderDevPanel() {
       const badge = document.getElementById('devCloudBadge');
       if (badge) {
@@ -3655,6 +3692,7 @@
                     <th class="px-3 py-2.5">Student ID</th>
                     <th class="px-3 py-2.5">Student Name</th>
                     <th class="px-3 py-2.5">Indian Mobile</th>
+                    <th class="px-3 py-2.5">Password Status</th>
                     <th class="px-3 py-2.5">All-Time Pts</th>
                     <th class="px-3 py-2.5">Tests</th>
                     <th class="px-3 py-2.5">Last Active</th>
@@ -3670,10 +3708,14 @@
                       <td class="px-3 py-2.5 font-mono text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(rk)}</td>
                       <td class="px-3 py-2.5 font-semibold text-slate-900 dark:text-white">${escapeHtml(s.name)}</td>
                       <td class="px-3 py-2.5 font-mono text-indigo-600 dark:text-indigo-400 font-semibold">+91 ${escapeHtml(s.mobile)}</td>
+                      <td class="px-3 py-2.5 text-[11px] font-semibold">${(s.passwordHash || (typeof loadAuthUsers === 'function' && loadAuthUsers()[String(s.mobile)])) ? '<span class="text-emerald-700 dark:text-emerald-400">🔒 Hash Saved</span>' : '<span class="text-slate-400">No Account</span>'}</td>
                       <td class="px-3 py-2.5 font-bold">${s.alltimePts || 0}</td>
                       <td class="px-3 py-2.5">${s.testsTaken || 0}</td>
                       <td class="px-3 py-2.5 text-xs text-slate-500">${escapeHtml(s.lastActive || '-')}</td>
-                      <td class="px-3 py-2.5 text-right">
+                      <td class="px-3 py-2.5 text-right whitespace-nowrap space-x-1">
+                        <button type="button" data-reset-pw-student="${escapeHtml(s.mobile)}" class="px-2 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors shadow-sm">
+                          Reset PW
+                        </button>
                         <button type="button" data-del-student="${escapeHtml(s.mobile)}" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-colors shadow-sm">
                           Delete ID
                         </button>
@@ -3724,6 +3766,38 @@
             });
           });
 
+          body.querySelectorAll('[data-reset-pw-student]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const mob = String(btn.dataset.resetPwStudent);
+              openConfirm(
+                'Reset User Password',
+                `क्या आप +91 ${mob} का पासवर्ड रीसेट करके "1234" सेट करना चाहते हैं? (बाद में यूज़र नया पासवर्ड बना सकता है)`,
+                async () => {
+                  const newHash = await hashAuthPassword('1234');
+                  if (typeof loadAuthUsers === 'function' && typeof saveAuthUsers === 'function') {
+                    const users = loadAuthUsers();
+                    const stu = state.students.find(s => String(s.mobile) === mob);
+                    users[mob] = {
+                      name: (users[mob] && users[mob].name) || (stu && stu.name) || 'Student',
+                      mobile: mob,
+                      passwordHash: newHash,
+                      updatedAt: Date.now()
+                    };
+                    saveAuthUsers(users);
+                  }
+                  const stu = state.students.find(s => String(s.mobile) === mob);
+                  if (stu) {
+                    stu.passwordHash = newHash;
+                    saveJSON('lwa_students', state.students);
+                    if (typeof syncStudentToCloud === 'function') syncStudentToCloud(stu);
+                  }
+                  showToast(`+91 ${mob} का पासवर्ड "1234" पर रीसेट हो गया ✓`);
+                  renderDevPanel();
+                }
+              );
+            });
+          });
+
           body.querySelectorAll('[data-del-student]').forEach(btn => {
             btn.addEventListener('click', () => {
               const mob = btn.dataset.delStudent;
@@ -3736,8 +3810,21 @@
                   const mobStr = String(mob);
                   state.students = state.students.filter(st => String(st.mobile) !== mobStr);
                   saveJSON('lwa_students', state.students);
+                  if (typeof loadAuthUsers === 'function' && typeof saveAuthUsers === 'function') {
+                    const usersMap = loadAuthUsers();
+                    if (usersMap[mobStr]) {
+                      delete usersMap[mobStr];
+                      saveAuthUsers(usersMap);
+                    }
+                  }
                   const rKey = getPublicRankKey(mobStr);
                   state.publicRanks = state.publicRanks.filter(pr => String(pr.rankKey) !== String(rKey));
+                  try {
+                    const curAuth = JSON.parse(localStorage.getItem('lwa_auth_session') || 'null');
+                    if (curAuth && String(curAuth.mobile) === mobStr) {
+                      localStorage.removeItem('lwa_auth_session');
+                    }
+                  } catch (e) {}
                   if (state.currentStudentMobile && String(state.currentStudentMobile) === mobStr) {
                     state.currentStudentMobile = null;
                     state.sessionStudentReady = false;
@@ -5912,11 +5999,15 @@
 
     function getGeminiConfig() {
       let apiKey = '';
-      let model = 'gemini-2.0-flash';
+      let model = 'gemini-3.8-flash';
       try {
         apiKey = (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
         const savedModel = (localStorage.getItem(GEMINI_MODEL_STORAGE) || '').trim();
-        if (savedModel === 'gemini-2.0-flash' || savedModel === 'gemini-1.5-flash') model = savedModel;
+        if (['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'].includes(savedModel)) {
+          model = savedModel;
+        } else if (savedModel) {
+          localStorage.setItem(GEMINI_MODEL_STORAGE, 'gemini-3.8-flash');
+        }
       } catch (e) {}
       return { apiKey, model };
     }
@@ -5924,7 +6015,7 @@
     function saveGeminiConfig(apiKey, model) {
       try {
         localStorage.setItem(GEMINI_KEY_STORAGE, String(apiKey || '').trim());
-        localStorage.setItem(GEMINI_MODEL_STORAGE, String(model || 'gemini-2.0-flash').trim());
+        localStorage.setItem(GEMINI_MODEL_STORAGE, String(model || 'gemini-3.8-flash').trim());
       } catch (e) {}
     }
 
@@ -5947,33 +6038,49 @@
       }
     }
 
-    async function fetchGeminiAnswer(rawQuery) {
-      const { apiKey, model } = getGeminiConfig();
-      if (!apiKey) return null;
+    async function callGeminiModel(apiKey, model, userText) {
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
       const systemPrompt = 'You are LearnWithAnurag CCC Doubt Bot. Answer strictly about the asked Computer/IT/CCC/Banking/Cyber Security/AI topic in clear, concise, easy Hindi + key English technical terms (no fluff). Use **bold** for key terms and short bullet points where helpful.';
+      const resp = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: 'user', parts: [{ text: String(userText || '').trim() }] }],
+          generationConfig: { temperature: 0.3, maxOutputTokens: 500 }
+        })
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) {
+        const msg = (data && data.error && data.error.message) ? data.error.message : `HTTP ${resp.status}`;
+        return { status: resp.status, error: msg };
+      }
+      const text = data && data.candidates && data.candidates[0] && data.candidates[0].content && Array.isArray(data.candidates[0].content.parts)
+        ? data.candidates[0].content.parts.map(p => p.text || '').join('').trim()
+        : '';
+      if (!text) return { status: resp.status, error: 'Empty response from Gemini API' };
+      return { status: resp.status, text, model };
+    }
+
+    async function fetchGeminiAnswer(rawQuery, overrideKey = '', overrideModel = '') {
+      const cfg = getGeminiConfig();
+      const apiKey = (overrideKey || cfg.apiKey || '').trim();
+      const model = (overrideModel || cfg.model || 'gemini-3.8-flash').trim();
+      if (!apiKey) return null;
       try {
-        const resp = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemPrompt }] },
-            contents: [{ role: 'user', parts: [{ text: String(rawQuery || '').trim() }] }],
-            generationConfig: { temperature: 0.3, maxOutputTokens: 500 }
-          })
-        });
-        const data = await resp.json();
-        if (!resp.ok) {
-          const msg = (data && data.error && data.error.message) ? data.error.message : `HTTP ${resp.status}`;
-          return { error: msg };
+        let res = await callGeminiModel(apiKey, model, rawQuery);
+        if (res.error && (res.status === 404 || /not found|deprecated|no longer available/i.test(res.error))) {
+          for (const fallbackModel of ['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite']) {
+            if (fallbackModel === model) continue;
+            const retry = await callGeminiModel(apiKey, fallbackModel, rawQuery);
+            if (!retry.error) { res = retry; break; }
+          }
         }
-        const text = data && data.candidates && data.candidates[0] && data.candidates[0].content && Array.isArray(data.candidates[0].content.parts)
-          ? data.candidates[0].content.parts.map(p => p.text || '').join('').trim()
-          : '';
-        if (!text) return { error: 'Empty response from Gemini API' };
-        const formatted = formatBotText(text).replace(/\n/g, '<br/>');
+        if (res.error) return { error: res.error };
+        const formatted = formatBotText(res.text).replace(/\n/g, '<br/>');
         return {
-          html: `<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 mb-1.5">✨ Google Gemini (${escapeHtml(model)})</div><div class="text-xs leading-relaxed">${formatted}</div>`
+          model: res.model,
+          html: `<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 mb-1.5">✨ Google Gemini (${escapeHtml(res.model)})</div><div class="text-xs leading-relaxed">${formatted}</div>`
         };
       } catch (e) {
         return { error: (e && e.message) ? e.message : 'Network error' };
@@ -6042,7 +6149,7 @@
         if (forceGemini && gemRes && gemRes.error) {
           cccChatHistory[loadingIdx] = {
             sender: 'bot',
-            html: `<strong>⚠️ Google Gemini API Error:</strong> ${escapeHtml(gemRes.error)}<br/><span class="text-[11px] opacity-80">कृपया <strong>✨ AI</strong> बटन खोलकर अपनी API Key दोबारा जांचें।</span>`
+            html: `<strong>⚠️ Google Gemini API Error:</strong> ${escapeHtml(gemRes.error)}<br/><span class="text-[11px] opacity-80">कृपया <strong>Developer Panel (?dev=anurag)</strong> में अपनी API Key व Model जांचें।</span>`
           };
           renderCccChat();
           return;
@@ -6068,15 +6175,221 @@
       renderCccChat();
     }
 
+    // === MANDATORY PERSISTENT MOBILE + PASSWORD AUTH GATE ===
+    const AUTH_USERS_KEY = 'lwa_auth_users';
+    const AUTH_SESSION_KEY = 'lwa_auth_session';
+
+    function loadAuthUsers() {
+      try { return JSON.parse(localStorage.getItem(AUTH_USERS_KEY) || '{}') || {}; } catch (e) { return {}; }
+    }
+    function saveAuthUsers(map) {
+      try { localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(map || {})); } catch (e) {}
+    }
+    function getAuthSession() {
+      try {
+        const s = JSON.parse(localStorage.getItem(AUTH_SESSION_KEY) || 'null');
+        return (s && s.mobile && s.name) ? s : null;
+      } catch (e) { return null; }
+    }
+    function isUserAuthenticated() {
+      return Boolean(getAuthSession());
+    }
+    async function hashAuthPassword(pw) {
+      const str = 'lwa_salt_v1:' + String(pw || '');
+      try {
+        if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (e) {}
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'fb_' + (h >>> 0).toString(16);
+    }
+
+    function applyAuthGate() {
+      const modal = document.getElementById('authGateModal');
+      if (!modal) return;
+      const isDevUrl = new URLSearchParams(window.location.search).get('dev') === 'anurag';
+      if (isUserAuthenticated() || isDevUrl) {
+        modal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      } else {
+        modal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      }
+    }
+
+    function completeAuthSignIn(nameVal, mobileVal, passwordHashVal = '') {
+      const session = {
+        mobile: String(mobileVal),
+        name: String(nameVal),
+        signedInAt: Date.now()
+      };
+      try { localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session)); } catch (e) {}
+      state.currentStudentMobile = String(mobileVal);
+      state.sessionStudentReady = true;
+      let existing = state.students.find(s => String(s.mobile) === String(mobileVal));
+      if (existing) {
+        existing.name = nameVal;
+        if (passwordHashVal) existing.passwordHash = passwordHashVal;
+        existing.lastActive = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      } else {
+        const { dayKey, monthKey } = getDateKeys();
+        existing = {
+          id: Date.now(),
+          name: nameVal,
+          mobile: String(mobileVal),
+          passwordHash: passwordHashVal || '',
+          avatar: '',
+          dailyPts: 0,
+          monthlyPts: 0,
+          alltimePts: 0,
+          testsTaken: 0,
+          lastDay: dayKey,
+          lastMonth: monthKey,
+          lastActive: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+          color: AVATAR_COLORS[state.students.length % AVATAR_COLORS.length]
+        };
+        state.students.push(existing);
+      }
+      saveJSON('lwa_students', state.students);
+      saveJSON('lwa_current_mobile', state.currentStudentMobile);
+      saveJSON('lwa_current_student', existing);
+      if (typeof syncStudentToCloud === 'function') syncStudentToCloud(existing);
+      renderActiveStudentBar();
+      renderLeaderboard();
+      applyAuthGate();
+      if (typeof showToast === 'function') showToast(`स्वागत है, ${nameVal}! ✓`);
+    }
+
+    function logoutAuthUser() {
+      try { localStorage.removeItem(AUTH_SESSION_KEY); } catch (e) {}
+      state.sessionStudentReady = false;
+      applyAuthGate();
+      if (typeof showToast === 'function') showToast('आप लॉग-आउट हो गए हैं।');
+    }
+
+    function setupAuthGateListeners() {
+      const tabLogin = document.getElementById('authTabLogin');
+      const tabSignup = document.getElementById('authTabSignup');
+      const loginForm = document.getElementById('authLoginForm');
+      const signupForm = document.getElementById('authSignupForm');
+      const loginErr = document.getElementById('authLoginError');
+      const signupErr = document.getElementById('authSignupError');
+      if (!loginForm || !signupForm) return;
+
+      const setAuthTab = (mode) => {
+        const isLogin = mode === 'login';
+        loginForm.classList.toggle('hidden', !isLogin);
+        signupForm.classList.toggle('hidden', isLogin);
+        if (loginErr) loginErr.classList.add('hidden');
+        if (signupErr) signupErr.classList.add('hidden');
+        if (tabLogin) {
+          tabLogin.className = 'py-2 rounded-xl text-xs sm:text-sm font-extrabold transition ' + (isLogin ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300');
+        }
+        if (tabSignup) {
+          tabSignup.className = 'py-2 rounded-xl text-xs sm:text-sm font-extrabold transition ' + (!isLogin ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300');
+        }
+      };
+
+      if (tabLogin) tabLogin.addEventListener('click', () => setAuthTab('login'));
+      if (tabSignup) tabSignup.addEventListener('click', () => setAuthTab('signup'));
+
+      document.querySelectorAll('[data-toggle-pw]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const inp = document.getElementById(btn.dataset.togglePw);
+          if (!inp) return;
+          const isPw = inp.type === 'password';
+          inp.type = isPw ? 'text' : 'password';
+          btn.textContent = isPw ? 'Hide' : 'Show';
+        });
+      });
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const mob = normalizeIndianMobile(document.getElementById('authLoginMobile').value);
+        const pw = document.getElementById('authLoginPassword').value;
+        if (!mob) {
+          loginErr.textContent = 'कृपया सही 10-अंकों का मोबाइल नंबर दर्ज करें।';
+          loginErr.classList.remove('hidden');
+          return;
+        }
+        const users = loadAuthUsers();
+        const user = users[mob];
+        if (!user) {
+          loginErr.textContent = 'यह मोबाइल नंबर रजिस्टर्ड नहीं है। कृपया पहले "New Account" बनाएँ।';
+          loginErr.classList.remove('hidden');
+          return;
+        }
+        const hash = await hashAuthPassword(pw);
+        if (user.passwordHash !== hash) {
+          loginErr.textContent = 'गलत पासवर्ड! कृपया सही पासवर्ड दर्ज करें।';
+          loginErr.classList.remove('hidden');
+          return;
+        }
+        loginErr.classList.add('hidden');
+        completeAuthSignIn(user.name, mob, user.passwordHash);
+      });
+
+      signupForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById('authSignupName').value.trim();
+        const mob = normalizeIndianMobile(document.getElementById('authSignupMobile').value);
+        const pw = document.getElementById('authSignupPassword').value;
+        const confirmPw = document.getElementById('authSignupConfirm').value;
+        if (nameVal.length < 2) {
+          signupErr.textContent = 'कृपया पूरा नाम लिखें (कम से कम 2 अक्षर)।';
+          signupErr.classList.remove('hidden');
+          return;
+        }
+        if (!mob) {
+          signupErr.textContent = 'कृपया सही 10-अंकों का मोबाइल नंबर दर्ज करें।';
+          signupErr.classList.remove('hidden');
+          return;
+        }
+        if (!pw || pw.length < 4) {
+          signupErr.textContent = 'पासवर्ड कम से कम 4 अक्षरों का होना चाहिए।';
+          signupErr.classList.remove('hidden');
+          return;
+        }
+        if (pw !== confirmPw) {
+          signupErr.textContent = 'दोनों पासवर्ड एक जैसे नहीं हैं।';
+          signupErr.classList.remove('hidden');
+          return;
+        }
+        const users = loadAuthUsers();
+        if (users[mob]) {
+          signupErr.textContent = 'यह मोबाइल नंबर पहले से रजिस्टर्ड है। कृपया "Sign In" से लॉग-इन करें।';
+          signupErr.classList.remove('hidden');
+          return;
+        }
+        const hash = await hashAuthPassword(pw);
+        users[mob] = { name: nameVal, mobile: mob, passwordHash: hash, createdAt: Date.now() };
+        saveAuthUsers(users);
+        signupErr.classList.add('hidden');
+        completeAuthSignIn(nameVal, mob, hash);
+      });
+    }
+
     function init() {
       state.history = loadJSON('lwa_mock_history', []);
       state.seenQids = loadJSON('lwa_seen_qids', []);
       state.students = loadJSON('lwa_students', []);
       state.reports = loadJSON('lwa_dev_reports', []);
       state.currentStudentMobile = loadJSON('lwa_current_mobile', null);
-      if (getCurrentStudent()) {
+      const savedAuth = getAuthSession();
+      if (savedAuth) {
+        state.currentStudentMobile = String(savedAuth.mobile);
+        state.sessionStudentReady = true;
+      } else if (getCurrentStudent()) {
         state.sessionStudentReady = true;
       }
+      setupAuthGateListeners();
+      applyAuthGate();
 
       function syncThemeUI() {
         const isDark = document.documentElement.classList.contains('dark');
@@ -6635,13 +6948,40 @@
       const gemKeyInput = document.getElementById('cccGeminiKeyInput');
       const gemModelSel = document.getElementById('cccGeminiModelSelect');
       const gemSaveBtn = document.getElementById('cccGeminiSaveBtn');
+      const gemTestBtn = document.getElementById('cccGeminiTestBtn');
+      const gemTestResult = document.getElementById('cccGeminiTestResult');
       const gemRemoveBtn = document.getElementById('cccGeminiRemoveBtn');
+      if (gemTestBtn && gemKeyInput && gemTestResult) {
+        gemTestBtn.addEventListener('click', async () => {
+          if (!state.isDeveloper) return;
+          const k = gemKeyInput.value.trim() || getGeminiConfig().apiKey;
+          const m = gemModelSel ? gemModelSel.value : 'gemini-3.8-flash';
+          if (!k) {
+            gemTestResult.className = 'text-[11px] px-2.5 py-1.5 rounded-xl font-medium bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300';
+            gemTestResult.textContent = '⚠️ पहले अपनी Google Gemini API Key पेस्ट करें।';
+            return;
+          }
+          gemTestResult.className = 'text-[11px] px-2.5 py-1.5 rounded-xl font-medium bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200';
+          gemTestResult.textContent = '⏳ Google Gemini API कनेक्शन टेस्ट हो रहा है...';
+          const res = await fetchGeminiAnswer('Reply only: Connected OK', k, m);
+          if (res && res.html) {
+            saveGeminiConfig(k, res.model || m);
+            syncGeminiStatusUI();
+            if (gemModelSel && res.model) gemModelSel.value = res.model;
+            gemTestResult.className = 'text-[11px] px-2.5 py-1.5 rounded-xl font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300';
+            gemTestResult.textContent = `✅ सफल! Key काम कर रही है (Model: ${res.model || m})।`;
+          } else {
+            gemTestResult.className = 'text-[11px] px-2.5 py-1.5 rounded-xl font-medium bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300';
+            gemTestResult.textContent = `❌ Error: ${(res && res.error) ? res.error : 'Unknown error'}`;
+          }
+        });
+      }
       syncGeminiStatusUI();
       if (gemSaveBtn && gemKeyInput) {
         gemSaveBtn.addEventListener('click', () => {
           if (!state.isDeveloper) return;
           const k = gemKeyInput.value.trim();
-          const m = gemModelSel ? gemModelSel.value : 'gemini-2.0-flash';
+          const m = gemModelSel ? gemModelSel.value : 'gemini-3.8-flash';
           if (!k) {
             if (typeof showToast === 'function') showToast('कृपया पहले valid Gemini API Key दर्ज करें।');
             return;
@@ -6890,5 +7230,65 @@
       }
     })();
   </script>
+
+  <!-- Mandatory Full-Screen Mobile + Password Sign-In / Sign-Up Gate -->
+  <div id="authGateModal" class="hidden fixed inset-0 z-[100] bg-slate-100/95 dark:bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-md neu-card rounded-3xl p-6 sm:p-8 space-y-5">
+      <div class="text-center space-y-1.5">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center shadow-lg text-2xl font-extrabold">L</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">LearnWith<span class="text-indigo-600 dark:text-indigo-400">Anurag</span></h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Mock Tests और Chapter Notes एक्सेस करने के लिए एक बार साइन-इन करें — इसके बाद दोबारा लॉग-इन नहीं माँगेगा।</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl neu-inset-sm">
+        <button id="authTabLogin" type="button" class="py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-indigo-600 text-white shadow-sm">Sign In (लॉग-इन)</button>
+        <button id="authTabSignup" type="button" class="py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-slate-600 dark:text-slate-300">New Account</button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="authLoginForm" class="space-y-3.5">
+        <div class="space-y-1">
+          <label for="authLoginMobile" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Mobile Number (10 अंक)</label>
+          <input id="authLoginMobile" type="tel" inputmode="numeric" maxlength="10" required placeholder="e.g. 9876543210" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+        </div>
+        <div class="space-y-1">
+          <label for="authLoginPassword" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Password</label>
+          <div class="relative">
+            <input id="authLoginPassword" type="password" required placeholder="अपना पासवर्ड दर्ज करें" class="w-full px-3.5 py-2.5 pr-16 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+            <button type="button" data-toggle-pw="authLoginPassword" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-indigo-600 dark:text-indigo-400">Show</button>
+          </div>
+        </div>
+        <div id="authLoginError" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 px-3 py-2 rounded-xl"></div>
+        <button type="submit" class="w-full py-3 rounded-2xl neu-btn-primary text-sm font-extrabold">Sign In करें →</button>
+        <p class="text-[11px] text-center text-slate-500 dark:text-slate-400">पहली बार आए हैं? ऊपर <strong>New Account</strong> पर क्लिक करके खाता बनाएँ।</p>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="authSignupForm" class="hidden space-y-3.5">
+        <div class="space-y-1">
+          <label for="authSignupName" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Full Name (पूरा नाम)</label>
+          <input id="authSignupName" type="text" required minlength="2" placeholder="अपना पूरा नाम लिखें" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+        </div>
+        <div class="space-y-1">
+          <label for="authSignupMobile" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Mobile Number (10 अंक)</label>
+          <input id="authSignupMobile" type="tel" inputmode="numeric" maxlength="10" required placeholder="e.g. 9876543210" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+        </div>
+        <div class="space-y-1">
+          <label for="authSignupPassword" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Password (कम से कम 4 अक्षर)</label>
+          <div class="relative">
+            <input id="authSignupPassword" type="password" required minlength="4" placeholder="नया पासवर्ड बनाएँ" class="w-full px-3.5 py-2.5 pr-16 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+            <button type="button" data-toggle-pw="authSignupPassword" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-indigo-600 dark:text-indigo-400">Show</button>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <label for="authSignupConfirm" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Confirm Password</label>
+          <input id="authSignupConfirm" type="password" required minlength="4" placeholder="पासवर्ड दोबारा लिखें" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+        </div>
+        <div id="authSignupError" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 px-3 py-2 rounded-xl"></div>
+        <button type="submit" class="w-full py-3 rounded-2xl neu-btn-primary text-sm font-extrabold">Account बनाएँ &amp; Start करें →</button>
+      </form>
+    </div>
+  </div>
+
 </body>
 </html>

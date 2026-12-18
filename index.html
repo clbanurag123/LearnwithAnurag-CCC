@@ -466,159 +466,56 @@
 
       <!-- RANKING SYSTEM / LEADERBOARD -->
       <section id="leaderboardSection" class="pt-4">
-        <div class="neu-card rounded-[2rem] p-4 sm:p-7 space-y-5">
-          <!-- Professional Neumorphic Header -->
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div class="flex items-center gap-3.5 min-w-0">
-              <div class="w-12 h-12 rounded-2xl neu-btn-primary flex items-center justify-center shrink-0">
-                <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+        <div class="neu-card rounded-3xl p-5 sm:p-7">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Leaderboard</h2>
+                <span id="lbTotalCountBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold neu-inset-sm text-indigo-600 dark:text-indigo-400">0 Students</span>
               </div>
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight truncate">Ranking &amp; Performance Dashboard</h2>
-                  <span id="lbTotalCountBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold neu-inset-sm text-indigo-600 dark:text-indigo-400 shrink-0">0 Students</span>
-                </div>
-                <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">Har sahi answer par +1 pt • Daily rank har 24 ghante (12:00 AM) par auto-reset</p>
-              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Earn +1 point for every correct answer</p>
             </div>
-
-            <!-- 3-Way Neumorphic Segmented Control: Daily 24h | All-Time | My Graph -->
-            <div class="flex flex-wrap items-center gap-2 self-start lg:self-auto">
-              <div class="inline-flex items-center gap-1 p-1.5 rounded-2xl neu-inset">
-                <button type="button" data-lb="daily" class="lb-tab px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 text-slate-600 dark:text-slate-300 cursor-pointer">
-                  <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-                  <span>Daily (24h)</span>
-                </button>
-                <button type="button" data-lb="alltime" class="lb-tab px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 neu-btn-primary text-white cursor-pointer">
-                  <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
-                  <span>All-Time</span>
-                </button>
-                <button id="lbMyGraphBtn" type="button" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400 cursor-pointer">
-                  <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
-                  <span>My Graph</span>
-                </button>
-              </div>
+            <div class="inline-flex items-center gap-1 p-1 rounded-2xl neu-inset self-start sm:self-auto">
+              <button type="button" data-lb="alltime" class="lb-tab px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition neu-btn-primary text-white cursor-pointer">All-Time</button>
+              <button type="button" data-lb="daily" class="lb-tab px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition text-slate-600 dark:text-slate-300 cursor-pointer">Daily</button>
             </div>
-          </div>
-
-          <!-- 4 Tactile Neumorphic KPI Dashboard Cards -->
-          <div id="lbDashboardKpis" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-            <div class="neu-card-sm rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <div id="lbKpiRankLabel" class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">All-Time Rank</div>
-                <div id="lbKpiRankVal" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">--</div>
-                <div id="lbKpiRankSub" class="text-[10px] font-semibold text-indigo-600 dark:text-indigo-400 truncate mt-0.5">Start test to rank</div>
-              </div>
-              <div class="w-10 h-10 rounded-xl neu-inset-sm flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0">
-                <i data-lucide="award" class="w-5 h-5"></i>
-              </div>
-            </div>
-
-            <div class="neu-card-sm rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-2">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Today (24h) Pts</div>
-                  <div id="lbKpiDailyPts" class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-0.5">0</div>
-                </div>
-                <div class="w-9 h-9 rounded-xl neu-inset-sm flex items-center justify-center text-amber-500 shrink-0">
-                  <i data-lucide="zap" class="w-4 h-4"></i>
-                </div>
-              </div>
-              <div class="space-y-1">
-                <div class="w-full h-2 rounded-full neu-inset-sm overflow-hidden">
-                  <div id="lbKpiDailyBar" class="h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-500 transition-all duration-500" style="width: 4%"></div>
-                </div>
-                <div id="lbKpiDailyGoalText" class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Goal: 0 / 50 pts</div>
-              </div>
-            </div>
-
-            <div class="neu-card-sm rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Avg Accuracy</div>
-                <div id="lbKpiAvgAcc" class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">0%</div>
-                <div id="lbKpiBestSub" class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 truncate mt-0.5">Best: 0% • 0 Tests</div>
-              </div>
-              <div class="relative w-12 h-12 shrink-0 flex items-center justify-center">
-                <svg viewBox="0 0 44 44" class="w-12 h-12 -rotate-90">
-                  <circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="4.5" />
-                  <circle id="lbKpiAccRing" cx="22" cy="22" r="18" fill="none" stroke="#10b981" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1" class="transition-all duration-500" />
-                </svg>
-                <span id="lbKpiRingLabel" class="absolute text-[9px] font-extrabold text-emerald-700 dark:text-emerald-300">0%</span>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Personal Progress Graph Dashboard Panel (Toggle via My Graph) -->
-          <div id="lbGraphPanel" class="hidden rounded-3xl neu-inset p-4 sm:p-6 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                  <span class="w-7 h-7 rounded-lg neu-card-sm flex items-center justify-center text-indigo-600 dark:text-indigo-400 text-sm">📈</span>
-                  <span>My Performance Analytics Graph</span>
-                </h3>
-                <p id="lbGraphSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Apne mock tests ki accuracy aur daily points ka trend dekhein</p>
-              </div>
-              <div class="flex items-center gap-2">
-                <div class="inline-flex items-center gap-1 p-1 rounded-xl neu-card-sm">
-                  <button id="lbGraphModeAcc" type="button" data-gmode="accuracy" class="lb-graph-mode px-3 py-1.5 rounded-lg text-[11px] font-extrabold neu-btn-primary text-white transition cursor-pointer">Accuracy %</button>
-                  <button id="lbGraphModePts" type="button" data-gmode="points" class="lb-graph-mode px-3 py-1.5 rounded-lg text-[11px] font-extrabold text-slate-600 dark:text-slate-300 transition cursor-pointer">Points</button>
-                </div>
-                <button id="lbGraphCloseBtn" type="button" class="w-8 h-8 rounded-xl neu-btn flex items-center justify-center text-slate-500 dark:text-slate-300 cursor-pointer" title="Close Graph" aria-label="Close Graph">
-                  <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-              </div>
-            </div>
-
-            <div id="lbGraphKpis" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
-
-            <div id="lbGraphCanvasWrap" class="rounded-2xl neu-card-sm p-3 sm:p-5 overflow-x-auto">
-              <!-- Responsive SVG graph populated by JS -->
-            </div>
-
-            <div id="lbGraphTooltipBar" class="hidden px-3.5 py-2.5 rounded-xl neu-card-sm text-[11px] sm:text-xs font-semibold text-slate-700 dark:text-slate-200 flex flex-wrap items-center justify-between gap-2"></div>
-
-            <div id="lbGraphHistoryList" class="space-y-2"></div>
           </div>
 
           <!-- Your Rank Summary Strip -->
-          <div id="lbMyRankCard" class="hidden rounded-2xl neu-inset p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+          <div id="lbMyRankCard" class="hidden mb-5 rounded-2xl neu-inset p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
             <!-- Populated by JS -->
           </div>
 
-          <!-- Leaderboard Content Container (Hidden only if user wants full focus? Keep visible below Graph so both work together seamlessly!) -->
-          <div id="lbRankBoardWrap" class="space-y-4">
-            <!-- Top 3 Podium -->
-            <div id="lbPodium" class="grid grid-cols-3 gap-2.5 sm:gap-4 items-end max-w-2xl mx-auto pt-2 pb-4">
-              <!-- Populated by JS -->
-            </div>
-
-            <!-- Search & Filter Bar -->
-            <div class="flex items-center justify-between gap-2.5">
-              <div class="relative flex-1 max-w-xs">
-                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                <input id="lbSearchInput" type="text" placeholder="Search player name..." class="w-full pl-9 pr-3 py-2 text-xs rounded-xl neu-inset text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-              </div>
-              <button id="lbShowAllBtn" type="button" class="hidden px-3.5 py-2 rounded-xl neu-btn text-xs font-extrabold text-indigo-600 dark:text-indigo-400 shrink-0 cursor-pointer">
-                Show All
-              </button>
-            </div>
-
-            <!-- Column Header -->
-            <div class="grid grid-cols-12 text-[11px] uppercase tracking-wider font-extrabold text-slate-500 dark:text-slate-400 px-4">
-              <div class="col-span-2">Rank</div>
-              <div class="col-span-6">Player</div>
-              <div class="col-span-4 text-right">Points</div>
-            </div>
-
-            <!-- Rank 4+ List -->
-            <div id="lbList" class="space-y-3">
-              <!-- Populated by JS -->
-            </div>
+          <!-- Top 3 Podium -->
+          <div id="lbPodium" class="grid grid-cols-3 gap-2.5 sm:gap-4 items-end max-w-2xl mx-auto pt-3 pb-6">
+            <!-- Populated by JS -->
           </div>
 
-          <!-- Active Student & Footer -->
-          <div class="pt-3 border-t border-slate-200/70 dark:border-slate-700/60 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <!-- Search & Filter Bar -->
+          <div class="flex items-center justify-between gap-2.5 mb-3">
+            <div class="relative flex-1 max-w-xs">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="lbSearchInput" type="text" placeholder="Search player name..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl neu-inset text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <button id="lbShowAllBtn" type="button" class="hidden px-3 py-1.5 rounded-xl neu-btn text-xs font-bold text-indigo-600 dark:text-indigo-400 shrink-0 cursor-pointer">
+              Show All
+            </button>
+          </div>
+
+          <!-- Column Header -->
+          <div class="grid grid-cols-12 text-[11px] uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 px-4 pb-2">
+            <div class="col-span-2">Rank</div>
+            <div class="col-span-6">Player</div>
+            <div class="col-span-4 text-right">Points</div>
+          </div>
+
+          <!-- Rank 4+ List -->
+          <div id="lbList" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Active Student Footer -->
+          <div class="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
             <div id="activeStudentBar" class="flex items-center gap-2">
               <span>No student active yet. Start a test to join rankings.</span>
             </div>
@@ -1479,9 +1376,7 @@
       homeTab: 'full',
       activeNoteChapter: 1,       // 'full' | 'chapter'
       testMode: 'exam',      // 'exam' | 'practice'
-      lbTab: 'alltime',      // Live All-Time or Daily (24h Reset) Ranking
-      lbGraphOpen: false,
-      lbGraphMode: 'accuracy', // 'accuracy' | 'points'
+      lbTab: 'alltime',      // All-Time or Daily Ranking
       activeTest: null,
       currentIndex: 0,
       answers: {},
@@ -3161,289 +3056,7 @@
       return { dayKey, monthKey };
     }
 
-    function updateLeaderboardStatusUI() {
-      // Auto-reset runs silently each day via getDateKeys()
-    }
-
-    function updateDashboardKpis(ranked, myIdx) {
-      try {
-        const cur = getCurrentStudent();
-        const { dayKey } = getDateKeys();
-        const dailyPtsNow = cur && cur.lastDay === dayKey ? (Number(cur.dailyPts) || 0) : 0;
-        const historyArr = Array.isArray(state.history) ? state.history : [];
-        const totalTests = historyArr.length;
-        const avgAcc = totalTests > 0
-          ? Math.round(historyArr.reduce((sum, h) => sum + (Number(h.accuracy) || 0), 0) / totalTests)
-          : 0;
-        const bestAcc = totalTests > 0
-          ? Math.max(...historyArr.map(h => Number(h.accuracy) || 0))
-          : 0;
-
-        const rLabel = document.getElementById('lbKpiRankLabel');
-        const rVal = document.getElementById('lbKpiRankVal');
-        const rSub = document.getElementById('lbKpiRankSub');
-        if (rLabel) rLabel.textContent = state.lbTab === 'daily' ? 'Daily Rank (24h)' : 'All-Time Rank';
-        if (rVal) rVal.textContent = myIdx !== -1 ? `#${myIdx + 1}` : '--';
-        if (rSub) {
-          if (myIdx !== -1) {
-            const me = ranked[myIdx];
-            if (myIdx === 0 && me.pts > 0) rSub.textContent = 'Leader #1 🏆';
-            else if (me.pts === 0) rSub.textContent = '0 pts today';
-            else {
-              const ahead = ranked[myIdx - 1];
-              const diff = ahead ? Math.max(1, (ahead.pts - me.pts) + 1) : 1;
-              rSub.textContent = `${diff} pt${diff > 1 ? 's' : ''} to #${myIdx}`;
-            }
-          } else {
-            rSub.textContent = 'Give a test to rank';
-          }
-        }
-
-        const dPts = document.getElementById('lbKpiDailyPts');
-        const dBar = document.getElementById('lbKpiDailyBar');
-        const dGoal = document.getElementById('lbKpiDailyGoalText');
-        const goalTarget = 50;
-        const pctGoal = Math.min(100, Math.max(dailyPtsNow > 0 ? 6 : 0, Math.round((dailyPtsNow / goalTarget) * 100)));
-        if (dPts) dPts.textContent = String(dailyPtsNow);
-        if (dBar) dBar.style.width = `${pctGoal}%`;
-        if (dGoal) dGoal.textContent = `Goal: ${dailyPtsNow} / ${goalTarget} pts (${Math.min(100, Math.round((dailyPtsNow / goalTarget) * 100))}%)`;
-
-        const avgEl = document.getElementById('lbKpiAvgAcc');
-        const bestEl = document.getElementById('lbKpiBestSub');
-        const ringEl = document.getElementById('lbKpiAccRing');
-        const ringLabel = document.getElementById('lbKpiRingLabel');
-        const circ = 113.1;
-        if (avgEl) avgEl.textContent = `${avgAcc}%`;
-        if (bestEl) bestEl.textContent = `Best: ${bestAcc}% • ${totalTests} Test${totalTests === 1 ? '' : 's'}`;
-        if (ringEl) ringEl.style.strokeDashoffset = String((circ * (1 - avgAcc / 100)).toFixed(1));
-        if (ringLabel) ringLabel.textContent = `${avgAcc}%`;
-      } catch (e) {}
-    }
-
-    function renderMyProgressGraph() {
-      const panel = document.getElementById('lbGraphPanel');
-      if (!panel) return;
-      panel.classList.toggle('hidden', !state.lbGraphOpen);
-
-      const gBtn = document.getElementById('lbMyGraphBtn');
-      if (gBtn) {
-        gBtn.classList.toggle('neu-btn-primary', state.lbGraphOpen);
-        gBtn.classList.toggle('text-white', state.lbGraphOpen);
-        gBtn.classList.toggle('text-indigo-600', !state.lbGraphOpen);
-        gBtn.classList.toggle('dark:text-indigo-400', !state.lbGraphOpen);
-      }
-      if (!state.lbGraphOpen) return;
-
-      document.querySelectorAll('.lb-graph-mode').forEach(b => {
-        const active = b.dataset.gmode === state.lbGraphMode;
-        b.classList.toggle('neu-btn-primary', active);
-        b.classList.toggle('text-white', active);
-        b.classList.toggle('text-slate-600', !active);
-        b.classList.toggle('dark:text-slate-300', !active);
-      });
-
-      const cur = getCurrentStudent();
-      const { dayKey } = getDateKeys();
-      const dailyPtsNow = cur && cur.lastDay === dayKey ? (Number(cur.dailyPts) || 0) : 0;
-      const allTimePtsNow = cur ? (Number(cur.alltimePts) || 0) : 0;
-      const historyArr = Array.isArray(state.history) ? state.history : [];
-      const historyList = historyArr.slice(0, 12).reverse();
-      const totalTests = historyArr.length;
-      const avgAcc = totalTests > 0
-        ? Math.round(historyArr.reduce((sum, h) => sum + (Number(h.accuracy) || 0), 0) / totalTests)
-        : 0;
-      const bestAcc = totalTests > 0
-        ? Math.max(...historyArr.map(h => Number(h.accuracy) || 0))
-        : 0;
-
-      const sub = document.getElementById('lbGraphSubtitle');
-      if (sub) {
-        sub.textContent = cur
-          ? `${cur.name} • Last ${historyList.length} test${historyList.length === 1 ? '' : 's'} ka detailed performance trend`
-          : 'Apne mock tests ki accuracy aur daily points ka trend dekhein';
-      }
-
-      const kpisEl = document.getElementById('lbGraphKpis');
-      if (kpisEl) {
-        kpisEl.innerHTML = `
-          <div class="rounded-2xl neu-card-sm p-3 text-center">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tests Given</div>
-            <div class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">${totalTests}</div>
-          </div>
-          <div class="rounded-2xl neu-card-sm p-3 text-center">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Avg / Best</div>
-            <div class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">${avgAcc}% <span class="text-xs text-slate-400">/ ${bestAcc}%</span></div>
-          </div>
-          <div class="rounded-2xl neu-card-sm p-3 text-center">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Today Pts (24h)</div>
-            <div class="text-lg font-extrabold text-amber-600 dark:text-amber-400 mt-0.5">+${dailyPtsNow}</div>
-          </div>
-          <div class="rounded-2xl neu-card-sm p-3 text-center">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">All-Time Pts</div>
-            <div class="text-lg font-extrabold text-indigo-600 dark:text-indigo-400 mt-0.5">${allTimePtsNow}</div>
-          </div>
-        `;
-      }
-
-      const wrap = document.getElementById('lbGraphCanvasWrap');
-      const tipBar = document.getElementById('lbGraphTooltipBar');
-      const listEl = document.getElementById('lbGraphHistoryList');
-      if (tipBar) tipBar.classList.add('hidden');
-      if (!wrap) return;
-
-      if (historyList.length === 0) {
-        wrap.innerHTML = `
-          <div class="text-center py-8 px-4 space-y-3">
-            <div class="w-14 h-14 mx-auto rounded-2xl neu-inset-sm flex items-center justify-center text-2xl">📊</div>
-            <p class="text-sm font-extrabold text-slate-800 dark:text-slate-100">Abhi koi test data nahi hai!</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">Pehla Mock Test ya Chapter Test dete hi aapka live Accuracy Curve, Points Bar Chart aur Test History yahan auto-ban jayega.</p>
-          </div>
-        `;
-        if (listEl) listEl.innerHTML = '';
-        return;
-      }
-
-      const isAcc = state.lbGraphMode === 'accuracy';
-      const W = 640, H = 240;
-      const padL = 44, padR = 22, padT = 30, padB = 40;
-      const plotW = W - padL - padR;
-      const plotH = H - padT - padB;
-      const values = historyList.map(h => isAcc ? Math.min(100, Math.max(0, Number(h.accuracy) || 0)) : Math.max(0, Number(h.pointsEarned ?? h.correct) || 0));
-      const maxVal = isAcc ? 100 : Math.max(10, Math.ceil((Math.max(...values, 1) * 1.2) / 5) * 5);
-      const yTicks = isAcc ? [0, 25, 50, 75, 100] : [0, Math.round(maxVal * 0.25), Math.round(maxVal * 0.5), Math.round(maxVal * 0.75), maxVal];
-      const count = historyList.length;
-
-      const gridLines = yTicks.map(v => {
-        const y = padT + plotH - (v / maxVal) * plotH;
-        return `
-          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="4 4" />
-          <text x="${padL - 9}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="currentColor" fill-opacity="0.6" font-weight="700">${isAcc ? v + '%' : v}</text>
-        `;
-      }).join('');
-
-      let chartBody = '';
-      if (isAcc) {
-        const pts = historyList.map((h, i) => {
-          const x = count === 1 ? padL + plotW / 2 : padL + (i / (count - 1)) * plotW;
-          const y = padT + plotH - (values[i] / maxVal) * plotH;
-          return { x, y, val: values[i], h, idx: i };
-        });
-        let linePath = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
-        for (let i = 1; i < pts.length; i++) {
-          const prev = pts[i - 1], curr = pts[i];
-          const cx = ((prev.x + curr.x) / 2).toFixed(1);
-          linePath += ` C ${cx} ${prev.y.toFixed(1)}, ${cx} ${curr.y.toFixed(1)}, ${curr.x.toFixed(1)} ${curr.y.toFixed(1)}`;
-        }
-        const areaPath = pts.length > 1
-          ? `${linePath} L ${pts[pts.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${pts[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`
-          : '';
-        chartBody = `
-          <defs>
-            <linearGradient id="lwaAccGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#6366f1" stop-opacity="0.42" />
-              <stop offset="100%" stop-color="#6366f1" stop-opacity="0.02" />
-            </linearGradient>
-          </defs>
-          ${areaPath ? `<path d="${areaPath}" fill="url(#lwaAccGrad)" />` : ''}
-          ${pts.length > 1 ? `<path d="${linePath}" fill="none" stroke="#5b52f0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />` : ''}
-          ${pts.map(p => `
-            <g class="lwa-graph-pt cursor-pointer" data-gidx="${p.idx}">
-              <title>${escapeHtml(p.h.testTitle || 'Mock Test')} (${escapeHtml(p.h.date || '')}): ${p.val}% • ${p.h.correct}/${p.h.total}</title>
-              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="14" fill="transparent" />
-              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6" fill="#5b52f0" stroke="#ffffff" stroke-width="2.5" />
-              <text x="${p.x.toFixed(1)}" y="${(p.y - 12).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#4f46e5" font-weight="800">${p.val}%</text>
-              <text x="${p.x.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity="0.65" font-weight="700">T${p.idx + 1}</text>
-            </g>
-          `).join('')}
-        `;
-      } else {
-        const slotW = plotW / count;
-        const barW = Math.min(36, Math.max(14, slotW * 0.56));
-        chartBody = `
-          <defs>
-            <linearGradient id="lwaPtsGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.98" />
-              <stop offset="100%" stop-color="#10b981" stop-opacity="0.88" />
-            </linearGradient>
-          </defs>
-          ${historyList.map((h, i) => {
-            const val = values[i];
-            const barH = Math.max(4, (val / maxVal) * plotH);
-            const cx = padL + i * slotW + slotW / 2;
-            const x = cx - barW / 2;
-            const y = padT + plotH - barH;
-            return `
-              <g class="lwa-graph-pt cursor-pointer" data-gidx="${i}">
-                <title>${escapeHtml(h.testTitle || 'Mock Test')} (${escapeHtml(h.date || '')}): +${val} pts • ${h.accuracy}%</title>
-                <rect x="${x.toFixed(1)}" y="${padT}" width="${barW.toFixed(1)}" height="${plotH}" rx="8" fill="currentColor" fill-opacity="0.06" />
-                <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="8" fill="url(#lwaPtsGrad)" />
-                <text x="${cx.toFixed(1)}" y="${(y - 7).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#d97706" font-weight="800">+${val}</text>
-                <text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity="0.65" font-weight="700">T${i + 1}</text>
-              </g>
-            `;
-          }).join('')}
-        `;
-      }
-
-      wrap.innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[320px] h-auto text-slate-700 dark:text-slate-200" role="img" aria-label="Student Progress Graph">
-          ${gridLines}
-          <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="currentColor" stroke-opacity="0.22" />
-          ${chartBody}
-        </svg>
-        <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[10px] font-semibold text-slate-500 dark:text-slate-400">
-          <span>Purana Test (T1) → Naya Test (T${historyList.length})</span>
-          <span>Kisi bhi point/bar par click karke details dekhein</span>
-        </div>
-      `;
-
-      const showTip = (idx) => {
-        const item = historyList[idx];
-        if (!item || !tipBar) return;
-        tipBar.classList.remove('hidden');
-        tipBar.innerHTML = `
-          <span class="truncate"><strong class="text-indigo-600 dark:text-indigo-400">T${idx + 1}:</strong> ${escapeHtml(item.testTitle || 'Mock Test')} <span class="text-slate-400">(${escapeHtml(item.date || '')})</span></span>
-          <span class="shrink-0 font-extrabold text-emerald-600 dark:text-emerald-400">${item.correct}/${item.total} • ${item.accuracy}% • +${item.pointsEarned ?? item.correct} pts</span>
-        `;
-      };
-
-      wrap.querySelectorAll('.lwa-graph-pt').forEach(el => {
-        el.addEventListener('click', () => showTip(Number(el.dataset.gidx)));
-      });
-
-      if (listEl) {
-        const recent = historyList.slice(-5).reverse();
-        listEl.innerHTML = `
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1 pt-1">Recent Tests Breakdown</div>
-          ${recent.map((item) => {
-            const origIdx = historyList.indexOf(item);
-            const acc = Math.min(100, Math.max(0, Number(item.accuracy) || 0));
-            return `
-              <button type="button" class="lwa-graph-row w-full text-left neu-card-sm rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3 cursor-pointer hover:brightness-[0.98] transition" data-gidx="${origIdx}">
-                <div class="min-w-0 flex-1">
-                  <div class="text-xs font-extrabold text-slate-800 dark:text-white truncate">${escapeHtml(item.testTitle || 'Mock Test')}</div>
-                  <div class="flex items-center gap-2 mt-1">
-                    <div class="flex-1 max-w-[140px] h-1.5 rounded-full neu-inset-sm overflow-hidden">
-                      <div class="h-full rounded-full ${acc >= 70 ? 'bg-emerald-500' : acc >= 45 ? 'bg-amber-500' : 'bg-rose-500'}" style="width:${Math.max(4, acc)}%"></div>
-                    </div>
-                    <span class="text-[10px] font-semibold text-slate-400">${escapeHtml(item.date || '')}</span>
-                  </div>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <span class="px-2 py-0.5 rounded-lg neu-inset-sm text-[11px] font-extrabold text-indigo-600 dark:text-indigo-400">${acc}%</span>
-                  <span class="px-2 py-0.5 rounded-lg neu-inset-sm text-[11px] font-extrabold text-amber-600 dark:text-amber-400">+${item.pointsEarned ?? item.correct}</span>
-                </div>
-              </button>
-            `;
-          }).join('')}
-        `;
-        listEl.querySelectorAll('.lwa-graph-row').forEach(btn => {
-          btn.addEventListener('click', () => showTip(Number(btn.dataset.gidx)));
-        });
-      }
-    }
-
-        function getStudentPtsForTab(s, tab) {
+    function getStudentPtsForTab(s, tab) {
       const { dayKey, monthKey } = getDateKeys();
       if (tab === 'daily') return s.lastDay === dayKey ? (s.dailyPts || 0) : 0;
       if (tab === 'monthly') return s.lastMonth === monthKey ? (s.monthlyPts || 0) : 0;
@@ -3494,15 +3107,13 @@
 
     function renderLeaderboard() {
       document.querySelectorAll('.lb-tab').forEach(btn => {
-        const active = btn.dataset.lb === state.lbTab && !state.lbGraphOpen;
+        const active = btn.dataset.lb === state.lbTab;
         btn.classList.toggle('neu-btn-primary', active);
         btn.classList.toggle('text-white', active);
         btn.classList.toggle('text-slate-600', !active);
         btn.classList.toggle('dark:text-slate-300', !active);
       });
 
-      updateLeaderboardStatusUI();
-      renderMyProgressGraph();
       renderActiveStudentBar();
 
       // Strictly NO mobile numbers in public leaderboard — only Name, DP & Points
@@ -3525,7 +3136,6 @@
 
       const myRankCard = document.getElementById('lbMyRankCard');
       const myIdx = ranked.findIndex(p => p.isYou);
-      updateDashboardKpis(ranked, myIdx);
       if (myRankCard) {
         if (myIdx !== -1) {
           const me = ranked[myIdx];
@@ -3547,11 +3157,8 @@
                 <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">${gapText}</div>
               </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" id="lbMyRankGraphJump" class="px-2.5 py-1.5 rounded-xl neu-btn text-[11px] font-extrabold text-indigo-600 dark:text-indigo-400">📊 Graph</button>
-              <div class="px-3 py-1.5 rounded-xl neu-card-sm text-xs font-extrabold text-indigo-600 dark:text-indigo-400">
-                ${me.pts} pts
-              </div>
+            <div class="px-3 py-1.5 rounded-xl neu-card-sm text-xs font-extrabold text-indigo-600 dark:text-indigo-400 shrink-0">
+              ${me.pts} pts
             </div>
           `;
 
@@ -6688,43 +6295,19 @@
         });
       }
 
-      // Leaderboard Dashboard: Delegated click handling (100% reliable across re-renders)
+      // Leaderboard Tabs (All-Time & Daily) & Show All
       const lbSectionEl = document.getElementById('leaderboardSection');
       if (lbSectionEl) {
         lbSectionEl.addEventListener('click', (e) => {
           const tabBtn = e.target.closest('.lb-tab');
           if (tabBtn && tabBtn.dataset.lb) {
             state.lbTab = tabBtn.dataset.lb;
-            state.lbGraphOpen = false;
             renderLeaderboard();
-            return;
-          }
-          if (e.target.closest('#lbMyGraphBtn')) {
-            state.lbGraphOpen = !state.lbGraphOpen;
-            renderLeaderboard();
-            return;
-          }
-          if (e.target.closest('#lbGraphCloseBtn')) {
-            state.lbGraphOpen = false;
-            renderLeaderboard();
-            return;
-          }
-          const gModeBtn = e.target.closest('.lb-graph-mode');
-          if (gModeBtn && gModeBtn.dataset.gmode) {
-            state.lbGraphMode = gModeBtn.dataset.gmode;
-            renderMyProgressGraph();
             return;
           }
           if (e.target.closest('#lbShowAllBtn')) {
             state.lbShowAll = !state.lbShowAll;
             renderLeaderboard();
-            return;
-          }
-          if (e.target.closest('#lbMyRankGraphJump')) {
-            state.lbGraphOpen = true;
-            renderLeaderboard();
-            const gp = document.getElementById('lbGraphPanel');
-            if (gp) gp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }
         });
       }

@@ -466,110 +466,162 @@
 
       <!-- RANKING SYSTEM / LEADERBOARD -->
       <section id="leaderboardSection" class="pt-4">
-        <div class="neu-card rounded-3xl p-5 sm:p-7">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
-            <div>
-              <div class="flex flex-wrap items-center gap-2.5">
-                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Leaderboard</h2>
-                <span id="lbTotalCountBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold neu-inset-sm text-indigo-600 dark:text-indigo-400">0 Students</span>
+        <div class="neu-card rounded-[2rem] p-4 sm:p-7 space-y-5">
+          <!-- Professional Neumorphic Header -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-12 h-12 rounded-2xl neu-btn-primary flex items-center justify-center shrink-0">
+                <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
               </div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Earn +1 point for every correct answer • Daily rank har 24 ghante me reset hota hai</p>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight truncate">Ranking &amp; Performance Dashboard</h2>
+                  <span id="lbTotalCountBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold neu-inset-sm text-indigo-600 dark:text-indigo-400 shrink-0">0 Students</span>
+                </div>
+                <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">Har sahi answer par +1 pt • Daily rank har 24 ghante (12:00 AM) par auto-reset</p>
+              </div>
             </div>
+
+            <!-- 3-Way Neumorphic Segmented Control: Daily 24h | All-Time | My Graph -->
             <div class="flex flex-wrap items-center gap-2 self-start lg:self-auto">
-              <div id="lbModeStatusPill" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full neu-inset-sm text-emerald-700 dark:text-emerald-300 text-[11px] sm:text-xs font-bold">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span id="lbModeStatusText">All-Time Live Ranking</span>
+              <div class="inline-flex items-center gap-1 p-1.5 rounded-2xl neu-inset">
+                <button type="button" data-lb="daily" class="lb-tab px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 text-slate-600 dark:text-slate-300 cursor-pointer">
+                  <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                  <span>Daily (24h)</span>
+                </button>
+                <button type="button" data-lb="alltime" class="lb-tab px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 neu-btn-primary text-white cursor-pointer">
+                  <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
+                  <span>All-Time</span>
+                </button>
+                <button id="lbMyGraphBtn" type="button" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400 cursor-pointer">
+                  <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+                  <span>My Graph</span>
+                </button>
               </div>
-              <button id="lbMyGraphBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full neu-btn text-xs font-extrabold text-indigo-600 dark:text-indigo-400 transition">
-                <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
-                <span>My Graph</span>
-              </button>
             </div>
           </div>
 
-          <!-- Daily (24h Reset) vs All-Time Switcher -->
-          <div class="flex flex-wrap items-center justify-between gap-2.5 mb-5">
-            <div class="inline-flex items-center gap-1.5 p-1.5 rounded-2xl neu-inset">
-              <button type="button" data-lb="daily" class="lb-tab px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
-                <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-                <span>Daily (24h)</span>
-              </button>
-              <button type="button" data-lb="alltime" class="lb-tab px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 bg-indigo-600 text-white">
-                <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
-                <span>All-Time</span>
-              </button>
+          <!-- 4 Tactile Neumorphic KPI Dashboard Cards -->
+          <div id="lbDashboardKpis" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+            <div class="neu-card-sm rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div id="lbKpiRankLabel" class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">All-Time Rank</div>
+                <div id="lbKpiRankVal" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">--</div>
+                <div id="lbKpiRankSub" class="text-[10px] font-semibold text-indigo-600 dark:text-indigo-400 truncate mt-0.5">Start test to rank</div>
+              </div>
+              <div class="w-10 h-10 rounded-xl neu-inset-sm flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </div>
             </div>
-            <div id="lbDailyResetBadge" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl neu-inset-sm text-[11px] font-bold text-amber-700 dark:text-amber-300">
-              <i data-lucide="refresh-cw" class="w-3 h-3"></i>
-              <span id="lbDailyResetText">Resets in --h --m</span>
+
+            <div class="neu-card-sm rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Today (24h) Pts</div>
+                  <div id="lbKpiDailyPts" class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-0.5">0</div>
+                </div>
+                <div class="w-9 h-9 rounded-xl neu-inset-sm flex items-center justify-center text-amber-500 shrink-0">
+                  <i data-lucide="zap" class="w-4 h-4"></i>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <div class="w-full h-2 rounded-full neu-inset-sm overflow-hidden">
+                  <div id="lbKpiDailyBar" class="h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-500 transition-all duration-500" style="width: 4%"></div>
+                </div>
+                <div id="lbKpiDailyGoalText" class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Goal: 0 / 50 pts</div>
+              </div>
             </div>
+
+            <div class="neu-card-sm rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Avg Accuracy</div>
+                <div id="lbKpiAvgAcc" class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">0%</div>
+                <div id="lbKpiBestSub" class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 truncate mt-0.5">Best: 0% • 0 Tests</div>
+              </div>
+              <div class="relative w-12 h-12 shrink-0 flex items-center justify-center">
+                <svg viewBox="0 0 44 44" class="w-12 h-12 -rotate-90">
+                  <circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="4.5" />
+                  <circle id="lbKpiAccRing" cx="22" cy="22" r="18" fill="none" stroke="#10b981" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1" class="transition-all duration-500" />
+                </svg>
+                <span id="lbKpiRingLabel" class="absolute text-[9px] font-extrabold text-emerald-700 dark:text-emerald-300">0%</span>
+              </div>
+            </div>
+
           </div>
 
-          <!-- Personal Progress Graph Panel (Toggle via My Graph) -->
-          <div id="lbGraphPanel" class="hidden mb-5 rounded-2xl neu-inset p-4 sm:p-5 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <!-- Personal Progress Graph Dashboard Panel (Toggle via My Graph) -->
+          <div id="lbGraphPanel" class="hidden rounded-3xl neu-inset p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                  <span>📊 Mera Progress Graph</span>
+                  <span class="w-7 h-7 rounded-lg neu-card-sm flex items-center justify-center text-indigo-600 dark:text-indigo-400 text-sm">📈</span>
+                  <span>My Performance Analytics Graph</span>
                 </h3>
-                <p id="lbGraphSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400">Apne mock tests ki accuracy aur daily points ka trend dekhein</p>
+                <p id="lbGraphSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Apne mock tests ki accuracy aur daily points ka trend dekhein</p>
               </div>
               <div class="flex items-center gap-2">
                 <div class="inline-flex items-center gap-1 p-1 rounded-xl neu-card-sm">
-                  <button id="lbGraphModeAcc" type="button" data-gmode="accuracy" class="lb-graph-mode px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-600 text-white transition">Accuracy %</button>
-                  <button id="lbGraphModePts" type="button" data-gmode="points" class="lb-graph-mode px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 dark:text-slate-300 transition">Points</button>
+                  <button id="lbGraphModeAcc" type="button" data-gmode="accuracy" class="lb-graph-mode px-3 py-1.5 rounded-lg text-[11px] font-extrabold neu-btn-primary text-white transition cursor-pointer">Accuracy %</button>
+                  <button id="lbGraphModePts" type="button" data-gmode="points" class="lb-graph-mode px-3 py-1.5 rounded-lg text-[11px] font-extrabold text-slate-600 dark:text-slate-300 transition cursor-pointer">Points</button>
                 </div>
-                <button id="lbGraphCloseBtn" type="button" class="w-8 h-8 rounded-xl neu-btn flex items-center justify-center text-slate-500 dark:text-slate-300" title="Close Graph" aria-label="Close Graph">
+                <button id="lbGraphCloseBtn" type="button" class="w-8 h-8 rounded-xl neu-btn flex items-center justify-center text-slate-500 dark:text-slate-300 cursor-pointer" title="Close Graph" aria-label="Close Graph">
                   <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
               </div>
             </div>
+
             <div id="lbGraphKpis" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
-            <div id="lbGraphCanvasWrap" class="rounded-2xl neu-card-sm p-3 sm:p-4 overflow-x-auto">
+
+            <div id="lbGraphCanvasWrap" class="rounded-2xl neu-card-sm p-3 sm:p-5 overflow-x-auto">
               <!-- Responsive SVG graph populated by JS -->
             </div>
-            <div id="lbGraphTooltipBar" class="hidden px-3 py-2 rounded-xl neu-inset-sm text-[11px] font-semibold text-slate-700 dark:text-slate-200 flex flex-wrap items-center justify-between gap-2"></div>
+
+            <div id="lbGraphTooltipBar" class="hidden px-3.5 py-2.5 rounded-xl neu-card-sm text-[11px] sm:text-xs font-semibold text-slate-700 dark:text-slate-200 flex flex-wrap items-center justify-between gap-2"></div>
+
+            <div id="lbGraphHistoryList" class="space-y-2"></div>
           </div>
 
           <!-- Your Rank Summary Strip -->
-          <div id="lbMyRankCard" class="hidden mb-5 rounded-2xl neu-inset p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+          <div id="lbMyRankCard" class="hidden rounded-2xl neu-inset p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
             <!-- Populated by JS -->
           </div>
 
-          <!-- Top 3 Podium -->
-          <div id="lbPodium" class="grid grid-cols-3 gap-2.5 sm:gap-4 items-end max-w-2xl mx-auto pt-3 pb-6">
-            <!-- Populated by JS -->
-          </div>
-
-          <!-- Search & Filter Bar -->
-          <div class="flex items-center justify-between gap-2.5 mb-3">
-            <div class="relative flex-1 max-w-xs">
-              <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-              <input id="lbSearchInput" type="text" placeholder="Search player name..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl neu-inset text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <!-- Leaderboard Content Container (Hidden only if user wants full focus? Keep visible below Graph so both work together seamlessly!) -->
+          <div id="lbRankBoardWrap" class="space-y-4">
+            <!-- Top 3 Podium -->
+            <div id="lbPodium" class="grid grid-cols-3 gap-2.5 sm:gap-4 items-end max-w-2xl mx-auto pt-2 pb-4">
+              <!-- Populated by JS -->
             </div>
-            <button id="lbShowAllBtn" type="button" class="hidden px-3 py-1.5 rounded-xl neu-btn text-xs font-bold text-indigo-600 dark:text-indigo-400 shrink-0">
-              Show All
-            </button>
+
+            <!-- Search & Filter Bar -->
+            <div class="flex items-center justify-between gap-2.5">
+              <div class="relative flex-1 max-w-xs">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="lbSearchInput" type="text" placeholder="Search player name..." class="w-full pl-9 pr-3 py-2 text-xs rounded-xl neu-inset text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <button id="lbShowAllBtn" type="button" class="hidden px-3.5 py-2 rounded-xl neu-btn text-xs font-extrabold text-indigo-600 dark:text-indigo-400 shrink-0 cursor-pointer">
+                Show All
+              </button>
+            </div>
+
+            <!-- Column Header -->
+            <div class="grid grid-cols-12 text-[11px] uppercase tracking-wider font-extrabold text-slate-500 dark:text-slate-400 px-4">
+              <div class="col-span-2">Rank</div>
+              <div class="col-span-6">Player</div>
+              <div class="col-span-4 text-right">Points</div>
+            </div>
+
+            <!-- Rank 4+ List -->
+            <div id="lbList" class="space-y-3">
+              <!-- Populated by JS -->
+            </div>
           </div>
 
-          <!-- Column Header -->
-          <div class="grid grid-cols-12 text-[11px] uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 px-4 pb-2">
-            <div class="col-span-2">Rank</div>
-            <div class="col-span-6">Player</div>
-            <div class="col-span-4 text-right">Points</div>
-          </div>
-
-          <!-- Rank 4+ List -->
-          <div id="lbList" class="space-y-3">
-            <!-- Populated by JS -->
-          </div>
-
-          <!-- Active Student & Developer-Only Lock Footer -->
-          <div class="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <!-- Active Student & Footer -->
+          <div class="pt-3 border-t border-slate-200/70 dark:border-slate-700/60 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
             <div id="activeStudentBar" class="flex items-center gap-2">
               <span>No student active yet. Start a test to join rankings.</span>
             </div>
-
           </div>
         </div>
       </section>
@@ -1653,11 +1705,6 @@
     }
 
     function switchView(viewName, historyMode = 'push') {
-      const isDevUrl = new URLSearchParams(window.location.search).get('dev') === 'anurag';
-      if (!isUserAuthenticated() && !isDevUrl && !state.isDeveloper) {
-        applyAuthGate();
-        return;
-      }
       const prevView = state.currentView;
       if (autoNextTimer) {
         clearTimeout(autoNextTimer);
@@ -3114,66 +3161,82 @@
       return { dayKey, monthKey };
     }
 
-    let _lbCountdownTimer = null;
-
-    function getDailyResetCountdownText() {
-      const now = new Date();
-      const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
-      const diffMs = Math.max(0, nextMidnight.getTime() - now.getTime());
-      const hrs = Math.floor(diffMs / 3600000);
-      const mins = Math.floor((diffMs % 3600000) / 60000);
-      return `${hrs}h ${String(mins).padStart(2, '0')}m`;
+    function updateLeaderboardStatusUI() {
+      // Auto-reset runs silently each day via getDateKeys()
     }
 
-    function updateLeaderboardStatusUI() {
-      const statusText = document.getElementById('lbModeStatusText');
-      const statusPill = document.getElementById('lbModeStatusPill');
-      const resetBadge = document.getElementById('lbDailyResetBadge');
-      const resetText = document.getElementById('lbDailyResetText');
-      const countdown = getDailyResetCountdownText();
-      if (state.lbTab === 'daily') {
-        if (statusText) statusText.textContent = 'Daily Rank (24h)';
-        if (statusPill) {
-          statusPill.classList.remove('text-emerald-700', 'dark:text-emerald-300');
-          statusPill.classList.add('text-amber-700', 'dark:text-amber-300');
-        }
-        if (resetBadge) resetBadge.classList.remove('hidden');
-        if (resetText) resetText.textContent = `Resets in ${countdown}`;
-      } else {
-        if (statusText) statusText.textContent = 'All-Time Live Ranking';
-        if (statusPill) {
-          statusPill.classList.add('text-emerald-700', 'dark:text-emerald-300');
-          statusPill.classList.remove('text-amber-700', 'dark:text-amber-300');
-        }
-        if (resetBadge) resetBadge.classList.add('hidden');
-      }
-      if (!_lbCountdownTimer) {
-        _lbCountdownTimer = setInterval(() => {
-          if (state.lbTab === 'daily') {
-            const rt = document.getElementById('lbDailyResetText');
-            if (rt) rt.textContent = `Resets in ${getDailyResetCountdownText()}`;
+    function updateDashboardKpis(ranked, myIdx) {
+      try {
+        const cur = getCurrentStudent();
+        const { dayKey } = getDateKeys();
+        const dailyPtsNow = cur && cur.lastDay === dayKey ? (Number(cur.dailyPts) || 0) : 0;
+        const historyArr = Array.isArray(state.history) ? state.history : [];
+        const totalTests = historyArr.length;
+        const avgAcc = totalTests > 0
+          ? Math.round(historyArr.reduce((sum, h) => sum + (Number(h.accuracy) || 0), 0) / totalTests)
+          : 0;
+        const bestAcc = totalTests > 0
+          ? Math.max(...historyArr.map(h => Number(h.accuracy) || 0))
+          : 0;
+
+        const rLabel = document.getElementById('lbKpiRankLabel');
+        const rVal = document.getElementById('lbKpiRankVal');
+        const rSub = document.getElementById('lbKpiRankSub');
+        if (rLabel) rLabel.textContent = state.lbTab === 'daily' ? 'Daily Rank (24h)' : 'All-Time Rank';
+        if (rVal) rVal.textContent = myIdx !== -1 ? `#${myIdx + 1}` : '--';
+        if (rSub) {
+          if (myIdx !== -1) {
+            const me = ranked[myIdx];
+            if (myIdx === 0 && me.pts > 0) rSub.textContent = 'Leader #1 🏆';
+            else if (me.pts === 0) rSub.textContent = '0 pts today';
+            else {
+              const ahead = ranked[myIdx - 1];
+              const diff = ahead ? Math.max(1, (ahead.pts - me.pts) + 1) : 1;
+              rSub.textContent = `${diff} pt${diff > 1 ? 's' : ''} to #${myIdx}`;
+            }
+          } else {
+            rSub.textContent = 'Give a test to rank';
           }
-        }, 60000);
-      }
+        }
+
+        const dPts = document.getElementById('lbKpiDailyPts');
+        const dBar = document.getElementById('lbKpiDailyBar');
+        const dGoal = document.getElementById('lbKpiDailyGoalText');
+        const goalTarget = 50;
+        const pctGoal = Math.min(100, Math.max(dailyPtsNow > 0 ? 6 : 0, Math.round((dailyPtsNow / goalTarget) * 100)));
+        if (dPts) dPts.textContent = String(dailyPtsNow);
+        if (dBar) dBar.style.width = `${pctGoal}%`;
+        if (dGoal) dGoal.textContent = `Goal: ${dailyPtsNow} / ${goalTarget} pts (${Math.min(100, Math.round((dailyPtsNow / goalTarget) * 100))}%)`;
+
+        const avgEl = document.getElementById('lbKpiAvgAcc');
+        const bestEl = document.getElementById('lbKpiBestSub');
+        const ringEl = document.getElementById('lbKpiAccRing');
+        const ringLabel = document.getElementById('lbKpiRingLabel');
+        const circ = 113.1;
+        if (avgEl) avgEl.textContent = `${avgAcc}%`;
+        if (bestEl) bestEl.textContent = `Best: ${bestAcc}% • ${totalTests} Test${totalTests === 1 ? '' : 's'}`;
+        if (ringEl) ringEl.style.strokeDashoffset = String((circ * (1 - avgAcc / 100)).toFixed(1));
+        if (ringLabel) ringLabel.textContent = `${avgAcc}%`;
+      } catch (e) {}
     }
 
     function renderMyProgressGraph() {
       const panel = document.getElementById('lbGraphPanel');
       if (!panel) return;
       panel.classList.toggle('hidden', !state.lbGraphOpen);
-      const btn = document.getElementById('lbMyGraphBtn');
-      if (btn) {
-        btn.classList.toggle('neu-btn-primary', state.lbGraphOpen);
-        btn.classList.toggle('neu-btn', !state.lbGraphOpen);
-        btn.classList.toggle('text-white', state.lbGraphOpen);
-        btn.classList.toggle('text-indigo-600', !state.lbGraphOpen);
-        btn.classList.toggle('dark:text-indigo-400', !state.lbGraphOpen);
+
+      const gBtn = document.getElementById('lbMyGraphBtn');
+      if (gBtn) {
+        gBtn.classList.toggle('neu-btn-primary', state.lbGraphOpen);
+        gBtn.classList.toggle('text-white', state.lbGraphOpen);
+        gBtn.classList.toggle('text-indigo-600', !state.lbGraphOpen);
+        gBtn.classList.toggle('dark:text-indigo-400', !state.lbGraphOpen);
       }
       if (!state.lbGraphOpen) return;
 
       document.querySelectorAll('.lb-graph-mode').forEach(b => {
         const active = b.dataset.gmode === state.lbGraphMode;
-        b.classList.toggle('bg-indigo-600', active);
+        b.classList.toggle('neu-btn-primary', active);
         b.classList.toggle('text-white', active);
         b.classList.toggle('text-slate-600', !active);
         b.classList.toggle('dark:text-slate-300', !active);
@@ -3181,68 +3244,72 @@
 
       const cur = getCurrentStudent();
       const { dayKey } = getDateKeys();
-      const dailyPtsNow = cur && cur.lastDay === dayKey ? (cur.dailyPts || 0) : 0;
-      const historyList = Array.isArray(state.history) ? state.history.slice(0, 12).reverse() : [];
-      const totalTests = Array.isArray(state.history) ? state.history.length : 0;
+      const dailyPtsNow = cur && cur.lastDay === dayKey ? (Number(cur.dailyPts) || 0) : 0;
+      const allTimePtsNow = cur ? (Number(cur.alltimePts) || 0) : 0;
+      const historyArr = Array.isArray(state.history) ? state.history : [];
+      const historyList = historyArr.slice(0, 12).reverse();
+      const totalTests = historyArr.length;
       const avgAcc = totalTests > 0
-        ? Math.round(state.history.reduce((sum, h) => sum + (Number(h.accuracy) || 0), 0) / totalTests)
+        ? Math.round(historyArr.reduce((sum, h) => sum + (Number(h.accuracy) || 0), 0) / totalTests)
         : 0;
       const bestAcc = totalTests > 0
-        ? Math.max(...state.history.map(h => Number(h.accuracy) || 0))
+        ? Math.max(...historyArr.map(h => Number(h.accuracy) || 0))
         : 0;
 
       const sub = document.getElementById('lbGraphSubtitle');
       if (sub) {
         sub.textContent = cur
-          ? `${cur.name} • Last ${historyList.length} test${historyList.length === 1 ? '' : 's'} ka performance trend`
+          ? `${cur.name} • Last ${historyList.length} test${historyList.length === 1 ? '' : 's'} ka detailed performance trend`
           : 'Apne mock tests ki accuracy aur daily points ka trend dekhein';
       }
 
       const kpisEl = document.getElementById('lbGraphKpis');
       if (kpisEl) {
         kpisEl.innerHTML = `
-          <div class="rounded-xl neu-card-sm p-2.5 text-center">
-            <div class="text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">Tests</div>
-            <div class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">${totalTests}</div>
+          <div class="rounded-2xl neu-card-sm p-3 text-center">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tests Given</div>
+            <div class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">${totalTests}</div>
           </div>
-          <div class="rounded-xl neu-card-sm p-2.5 text-center">
-            <div class="text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">Avg Accuracy</div>
-            <div class="text-base sm:text-lg font-extrabold text-indigo-600 dark:text-indigo-400">${avgAcc}%</div>
+          <div class="rounded-2xl neu-card-sm p-3 text-center">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Avg / Best</div>
+            <div class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">${avgAcc}% <span class="text-xs text-slate-400">/ ${bestAcc}%</span></div>
           </div>
-          <div class="rounded-xl neu-card-sm p-2.5 text-center">
-            <div class="text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">Best Score</div>
-            <div class="text-base sm:text-lg font-extrabold text-emerald-600 dark:text-emerald-400">${bestAcc}%</div>
+          <div class="rounded-2xl neu-card-sm p-3 text-center">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Today Pts (24h)</div>
+            <div class="text-lg font-extrabold text-amber-600 dark:text-amber-400 mt-0.5">+${dailyPtsNow}</div>
           </div>
-          <div class="rounded-xl neu-card-sm p-2.5 text-center">
-            <div class="text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">Today Pts</div>
-            <div class="text-base sm:text-lg font-extrabold text-amber-600 dark:text-amber-400">${dailyPtsNow}</div>
+          <div class="rounded-2xl neu-card-sm p-3 text-center">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">All-Time Pts</div>
+            <div class="text-lg font-extrabold text-indigo-600 dark:text-indigo-400 mt-0.5">${allTimePtsNow}</div>
           </div>
         `;
       }
 
       const wrap = document.getElementById('lbGraphCanvasWrap');
       const tipBar = document.getElementById('lbGraphTooltipBar');
+      const listEl = document.getElementById('lbGraphHistoryList');
       if (tipBar) tipBar.classList.add('hidden');
       if (!wrap) return;
 
       if (historyList.length === 0) {
         wrap.innerHTML = `
-          <div class="text-center py-8 px-4 space-y-2">
-            <div class="text-3xl">📈</div>
-            <p class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">Abhi koi test history nahi hai!</p>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">Apna pehla Mock Test ya Chapter Test dein, yahan aapka live score &amp; points graph apne aap ban jayega.</p>
+          <div class="text-center py-8 px-4 space-y-3">
+            <div class="w-14 h-14 mx-auto rounded-2xl neu-inset-sm flex items-center justify-center text-2xl">📊</div>
+            <p class="text-sm font-extrabold text-slate-800 dark:text-slate-100">Abhi koi test data nahi hai!</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">Pehla Mock Test ya Chapter Test dete hi aapka live Accuracy Curve, Points Bar Chart aur Test History yahan auto-ban jayega.</p>
           </div>
         `;
+        if (listEl) listEl.innerHTML = '';
         return;
       }
 
       const isAcc = state.lbGraphMode === 'accuracy';
-      const W = 620, H = 220;
-      const padL = 42, padR = 20, padT = 26, padB = 38;
+      const W = 640, H = 240;
+      const padL = 44, padR = 22, padT = 30, padB = 40;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
       const values = historyList.map(h => isAcc ? Math.min(100, Math.max(0, Number(h.accuracy) || 0)) : Math.max(0, Number(h.pointsEarned ?? h.correct) || 0));
-      const maxVal = isAcc ? 100 : Math.max(10, Math.ceil((Math.max(...values, 1) * 1.15) / 5) * 5);
+      const maxVal = isAcc ? 100 : Math.max(10, Math.ceil((Math.max(...values, 1) * 1.2) / 5) * 5);
       const yTicks = isAcc ? [0, 25, 50, 75, 100] : [0, Math.round(maxVal * 0.25), Math.round(maxVal * 0.5), Math.round(maxVal * 0.75), maxVal];
       const count = historyList.length;
 
@@ -3250,7 +3317,7 @@
         const y = padT + plotH - (v / maxVal) * plotH;
         return `
           <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="4 4" />
-          <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="currentColor" fill-opacity="0.65" font-weight="700">${isAcc ? v + '%' : v}</text>
+          <text x="${padL - 9}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="currentColor" fill-opacity="0.6" font-weight="700">${isAcc ? v + '%' : v}</text>
         `;
       }).join('');
 
@@ -3261,51 +3328,57 @@
           const y = padT + plotH - (values[i] / maxVal) * plotH;
           return { x, y, val: values[i], h, idx: i };
         });
-        const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+        let linePath = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+        for (let i = 1; i < pts.length; i++) {
+          const prev = pts[i - 1], curr = pts[i];
+          const cx = ((prev.x + curr.x) / 2).toFixed(1);
+          linePath += ` C ${cx} ${prev.y.toFixed(1)}, ${cx} ${curr.y.toFixed(1)}, ${curr.x.toFixed(1)} ${curr.y.toFixed(1)}`;
+        }
         const areaPath = pts.length > 1
           ? `${linePath} L ${pts[pts.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${pts[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`
           : '';
         chartBody = `
           <defs>
             <linearGradient id="lwaAccGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#6366f1" stop-opacity="0.38" />
+              <stop offset="0%" stop-color="#6366f1" stop-opacity="0.42" />
               <stop offset="100%" stop-color="#6366f1" stop-opacity="0.02" />
             </linearGradient>
           </defs>
           ${areaPath ? `<path d="${areaPath}" fill="url(#lwaAccGrad)" />` : ''}
-          ${pts.length > 1 ? `<path d="${linePath}" fill="none" stroke="#6366f1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+          ${pts.length > 1 ? `<path d="${linePath}" fill="none" stroke="#5b52f0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />` : ''}
           ${pts.map(p => `
             <g class="lwa-graph-pt cursor-pointer" data-gidx="${p.idx}">
               <title>${escapeHtml(p.h.testTitle || 'Mock Test')} (${escapeHtml(p.h.date || '')}): ${p.val}% • ${p.h.correct}/${p.h.total}</title>
-              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="10" fill="transparent" />
-              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#6366f1" stroke="#ffffff" stroke-width="2" />
-              <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" font-size="10" fill="#6366f1" font-weight="800">${p.val}%</text>
-              <text x="${p.x.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="0.65" font-weight="700">T${p.idx + 1}</text>
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="14" fill="transparent" />
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6" fill="#5b52f0" stroke="#ffffff" stroke-width="2.5" />
+              <text x="${p.x.toFixed(1)}" y="${(p.y - 12).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#4f46e5" font-weight="800">${p.val}%</text>
+              <text x="${p.x.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity="0.65" font-weight="700">T${p.idx + 1}</text>
             </g>
           `).join('')}
         `;
       } else {
         const slotW = plotW / count;
-        const barW = Math.min(34, Math.max(14, slotW * 0.56));
+        const barW = Math.min(36, Math.max(14, slotW * 0.56));
         chartBody = `
           <defs>
             <linearGradient id="lwaPtsGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.95" />
-              <stop offset="100%" stop-color="#10b981" stop-opacity="0.85" />
+              <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.98" />
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0.88" />
             </linearGradient>
           </defs>
           ${historyList.map((h, i) => {
             const val = values[i];
-            const barH = Math.max(3, (val / maxVal) * plotH);
+            const barH = Math.max(4, (val / maxVal) * plotH);
             const cx = padL + i * slotW + slotW / 2;
             const x = cx - barW / 2;
             const y = padT + plotH - barH;
             return `
               <g class="lwa-graph-pt cursor-pointer" data-gidx="${i}">
                 <title>${escapeHtml(h.testTitle || 'Mock Test')} (${escapeHtml(h.date || '')}): +${val} pts • ${h.accuracy}%</title>
-                <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="6" fill="url(#lwaPtsGrad)" />
-                <text x="${cx.toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="10" fill="#d97706" font-weight="800">+${val}</text>
-                <text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="0.65" font-weight="700">T${i + 1}</text>
+                <rect x="${x.toFixed(1)}" y="${padT}" width="${barW.toFixed(1)}" height="${plotH}" rx="8" fill="currentColor" fill-opacity="0.06" />
+                <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="8" fill="url(#lwaPtsGrad)" />
+                <text x="${cx.toFixed(1)}" y="${(y - 7).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#d97706" font-weight="800">+${val}</text>
+                <text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity="0.65" font-weight="700">T${i + 1}</text>
               </g>
             `;
           }).join('')}
@@ -3315,30 +3388,62 @@
       wrap.innerHTML = `
         <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[320px] h-auto text-slate-700 dark:text-slate-200" role="img" aria-label="Student Progress Graph">
           ${gridLines}
-          <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="currentColor" stroke-opacity="0.25" />
+          <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="currentColor" stroke-opacity="0.22" />
           ${chartBody}
         </svg>
-        <div class="mt-2 flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400">
+        <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[10px] font-semibold text-slate-500 dark:text-slate-400">
           <span>Purana Test (T1) → Naya Test (T${historyList.length})</span>
-          <span>Tap/hover kisi point par details dekhne ke liye</span>
+          <span>Kisi bhi point/bar par click karke details dekhein</span>
         </div>
       `;
 
+      const showTip = (idx) => {
+        const item = historyList[idx];
+        if (!item || !tipBar) return;
+        tipBar.classList.remove('hidden');
+        tipBar.innerHTML = `
+          <span class="truncate"><strong class="text-indigo-600 dark:text-indigo-400">T${idx + 1}:</strong> ${escapeHtml(item.testTitle || 'Mock Test')} <span class="text-slate-400">(${escapeHtml(item.date || '')})</span></span>
+          <span class="shrink-0 font-extrabold text-emerald-600 dark:text-emerald-400">${item.correct}/${item.total} • ${item.accuracy}% • +${item.pointsEarned ?? item.correct} pts</span>
+        `;
+      };
+
       wrap.querySelectorAll('.lwa-graph-pt').forEach(el => {
-        el.addEventListener('click', () => {
-          const idx = Number(el.dataset.gidx);
-          const item = historyList[idx];
-          if (!item || !tipBar) return;
-          tipBar.classList.remove('hidden');
-          tipBar.innerHTML = `
-            <span class="truncate"><strong class="text-indigo-600 dark:text-indigo-400">T${idx + 1}:</strong> ${escapeHtml(item.testTitle || 'Mock Test')} <span class="text-slate-400">(${escapeHtml(item.date || '')})</span></span>
-            <span class="shrink-0 font-extrabold text-emerald-600 dark:text-emerald-400">${item.correct}/${item.total} • ${item.accuracy}% • +${item.pointsEarned ?? item.correct} pts</span>
-          `;
-        });
+        el.addEventListener('click', () => showTip(Number(el.dataset.gidx)));
       });
+
+      if (listEl) {
+        const recent = historyList.slice(-5).reverse();
+        listEl.innerHTML = `
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1 pt-1">Recent Tests Breakdown</div>
+          ${recent.map((item) => {
+            const origIdx = historyList.indexOf(item);
+            const acc = Math.min(100, Math.max(0, Number(item.accuracy) || 0));
+            return `
+              <button type="button" class="lwa-graph-row w-full text-left neu-card-sm rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3 cursor-pointer hover:brightness-[0.98] transition" data-gidx="${origIdx}">
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-extrabold text-slate-800 dark:text-white truncate">${escapeHtml(item.testTitle || 'Mock Test')}</div>
+                  <div class="flex items-center gap-2 mt-1">
+                    <div class="flex-1 max-w-[140px] h-1.5 rounded-full neu-inset-sm overflow-hidden">
+                      <div class="h-full rounded-full ${acc >= 70 ? 'bg-emerald-500' : acc >= 45 ? 'bg-amber-500' : 'bg-rose-500'}" style="width:${Math.max(4, acc)}%"></div>
+                    </div>
+                    <span class="text-[10px] font-semibold text-slate-400">${escapeHtml(item.date || '')}</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="px-2 py-0.5 rounded-lg neu-inset-sm text-[11px] font-extrabold text-indigo-600 dark:text-indigo-400">${acc}%</span>
+                  <span class="px-2 py-0.5 rounded-lg neu-inset-sm text-[11px] font-extrabold text-amber-600 dark:text-amber-400">+${item.pointsEarned ?? item.correct}</span>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        `;
+        listEl.querySelectorAll('.lwa-graph-row').forEach(btn => {
+          btn.addEventListener('click', () => showTip(Number(btn.dataset.gidx)));
+        });
+      }
     }
 
-    function getStudentPtsForTab(s, tab) {
+        function getStudentPtsForTab(s, tab) {
       const { dayKey, monthKey } = getDateKeys();
       if (tab === 'daily') return s.lastDay === dayKey ? (s.dailyPts || 0) : 0;
       if (tab === 'monthly') return s.lastMonth === monthKey ? (s.monthlyPts || 0) : 0;
@@ -3376,14 +3481,12 @@
           : '';
         bar.innerHTML = `
           <span class="flex items-center">${miniDp}<span>Active Candidate: <strong class="text-slate-800 dark:text-white">${escapeHtml(cur.name)}</strong></span></span>
-          <span class="flex items-center gap-3"><button id="switchStudentBtn" type="button" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Switch Student</button><button id="authLogoutBtn" type="button" class="text-rose-600 dark:text-rose-400 font-semibold hover:underline">Logout</button></span>
+          <button id="switchStudentBtn" type="button" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Switch Student</button>
         `;
         document.getElementById('switchStudentBtn').addEventListener('click', () => {
           state.sessionStudentReady = false;
           openStudentRegModal(null);
         });
-        const loBtn = document.getElementById('authLogoutBtn');
-        if (loBtn) loBtn.addEventListener('click', logoutAuthUser);
       } else {
         bar.innerHTML = '<span>No student registered yet. Start any test to enter your name &amp; join rankings.</span>';
       }
@@ -3391,8 +3494,8 @@
 
     function renderLeaderboard() {
       document.querySelectorAll('.lb-tab').forEach(btn => {
-        const active = btn.dataset.lb === state.lbTab;
-        btn.classList.toggle('bg-indigo-600', active);
+        const active = btn.dataset.lb === state.lbTab && !state.lbGraphOpen;
+        btn.classList.toggle('neu-btn-primary', active);
         btn.classList.toggle('text-white', active);
         btn.classList.toggle('text-slate-600', !active);
         btn.classList.toggle('dark:text-slate-300', !active);
@@ -3422,6 +3525,7 @@
 
       const myRankCard = document.getElementById('lbMyRankCard');
       const myIdx = ranked.findIndex(p => p.isYou);
+      updateDashboardKpis(ranked, myIdx);
       if (myRankCard) {
         if (myIdx !== -1) {
           const me = ranked[myIdx];
@@ -3450,15 +3554,7 @@
               </div>
             </div>
           `;
-          const jmp = document.getElementById('lbMyRankGraphJump');
-          if (jmp) {
-            jmp.addEventListener('click', () => {
-              state.lbGraphOpen = true;
-              renderMyProgressGraph();
-              const gp = document.getElementById('lbGraphPanel');
-              if (gp) gp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            });
-          }
+
         } else {
           myRankCard.classList.add('hidden');
           myRankCard.innerHTML = '';
@@ -3476,22 +3572,12 @@
             </div>`
           : `<div class="text-center py-8 px-4 rounded-2xl neu-inset space-y-1.5">
               <p class="text-sm font-bold text-amber-700 dark:text-amber-300">आज (24h) अभी किसी का Daily Score नहीं आया है!</p>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Daily Ranking har raat 12:00 AM par reset hoti hai (Resets in ${getDailyResetCountdownText()}). Abhi test dekar #1 ban jayein!</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Daily Ranking har 24 ghante me auto-reset hoti hai. Abhi test dekar #1 ban jayein!</p>
             </div>`;
         if (window.lucide) lucide.createIcons();
         return;
       }
-      if (false) {
-        document.getElementById('lbShowAllBtn').classList.add('hidden');
-        document.getElementById('lbList').innerHTML = `
-          <div class="text-center py-8 px-4 rounded-2xl neu-inset">
-            <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">No students ranked yet!</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Start a Full Test or Chapterwise Test and enter your Name to appear here.</p>
-          </div>
-        `;
-        if (window.lucide) lucide.createIcons();
-        return;
-      }
+
 
       const top3 = ranked.slice(0, 3);
       const topScore = Math.max(1, ranked[0].pts || 1);
@@ -4078,7 +4164,7 @@
                 'Reset User Password',
                 `क्या आप +91 ${mob} का पासवर्ड रीसेट करके "1234" सेट करना चाहते हैं? (बाद में यूज़र नया पासवर्ड बना सकता है)`,
                 async () => {
-                  const newHash = await hashAuthPassword('1234');
+                  const newHash = (typeof hashAuthPassword === 'function') ? await hashAuthPassword('1234') : 'reset_disabled';
                   if (typeof loadAuthUsers === 'function' && typeof saveAuthUsers === 'function') {
                     const users = loadAuthUsers();
                     const stu = state.students.find(s => String(s.mobile) === mob);
@@ -6480,221 +6566,15 @@
       renderCccChat();
     }
 
-    // === MANDATORY PERSISTENT MOBILE + PASSWORD AUTH GATE ===
-    const AUTH_USERS_KEY = 'lwa_auth_users';
-    const AUTH_SESSION_KEY = 'lwa_auth_session';
-
-    function loadAuthUsers() {
-      try { return JSON.parse(localStorage.getItem(AUTH_USERS_KEY) || '{}') || {}; } catch (e) { return {}; }
-    }
-    function saveAuthUsers(map) {
-      try { localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(map || {})); } catch (e) {}
-    }
-    function getAuthSession() {
-      try {
-        const s = JSON.parse(localStorage.getItem(AUTH_SESSION_KEY) || 'null');
-        return (s && s.mobile && s.name) ? s : null;
-      } catch (e) { return null; }
-    }
-    function isUserAuthenticated() {
-      return Boolean(getAuthSession());
-    }
-    async function hashAuthPassword(pw) {
-      const str = 'lwa_salt_v1:' + String(pw || '');
-      try {
-        if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
-          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-        }
-      } catch (e) {}
-      let h = 2166136261;
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return 'fb_' + (h >>> 0).toString(16);
-    }
-
-    function applyAuthGate() {
-      const modal = document.getElementById('authGateModal');
-      if (!modal) return;
-      const isDevUrl = new URLSearchParams(window.location.search).get('dev') === 'anurag';
-      if (isUserAuthenticated() || isDevUrl) {
-        modal.classList.add('hidden');
-        document.body.classList.remove('overflow-hidden');
-      } else {
-        modal.classList.remove('hidden');
-        document.body.classList.add('overflow-hidden');
-      }
-    }
-
-    function completeAuthSignIn(nameVal, mobileVal, passwordHashVal = '') {
-      const session = {
-        mobile: String(mobileVal),
-        name: String(nameVal),
-        signedInAt: Date.now()
-      };
-      try { localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session)); } catch (e) {}
-      state.currentStudentMobile = String(mobileVal);
-      state.sessionStudentReady = true;
-      let existing = state.students.find(s => String(s.mobile) === String(mobileVal));
-      if (existing) {
-        existing.name = nameVal;
-        if (passwordHashVal) existing.passwordHash = passwordHashVal;
-        existing.lastActive = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-      } else {
-        const { dayKey, monthKey } = getDateKeys();
-        existing = {
-          id: Date.now(),
-          name: nameVal,
-          mobile: String(mobileVal),
-          passwordHash: passwordHashVal || '',
-          avatar: '',
-          dailyPts: 0,
-          monthlyPts: 0,
-          alltimePts: 0,
-          testsTaken: 0,
-          lastDay: dayKey,
-          lastMonth: monthKey,
-          lastActive: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
-          color: AVATAR_COLORS[state.students.length % AVATAR_COLORS.length]
-        };
-        state.students.push(existing);
-      }
-      saveJSON('lwa_students', state.students);
-      saveJSON('lwa_current_mobile', state.currentStudentMobile);
-      saveJSON('lwa_current_student', existing);
-      if (typeof syncStudentToCloud === 'function') syncStudentToCloud(existing);
-      renderActiveStudentBar();
-      renderLeaderboard();
-      applyAuthGate();
-      if (typeof showToast === 'function') showToast(`स्वागत है, ${nameVal}! ✓`);
-    }
-
-    function logoutAuthUser() {
-      try { localStorage.removeItem(AUTH_SESSION_KEY); } catch (e) {}
-      state.sessionStudentReady = false;
-      applyAuthGate();
-      if (typeof showToast === 'function') showToast('आप लॉग-आउट हो गए हैं।');
-    }
-
-    function setupAuthGateListeners() {
-      const tabLogin = document.getElementById('authTabLogin');
-      const tabSignup = document.getElementById('authTabSignup');
-      const loginForm = document.getElementById('authLoginForm');
-      const signupForm = document.getElementById('authSignupForm');
-      const loginErr = document.getElementById('authLoginError');
-      const signupErr = document.getElementById('authSignupError');
-      if (!loginForm || !signupForm) return;
-
-      const setAuthTab = (mode) => {
-        const isLogin = mode === 'login';
-        loginForm.classList.toggle('hidden', !isLogin);
-        signupForm.classList.toggle('hidden', isLogin);
-        if (loginErr) loginErr.classList.add('hidden');
-        if (signupErr) signupErr.classList.add('hidden');
-        if (tabLogin) {
-          tabLogin.className = 'py-2 rounded-xl text-xs sm:text-sm font-extrabold transition ' + (isLogin ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300');
-        }
-        if (tabSignup) {
-          tabSignup.className = 'py-2 rounded-xl text-xs sm:text-sm font-extrabold transition ' + (!isLogin ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300');
-        }
-      };
-
-      if (tabLogin) tabLogin.addEventListener('click', () => setAuthTab('login'));
-      if (tabSignup) tabSignup.addEventListener('click', () => setAuthTab('signup'));
-
-      document.querySelectorAll('[data-toggle-pw]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const inp = document.getElementById(btn.dataset.togglePw);
-          if (!inp) return;
-          const isPw = inp.type === 'password';
-          inp.type = isPw ? 'text' : 'password';
-          btn.textContent = isPw ? 'Hide' : 'Show';
-        });
-      });
-
-      loginForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const mob = normalizeIndianMobile(document.getElementById('authLoginMobile').value);
-        const pw = document.getElementById('authLoginPassword').value;
-        if (!mob) {
-          loginErr.textContent = 'कृपया सही 10-अंकों का मोबाइल नंबर दर्ज करें।';
-          loginErr.classList.remove('hidden');
-          return;
-        }
-        const users = loadAuthUsers();
-        const user = users[mob];
-        if (!user) {
-          loginErr.textContent = 'यह मोबाइल नंबर रजिस्टर्ड नहीं है। कृपया पहले "New Account" बनाएँ।';
-          loginErr.classList.remove('hidden');
-          return;
-        }
-        const hash = await hashAuthPassword(pw);
-        if (user.passwordHash !== hash) {
-          loginErr.textContent = 'गलत पासवर्ड! कृपया सही पासवर्ड दर्ज करें।';
-          loginErr.classList.remove('hidden');
-          return;
-        }
-        loginErr.classList.add('hidden');
-        completeAuthSignIn(user.name, mob, user.passwordHash);
-      });
-
-      signupForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const nameVal = document.getElementById('authSignupName').value.trim();
-        const mob = normalizeIndianMobile(document.getElementById('authSignupMobile').value);
-        const pw = document.getElementById('authSignupPassword').value;
-        const confirmPw = document.getElementById('authSignupConfirm').value;
-        if (nameVal.length < 2) {
-          signupErr.textContent = 'कृपया पूरा नाम लिखें (कम से कम 2 अक्षर)।';
-          signupErr.classList.remove('hidden');
-          return;
-        }
-        if (!mob) {
-          signupErr.textContent = 'कृपया सही 10-अंकों का मोबाइल नंबर दर्ज करें।';
-          signupErr.classList.remove('hidden');
-          return;
-        }
-        if (!pw || pw.length < 4) {
-          signupErr.textContent = 'पासवर्ड कम से कम 4 अक्षरों का होना चाहिए।';
-          signupErr.classList.remove('hidden');
-          return;
-        }
-        if (pw !== confirmPw) {
-          signupErr.textContent = 'दोनों पासवर्ड एक जैसे नहीं हैं।';
-          signupErr.classList.remove('hidden');
-          return;
-        }
-        const users = loadAuthUsers();
-        if (users[mob]) {
-          signupErr.textContent = 'यह मोबाइल नंबर पहले से रजिस्टर्ड है। कृपया "Sign In" से लॉग-इन करें।';
-          signupErr.classList.remove('hidden');
-          return;
-        }
-        const hash = await hashAuthPassword(pw);
-        users[mob] = { name: nameVal, mobile: mob, passwordHash: hash, createdAt: Date.now() };
-        saveAuthUsers(users);
-        signupErr.classList.add('hidden');
-        completeAuthSignIn(nameVal, mob, hash);
-      });
-    }
-
     function init() {
       state.history = loadJSON('lwa_mock_history', []);
       state.seenQids = loadJSON('lwa_seen_qids', []);
       state.students = loadJSON('lwa_students', []);
       state.reports = loadJSON('lwa_dev_reports', []);
       state.currentStudentMobile = loadJSON('lwa_current_mobile', null);
-      const savedAuth = getAuthSession();
-      if (savedAuth) {
-        state.currentStudentMobile = String(savedAuth.mobile);
-        state.sessionStudentReady = true;
-      } else if (getCurrentStudent()) {
+      if (getCurrentStudent()) {
         state.sessionStudentReady = true;
       }
-      setupAuthGateListeners();
-      applyAuthGate();
 
       function syncThemeUI() {
         const isDark = document.documentElement.classList.contains('dark');
@@ -6808,44 +6688,50 @@
         });
       }
 
-      // Leaderboard Tabs, Search & Show All
-      document.querySelectorAll('.lb-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.lbTab = btn.dataset.lb;
-          renderLeaderboard();
+      // Leaderboard Dashboard: Delegated click handling (100% reliable across re-renders)
+      const lbSectionEl = document.getElementById('leaderboardSection');
+      if (lbSectionEl) {
+        lbSectionEl.addEventListener('click', (e) => {
+          const tabBtn = e.target.closest('.lb-tab');
+          if (tabBtn && tabBtn.dataset.lb) {
+            state.lbTab = tabBtn.dataset.lb;
+            state.lbGraphOpen = false;
+            renderLeaderboard();
+            return;
+          }
+          if (e.target.closest('#lbMyGraphBtn')) {
+            state.lbGraphOpen = !state.lbGraphOpen;
+            renderLeaderboard();
+            return;
+          }
+          if (e.target.closest('#lbGraphCloseBtn')) {
+            state.lbGraphOpen = false;
+            renderLeaderboard();
+            return;
+          }
+          const gModeBtn = e.target.closest('.lb-graph-mode');
+          if (gModeBtn && gModeBtn.dataset.gmode) {
+            state.lbGraphMode = gModeBtn.dataset.gmode;
+            renderMyProgressGraph();
+            return;
+          }
+          if (e.target.closest('#lbShowAllBtn')) {
+            state.lbShowAll = !state.lbShowAll;
+            renderLeaderboard();
+            return;
+          }
+          if (e.target.closest('#lbMyRankGraphJump')) {
+            state.lbGraphOpen = true;
+            renderLeaderboard();
+            const gp = document.getElementById('lbGraphPanel');
+            if (gp) gp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
         });
-      });
+      }
       const lbSearchEl = document.getElementById('lbSearchInput');
       if (lbSearchEl) {
         lbSearchEl.addEventListener('input', () => renderLeaderboard());
       }
-      const lbShowAllEl = document.getElementById('lbShowAllBtn');
-      if (lbShowAllEl) {
-        lbShowAllEl.addEventListener('click', () => {
-          state.lbShowAll = !state.lbShowAll;
-          renderLeaderboard();
-        });
-      }
-      const lbMyGraphBtn = document.getElementById('lbMyGraphBtn');
-      if (lbMyGraphBtn) {
-        lbMyGraphBtn.addEventListener('click', () => {
-          state.lbGraphOpen = !state.lbGraphOpen;
-          renderMyProgressGraph();
-        });
-      }
-      const lbGraphCloseBtn = document.getElementById('lbGraphCloseBtn');
-      if (lbGraphCloseBtn) {
-        lbGraphCloseBtn.addEventListener('click', () => {
-          state.lbGraphOpen = false;
-          renderMyProgressGraph();
-        });
-      }
-      document.querySelectorAll('.lb-graph-mode').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.lbGraphMode = btn.dataset.gmode || 'accuracy';
-          renderMyProgressGraph();
-        });
-      });
 
       // Helpline & Report Mistake
       document.getElementById('sideHelplineBtn').addEventListener('click', () => openHelplineModal(''));
@@ -7555,65 +7441,6 @@
       }
     })();
   </script>
-
-  <!-- Mandatory Full-Screen Mobile + Password Sign-In / Sign-Up Gate -->
-  <div id="authGateModal" class="hidden fixed inset-0 z-[100] bg-slate-100/95 dark:bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-    <div class="w-full max-w-md neu-card rounded-3xl p-6 sm:p-8 space-y-5">
-      <div class="text-center space-y-1.5">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center shadow-lg text-2xl font-extrabold">L</div>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">LearnWith<span class="text-indigo-600 dark:text-indigo-400">Anurag</span></h2>
-        <p class="text-xs text-slate-500 dark:text-slate-400">Mock Tests और Chapter Notes एक्सेस करने के लिए एक बार साइन-इन करें — इसके बाद दोबारा लॉग-इन नहीं माँगेगा।</p>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl neu-inset-sm">
-        <button id="authTabLogin" type="button" class="py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-indigo-600 text-white shadow-sm">Sign In (लॉग-इन)</button>
-        <button id="authTabSignup" type="button" class="py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-slate-600 dark:text-slate-300">New Account</button>
-      </div>
-
-      <!-- Sign In Form -->
-      <form id="authLoginForm" class="space-y-3.5">
-        <div class="space-y-1">
-          <label for="authLoginMobile" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Mobile Number (10 अंक)</label>
-          <input id="authLoginMobile" type="tel" inputmode="numeric" maxlength="10" required placeholder="e.g. 9876543210" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-400" />
-        </div>
-        <div class="space-y-1">
-          <label for="authLoginPassword" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Password</label>
-          <div class="relative">
-            <input id="authLoginPassword" type="password" required placeholder="अपना पासवर्ड दर्ज करें" class="w-full px-3.5 py-2.5 pr-16 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-400" />
-            <button type="button" data-toggle-pw="authLoginPassword" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-indigo-600 dark:text-indigo-400">Show</button>
-          </div>
-        </div>
-        <div id="authLoginError" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 px-3 py-2 rounded-xl"></div>
-        <button type="submit" class="w-full py-3 rounded-2xl neu-btn-primary text-sm font-extrabold">Sign In करें →</button>
-        <p class="text-[11px] text-center text-slate-500 dark:text-slate-400">पहली बार आए हैं? ऊपर <strong>New Account</strong> पर क्लिक करके खाता बनाएँ।</p>
-      </form>
-
-      <!-- Sign Up Form -->
-      <form id="authSignupForm" class="hidden space-y-3.5">
-        <div class="space-y-1">
-          <label for="authSignupName" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Full Name (पूरा नाम)</label>
-          <input id="authSignupName" type="text" required minlength="2" placeholder="अपना पूरा नाम लिखें" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-400" />
-        </div>
-        <div class="space-y-1">
-          <label for="authSignupMobile" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Mobile Number (10 अंक)</label>
-          <input id="authSignupMobile" type="tel" inputmode="numeric" maxlength="10" required placeholder="e.g. 9876543210" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-400" />
-        </div>
-        <div class="space-y-1">
-          <label for="authSignupPassword" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Password (कम से कम 4 अक्षर)</label>
-          <div class="relative">
-            <input id="authSignupPassword" type="password" required minlength="4" placeholder="नया पासवर्ड बनाएँ" class="w-full px-3.5 py-2.5 pr-16 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-400" />
-            <button type="button" data-toggle-pw="authSignupPassword" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-indigo-600 dark:text-indigo-400">Show</button>
-          </div>
-        </div>
-        <div class="space-y-1">
-          <label for="authSignupConfirm" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Confirm Password</label>
-          <input id="authSignupConfirm" type="password" required minlength="4" placeholder="पासवर्ड दोबारा लिखें" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-400" />
-        </div>
-        <div id="authSignupError" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 px-3 py-2 rounded-xl"></div>
-        <button type="submit" class="w-full py-3 rounded-2xl neu-btn-primary text-sm font-extrabold">Account बनाएँ &amp; Start करें →</button>
-      </form>
-    </div>
-  </div>
 
 </body>
 </html>
